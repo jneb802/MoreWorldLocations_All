@@ -4,7 +4,7 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "warpalicious"
 name = "More_World_Locations_AIO"
-versionNumber = "5.2.4"
+versionNumber = "5.3.0"
 description = "Adds 190 new POI locations including dungeons, traders, ports and much more to enhance Valheim's world exploration."
 websiteUrl = "https://discord.gg/3aaru2VyHJ"
 containsNsfwContent = false
@@ -13,7 +13,7 @@ containsNsfwContent = false
 denikson-BepInExPack_Valheim = "5.4.2351"
 ValheimModding-JsonDotNET = "13.0.4"
 ValheimModding-YamlDotNet = "16.3.1"
-ValheimModding-Jotunn = "2.30.2"
+ValheimModding-Jotunn = "2.30.3"
 
 [build]
 icon = "./icon.png"
