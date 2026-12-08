@@ -3,12 +3,23 @@
 | Unreleased | - Added `MWL_DvergrRockHut1` in Mistlands and `MWL_FulingWalkways1` in Plains. Default spawn quantities are 10 and 15 respectively. |
 |           | - Added `MWL_CharredTower1` in Ashlands with a default spawn quantity of 5. |
 |           | - Added `MWL_SunkenTower1` in Ashlands with quantity 5, altitude limits of -3 to 1, and placement in the biome centre. |
-| 5.1.8     | - Send shipping data only to players who can access the shipment. Unrelated shipment changes no longer send updates to other players. Saved shipments and legacy shared shipments remain supported. Update both server and clients to 5.1.8. |
-| 5.1.7     | - Republished 5.1.6 with a new version to work around failed Thunderstore downloads. No gameplay changes. Update both server and clients to 5.1.7. |
+| 5.2.3     | - Reworked the port Teleport tab into a Port Map: the world map with every discovered port pinned and labeled. Click a port (or a favorite in the new sidebar) and confirm the cost to teleport, middle click or P to favorite. Hovering a favorite centers the map on it. Your own pins keep their vanilla controls. Closing the map returns to the port. Worlds and characters without a map keep a list of ports in the tab instead. |
+|           | - Added full gamepad support to the port UI and the Port Map, with on-screen controller glyph hints: bumpers switch tabs, d-pad walks lists, A confirms, X opens the Port Map, Y favorites, B closes. On the map, the right stick walks favorites and the bumpers cycle ports. |
+|           | - Added the client config `Hide Pins On Port Map` (default on) that hides player-placed pins while the Port Map is open. |
+|           | - Port anchor pins on the map are labeled and highlighted by the Port Map instead of getting a second pin stacked on top. |
+|           | - Removed the development location `MWL_ShrineEvent1`, its tribute interaction, and its asset bundle from MWL. This update does not delete existing saved placements. |
+| 5.2.2     | - Added the development location MWL_ShrineEvent1 in the Plains, available when Valheim Fortress is installed. Default spawn quantity is zero for manual testing. |
+|           | - Added an interior tribute interaction supporting ten item types at 10 items per offering. Challenge definitions and rewards come from Valheim Fortress configuration. Active challenges block duplicate offerings. |
+| 5.2.1     | - Fixed Underground Ruins stairs disappearing when dungeons load. Interior stairs now use the static dungeon kit prefab. Existing dungeons restore these stairs when their rooms load. |
+|           | - Added all three tiers of Cooking, Farming, and Crafting skill books to the default Meadows trainer, and Unarmed books to the default Swamp trainer. Custom trader YAML files need these entries added separately. |
+| 5.2.0     | - Added skill books for modded skills, placed at random trainers. Fixed trainer inventories when trainers are enabled but traders are disabled. |
+| 5.1.9     | - Corrected prefab references in Forest Skull and Mountain Cultist Shrine. Fixes affected location loading and a related crash during logout/rejoin. Existing location placement is unchanged. |
+| 5.1.8     | - Send shipping data only to players who can access the shipment. Unrelated shipment changes no longer send updates to other players. Saved shipments and legacy shared shipments remain supported. |
+| 5.1.7     | - Republished 5.1.6 with a new version to work around failed Thunderstore downloads. No gameplay changes. |
 | 5.1.6     | - Added a Favorite button beside Open Map in the Ports tab. Favorites are saved with your character. |
 |           | - Ports and Teleport lists show favorites first, with alphabetical sorting within each group. |
 | 5.1.5     | - Reduced port network traffic: opening a port no longer sends the full shipment list to all players or rewrites the shipment file. |
-|           | - Synchronize saved shipments when players join. Shipment creation, collection, and expiration continue to synchronize updates. Update both server and clients to 5.1.5. |
+|           | - Synchronize saved shipments when players join. Shipment creation, collection, and expiration continue to synchronize updates. |
 |           | - Create shrines and waystones from the game's vanilla ward prefab while preserving their MWL behavior. |
 |           | - Removed three obsolete prefab bundles, reducing the mod DLL by approximately 17.5 MiB. |
 |           | - Obsolete legacy chests, their contents, and legacy spawners are removed from saves that still contain them. Current locations no longer use these prefabs. |
