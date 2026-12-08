@@ -2,6 +2,7 @@
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 5.2.5     | - Fixed Mindrip Hollow (`MWL_MinddripHallow1`) failing to spawn with a null instantiate error. The interior environment now loads from the game at startup. |
 |           | - Requires Jotunn 2.30.3, which works with the current Valheim build. |
+|           | - Fixed the blue ground torches in the Swamp port (`MWL_Port6`) showing as magenta squares the first time you visit it. |
 |           | - Rebuilt the six port bundles (`MWL_Port1` to `MWL_Port6`). Their dependency lists now name Valheim's own asset bundles. |
 | 5.2.4     | - Added placement markers for optional body retrieval bounty traders at all six shipping ports. Requires PraetorisClient for the traders to appear. Existing ports are not updated automatically. |
 | 5.2.3     | - Reworked the port Teleport tab into a Port Map: the world map with every discovered port pinned and labeled. Click a port (or a favorite in the new sidebar) and confirm the cost to teleport, middle click or P to favorite. Hovering a favorite centers the map on it. Your own pins keep their vanilla controls. Closing the map returns to the port. Worlds and characters without a map keep a list of ports in the tab instead. |
