@@ -238,10 +238,11 @@ public class LocationManager
         ZoneManager.Instance.AddCustomLocation(customLocation);
     }
 
-    // Soft Reference method for dungeon exterior locations.
-    // Registers a Jotunn DungeonGeneratorTheme and wires up Location.m_interiorPrefab
-    // when the exterior resolves, so the DungeonGenerator can match custom rooms by
-    // theme name and Location.Awake can instantiate the interior env zone.
+    // Soft Reference method for locations with an interior.
+    // Optionally registers a Jotunn DungeonGeneratorTheme so the DungeonGenerator can match
+    // custom rooms by theme name. Sets Location.m_interiorPrefab when the prefab resolves,
+    // because the bundled reference points at a mock in another bundle and loads as null,
+    // and Location.Awake instantiates it.
     public static void AddLocation(string locationName, LocationConfig locationConfig, string dungeonTheme, string interiorPrefabName)
     {
         SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
@@ -254,7 +255,7 @@ public class LocationManager
                 GameObject prefab = resolvedObj as GameObject;
                 if (prefab == null)
                 {
-                    WarpLogger.Logger.LogError($"Dungeon exterior {locationName} resolved to null GameObject");
+                    WarpLogger.Logger.LogError($"Location {locationName} resolved to null GameObject");
                     return;
                 }
 
@@ -268,7 +269,7 @@ public class LocationManager
                     Location locationComponent = prefab.GetComponent<Location>();
                     if (locationComponent == null)
                     {
-                        WarpLogger.Logger.LogError($"Dungeon exterior {locationName} has no Location component; cannot set interior prefab");
+                        WarpLogger.Logger.LogError($"Location {locationName} has no Location component; cannot set interior prefab");
                     }
                     else
                     {
