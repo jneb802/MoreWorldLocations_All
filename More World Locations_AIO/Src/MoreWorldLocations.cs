@@ -86,11 +86,18 @@ namespace More_World_Locations_AIO
             MinimapTraderIcons.LoadIcons();
             MinimapTraderIcons.BuildLocationSpriteData();
 
-            AssetBundles.BuildCombinedManifest(
-                Path.Combine(Path.GetDirectoryName(assembly.Location), "Bundles"),
-                "full",
-                LocationDB.GetAllAssetPaths().Concat(RoomDB.GetAllAssetPaths()).ToArray()
-            );
+            try
+            {
+                AssetBundles.BuildCombinedManifest(
+                    Path.Combine(Path.GetDirectoryName(assembly.Location), "Bundles"),
+                    "full",
+                    LocationDB.GetAllAssetPaths().Concat(RoomDB.GetAllAssetPaths()).ToArray()
+                );
+            }
+            catch (Exception ex)
+            {
+                More_World_Locations_AIOLogger.LogWarning($"Could not regenerate assetBundleManifest_full; using the shipped copy. {ex.Message}");
+            }
 
             LocationQuantityManager.LoadOrMigrateConfigs(Config);
             
