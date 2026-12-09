@@ -7,8 +7,8 @@ configuration.
 ## Review Context
 
 - The main plugin project is `More World Locations_AIO/More World Locations_AIO.csproj`.
-- Shared code lives in `Common/`.
-- Dungeon subprojects live in `Dungeon_Castle/` and `Dungeon_The Ritual/`.
+- Shared code (namespace `Common`) lives in `More World Locations_AIO/Src/Common/`.
+- The old separate mods (`Dungeon_Castle`, `Dungeon_The Ritual`) are on the `archive/all-mods` branch.
 - The main plugin targets `.NET Framework 4.8`, uses C# 10, and has nullable reference types enabled.
 - The build depends on local Valheim, BepInEx, publicized Valheim assemblies, Jotunn, ServerSync, and ILRepack.
 - GitHub-hosted runners usually do not have the Valheim install or publicized assemblies required for a full build.
