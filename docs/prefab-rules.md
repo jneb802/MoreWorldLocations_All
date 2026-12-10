@@ -41,7 +41,21 @@ A parent object does not work for an object that has a `ZNetView`, for example a
 - Cause: `ZoneSystem.SpawnLocation` (`ZoneSystem.cs`, line 1689) and `DungeonGenerator` (`DungeonGenerator.cs`, line 698) spawn each object that has a `ZNetView` when that object's own `activeSelf` is true. They do not check its parents. An inactive parent does not stop the spawn.
 - Effect: the network object spawns every time, whatever the roll.
 
-Do not make an either/or choice between two network objects. Keep one of them, or give each its own `RandomSpawn` with no off object. `MWL_StoneCircle1` keeps the shrine (`RandomShrine`, 50 %) and has no waystone.
+Do not make an either/or choice between two network objects. Keep one of them, or give each its own `RandomSpawn` with no off object.
+
+Changes made for issue #173:
+
+- `MWL_StoneCircle1` keeps the shrine (`RandomShrine`, 50 %) and has no waystone.
+- Underground Ruins rooms had a trap chest (`BFD_chest_spawner1`, it breaks open and leaves a TentaRoot spawner) and a loot chest at the same spot. Each spot now keeps one chest. The choice was random: Python `random.Random(173).choice(["trap", "loot"])` per spot, in this order.
+
+| Room | Spot (local position) | Kept chest |
+|---|---|---|
+| `BFD_Modular2` | (0, -3, -2.25) | Loot (`TreasureChest_forestcrypt`) |
+| `BFD_Modular5` | (2, -3, 3) | Loot (`BFD_chest_loot`) |
+| `BFD_Modular5` | (2, -3, -3) | Loot (`BFD_chest_loot`) |
+| `BFD_ModularEnd4` | (-1, -3, 0) | Trap (`BFD_chest_spawner1`) |
+| `BFD_ModularEnd6` | (-1, -3, 0) | Loot (`BFD_chest_loot`) |
+| `BFD_ModularEnd9` | (-1, -3, 0) | Trap (`BFD_chest_spawner1`) |
 
 ### A RandomSpawn on a mock does nothing
 
