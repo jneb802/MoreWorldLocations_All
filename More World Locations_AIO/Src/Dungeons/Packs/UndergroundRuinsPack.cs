@@ -102,7 +102,6 @@ public static class UndergroundRuinsPack
             "BFD_CryptKey",
             "BFD_Modular6_Light",
             "BFD_Modular8_Puzzle_Light",
-            "8_PuzzleStand",
             "DG_BlackForestDungeon",
         };
 
