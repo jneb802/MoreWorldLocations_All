@@ -1,9 +1,12 @@
-"""Fail when a RandomSpawn.m_OffObject in an MWL asset bundle points at a JVLmock_ object.
+"""Fail when a RandomSpawn in an MWL asset bundle uses an off object together with a JVLmock_ object.
 
-Jotunn resolves a reference to a JVLmock_ object to the registered prefab of the same name.
-RandomSpawn then turns that registered prefab off after every location or room spawn.
-Point m_OffObject at a plain parent object (for example RandomWaystone) that holds the mock.
-See docs/prefab-rules.md.
+Two cases fail:
+- m_OffObject points at a JVLmock_ object or at an object inside one. Jotunn resolves the
+  reference to the registered prefab, and RandomSpawn turns that prefab off after every spawn.
+- The RandomSpawn is on a JVLmock_ object or inside one, and m_OffObject is set. Jotunn removes
+  the RandomSpawn with the mock, so the roll never happens and the off object always spawns.
+For a part with no ZNetView, point m_OffObject at a plain parent (for example RandomFloor) that
+holds the mock. See docs/prefab-rules.md.
 
 Usage:
     uv run --with UnityPy python tools/check_mock_off_objects.py plugins/Bundles "More World Locations_AIO/assets"
@@ -78,11 +81,17 @@ def scan_bundle(path):
             target = off.get("m_PathID", 0)
             if off.get("m_FileID", 0) != 0 or not target:
                 continue
+            spawner = behaviour.m_GameObject.path_id
             if mock_object(target):
-                findings.append(
-                    f"{os.path.basename(path)}\t{hierarchy_path(behaviour.m_GameObject.path_id)}"
-                    f"\tm_OffObject -> {hierarchy_path(target)}"
-                )
+                reason = "m_OffObject is a JVLmock_ object"
+            elif mock_object(spawner):
+                reason = "RandomSpawn is on a JVLmock_ object"
+            else:
+                continue
+            findings.append(
+                f"{os.path.basename(path)}\t{hierarchy_path(spawner)}"
+                f"\tm_OffObject -> {hierarchy_path(target)}\t{reason}"
+            )
     return findings
 
 
@@ -96,7 +105,7 @@ def main():
         findings.extend(scan_bundle(path))
     for line in findings:
         print(line)
-    print(f"Scanned {len(files)} bundles: {len(findings)} RandomSpawn.m_OffObject references to JVLmock_ objects.")
+    print(f"Scanned {len(files)} bundles: {len(findings)} RandomSpawn off objects used with JVLmock_ objects.")
     return 1 if findings else 0
 
 

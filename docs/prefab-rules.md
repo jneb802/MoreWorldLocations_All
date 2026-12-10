@@ -56,14 +56,22 @@ Changes made for issue #173:
 | `BFD_ModularEnd4` | (-1, -3, 0) | Trap (`BFD_chest_spawner1`) |
 | `BFD_ModularEnd6` | (-1, -3, 0) | Loot (`BFD_chest_loot`) |
 | `BFD_ModularEnd9` | (-1, -3, 0) | Trap (`BFD_chest_spawner1`) |
+| `BFD_ModularEnd7` | (-1, -3, 0) | Loot (`BFD_chest_loot`) |
+
+`BFD_ModularEnd7` is the seventh draw from the same sequence. Its `RandomSpawn` was on the trap chest mock, so both chests always spawned (see the next section).
 
 ### A RandomSpawn on a mock does nothing
 
 Jotunn replaces a `JVLmock_` object with a copy of the registered prefab. A `RandomSpawn` on the mock object, and its `m_OffObject` value, are removed with it. The copy uses the settings of the registered prefab. Put a `RandomSpawn` that a location or room needs on a plain object, not on a mock.
 
+- Effect: the roll never happens, and the off object always spawns. In MWL 5.2.5, `BFD_ModularEnd7` had a `RandomSpawn` (75 %) on `JVLmock_BFD_chest_spawner1` with `m_OffObject` = `BFD_chest_loot`. Every copy of the room had both chests at the same spot.
+
 ## Check the bundles
 
-Run this check after you build bundles and before a release. It fails when a `RandomSpawn.m_OffObject` points at a `JVLmock_` object.
+Run this check after you build bundles and before a release. It fails in two cases:
+
+- A `RandomSpawn.m_OffObject` points at a `JVLmock_` object or at an object inside one.
+- A `RandomSpawn` on a `JVLmock_` object, or inside one, has an `m_OffObject`.
 
 ```
 uv run --with UnityPy python tools/check_mock_off_objects.py plugins/Bundles "More World Locations_AIO/assets"
