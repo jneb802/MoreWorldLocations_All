@@ -9,36 +9,43 @@ These rules apply to every location and dungeon room prefab that MWL ships in an
 Do not set `m_OffObject` to a `JVLmock_` object or to an object inside one.
 
 - Cause: when MWL registers a prefab, Jotunn changes every reference to a `JVLmock_` object into a reference to the registered prefab with the same name. Then it replaces the mock with a copy of that prefab. `m_OffObject` then points at the registered prefab, not at the copy in the location.
-- Effect: after every spawn, `RandomSpawn.Reset()` turns the registered prefab off. Every later copy of that prefab is created inactive. For `MWL_StoneCircle1` the registered `MWL_Waystone` went off. Locations with a waystone then failed in `ZoneSystem.SpawnLocation` and spawned again on each zone load (issue #173).
+- Effect: after every spawn, `RandomSpawn.Reset()` turns the registered prefab off. Every later copy of that prefab is created inactive. In MWL 5.2.5, `MWL_StoneCircle1` turned the registered `MWL_Waystone` off. Locations with a waystone then failed in `ZoneSystem.SpawnLocation` and spawned again on each zone load (issue #173).
 
-### What to do
+What to do depends on the object that the roll must hide.
+
+### Room parts with no ZNetView: put the mock in a plain parent
+
+Use this for floor pieces, walls and other objects that have no `ZNetView`.
 
 1. Make a plain empty GameObject at the position of the mock. Give it the same parent as the mock.
-2. Name it `Random<Thing>`, for example `RandomWaystone` or `RandomFloor`. Do not start the name with `JVLmock_`.
+2. Name it `Random<Thing>`, for example `RandomFloor`. Do not start the name with `JVLmock_`.
 3. Do not add a `RandomSpawn` or any other component to it.
 4. Move the mock into it. Set the mock's local position to zero.
 5. Set `m_OffObject` to the new parent object.
 
-Example from `MWL_StoneCircle1`:
+Example from `CD_Lower_Cell1`:
 
 ```
-MWL_StoneCircle1
-├── RandomShrine            RandomSpawn, m_OffObject = RandomWaystone
-│   └── JVLmock_MWL_Shrine
-└── RandomWaystone          no components except Transform
-    └── JVLmock_MWL_Waystone
+Blueprint
+├── Random1                 RandomSpawn 50 %, m_OffObject = RandomFloor
+│   ├── JVLmock_CD_kit_iron_floor_2x2
+│   └── JVLmock_SunkenKit_int_floor_4x4
+└── RandomFloor             no components except Transform
+    └── JVLmock_SunkenKit_int_floor_4x4
 ```
 
-### Limit: an inactive parent does not stop a network object
+### Network objects (with a ZNetView): do not use an off object
 
-`ZoneSystem.SpawnLocation` and `DungeonGenerator` spawn each object that has a `ZNetView` when that object's own `activeSelf` is true. They do not check the parent. When the off object is a parent of a network prefab (a waystone, a chest), the network prefab still spawns when the roll turns the parent off.
+A parent object does not work for an object that has a `ZNetView`, for example a waystone, a shrine or a chest.
 
-- The parent does hide objects that have no `ZNetView`, for example floor pieces in a dungeon room.
-- For `MWL_StoneCircle1` the waystone spawns every time. The shrine still spawns on its roll.
+- Cause: `ZoneSystem.SpawnLocation` (`ZoneSystem.cs`, line 1689) and `DungeonGenerator` (`DungeonGenerator.cs`, line 698) spawn each object that has a `ZNetView` when that object's own `activeSelf` is true. They do not check its parents. An inactive parent does not stop the spawn.
+- Effect: the network object spawns every time, whatever the roll.
+
+Do not make an either/or choice between two network objects. Keep one of them, or give each its own `RandomSpawn` with no off object. `MWL_StoneCircle1` keeps the shrine (`RandomShrine`, 50 %) and has no waystone.
 
 ### A RandomSpawn on a mock does nothing
 
-Jotunn replaces a `JVLmock_` object with a copy of the registered prefab. A `RandomSpawn` on the mock object, and its `m_OffObject` value, are removed with it. The copy uses the settings of the registered prefab. Put a `RandomSpawn` that a room needs on a plain object, not on a mock.
+Jotunn replaces a `JVLmock_` object with a copy of the registered prefab. A `RandomSpawn` on the mock object, and its `m_OffObject` value, are removed with it. The copy uses the settings of the registered prefab. Put a `RandomSpawn` that a location or room needs on a plain object, not on a mock.
 
 ## Check the bundles
 
