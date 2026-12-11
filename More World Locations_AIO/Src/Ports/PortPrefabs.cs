@@ -1,7 +1,9 @@
 using Jotunn.Entities;
+using Jotunn.Managers;
 using More_World_Locations_AIO.Managers;
 using UnityEngine;
 using JotunnPrefabManager = Jotunn.Managers.PrefabManager;
+using Object = UnityEngine.Object;
 
 namespace More_World_Locations_AIO.Shipments;
 
@@ -34,12 +36,18 @@ public static class PortPrefabs
     // Ports 1-9 reference JVLmock_PortTrader, which Jotunn resolves to this prefab.
     private static void AddPortTrader()
     {
-        GameObject portTrader = JotunnPrefabManager.Instance.CreateClonedPrefab("PortTrader", "Haldor");
-        if (portTrader == null)
+        GameObject haldor = JotunnPrefabManager.Instance.GetPrefab("Haldor");
+        if (haldor == null)
         {
-            Debug.LogError("PortPrefabs: could not clone 'Haldor' for 'PortTrader'");
+            Debug.LogError("PortPrefabs: could not find 'Haldor' for 'PortTrader'");
             return;
         }
+
+        // CreateClonedPrefab refuses the name: the PortInit trader blueprint has a child named PortTrader.
+        GameObject inactiveParent = new GameObject("MWL_PortTraderClone");
+        inactiveParent.SetActive(false);
+        Object.DontDestroyOnLoad(inactiveParent);
+        GameObject portTrader = AssetManager.Instance.ClonePrefab(haldor, "PortTrader", inactiveParent.transform);
 
         PortTrader trader = portTrader.AddComponent<PortTrader>();
         if (portTrader.TryGetComponent(out Trader vanillaTrader))
@@ -58,6 +66,7 @@ public static class PortPrefabs
         portTrader.AddComponent<Port>();
 
         JotunnPrefabManager.Instance.AddPrefab(new CustomPrefab(portTrader, fixReference: false));
+        Object.Destroy(inactiveParent);
         ShipmentManager.PrefabsToSearch.Add("PortTrader");
     }
 }
