@@ -125,6 +125,10 @@ public static class PortMap
     {
         if (!s_open || s_originZdo != fromPort || Minimap.instance == null) return false;
         AddPins(destinations, approve, true);
+        if (s_entries.Count > 0) return true;
+        // Opened for the other mods' answers, which offered nothing either.
+        Close(true);
+        Player.m_localPlayer?.Message(MessageHud.MessageType.Center, LocalKeys.NoKnownPorts);
         return true;
     }
 
