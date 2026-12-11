@@ -80,7 +80,6 @@ namespace More_World_Locations_AIO
             SetupWatcher();
 
             Prefabs.LoadPrefabBundles();
-            PortPrefabs.LoadPrefabBundles();
             
             // Trader setup
             MinimapTraderIcons.LoadIcons();
