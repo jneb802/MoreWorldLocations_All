@@ -18,13 +18,8 @@ public class RoomExtras : MonoBehaviour
     [HarmonyPatch]
     private static class Patches
     {
-        [HarmonyPatch(typeof(DungeonGenerator), nameof(DungeonGenerator.SetupAvailableRooms))]
-        [HarmonyPostfix]
-        [HarmonyPriority(Priority.Last)]
-        private static void OnDungeonGeneratorSetupAvailableRooms() => RoomExtras.OnDungeonGeneratorSetupAvailableRooms();
-
         [HarmonyPatch(typeof(DungeonGenerator), nameof(DungeonGenerator.Generate), typeof(int), typeof(ZoneSystem.SpawnMode))]
-        [HarmonyPostfix]
+        [HarmonyPrefix]
         private static void OnDungeonGeneratorGenerate() => RoomExtras.OnDungeonGeneratorGenerate();
 
         [HarmonyPatch(typeof(DungeonGenerator), nameof(DungeonGenerator.PlaceOneRoom))]
@@ -34,20 +29,6 @@ public class RoomExtras : MonoBehaviour
         [HarmonyPatch(typeof(DungeonGenerator), nameof(DungeonGenerator.PlaceRoom), typeof(RoomConnection), typeof(DungeonDB.RoomData), typeof(ZoneSystem.SpawnMode))]
         [HarmonyPostfix]
         private static void OnDungeonGeneratorPlaceRoom(bool __result, DungeonDB.RoomData roomData) => RoomExtras.OnDungeonGeneratorPlaceRoom(__result, roomData);
-    }
-
-    private static void OnDungeonGeneratorSetupAvailableRooms()
-    {
-        foreach (DungeonDB.RoomData roomData in DungeonGenerator.m_availableRooms)
-        {
-            if (roomData.m_prefab.IsLoaded
-                && roomData.RoomInPrefab.TryGetComponent(out RoomExtras extras)
-                && extras?.PlacementLimit > 0)
-            {
-                string key = !string.IsNullOrEmpty(extras.PlacementGroup) ? extras.PlacementGroup : extras.name;
-                placements[key] = 0;
-            }
-        }
     }
 
     private static void OnDungeonGeneratorGenerate()
@@ -68,28 +49,35 @@ public class RoomExtras : MonoBehaviour
         DungeonDB.RoomData roomData = DungeonGenerator.m_availableRooms
             .FirstOrDefault(r => string.Equals(lastRoomPlaced, r.RoomInPrefab.name));
 
-        if (roomData == null || !roomData.RoomInPrefab.TryGetComponent(out RoomExtras extras)) return;
-        if (extras.PlacementLimit == 0) return;
+        if (roomData != null) CountPlacement(roomData);
+    }
 
-        if (!string.IsNullOrEmpty(extras.PlacementGroup) && placements.ContainsKey(extras.PlacementGroup))
+    // Counts one placement of the room and removes it from the available rooms when it reaches its
+    // placement limit. Call this for a room placed outside DungeonGenerator.PlaceOneRoom.
+    // The count starts at 0 for each room or group on its first placement. (Starting the counts in
+    // SetupAvailableRooms did not work: the room prefabs are not loaded yet at that point, so most
+    // dungeons had no limit.)
+    public static void CountPlacement(DungeonDB.RoomData roomData)
+    {
+        if (!roomData.RoomInPrefab.TryGetComponent(out RoomExtras extras) || extras.PlacementLimit == 0) return;
+
+        bool inGroup = !string.IsNullOrEmpty(extras.PlacementGroup);
+        string key = inGroup ? extras.PlacementGroup : extras.name;
+        placements.TryGetValue(key, out int count);
+        placements[key] = ++count;
+        if (count < extras.PlacementLimit) return;
+
+        if (inGroup)
         {
-            int count = placements[extras.PlacementGroup] += 1;
-            if (count >= extras.PlacementLimit)
-            {
-                Debug.Log($"[{nameof(RoomExtras)}] Removing group {extras.PlacementGroup}, limit reached {count}");
-                DungeonGenerator.m_tempRooms.RemoveAll(r => r.RoomInPrefab.TryGetComponent(out RoomExtras re) && re.PlacementGroup == extras.PlacementGroup);
-                DungeonGenerator.m_availableRooms.RemoveAll(r => r.RoomInPrefab.TryGetComponent(out RoomExtras re) && re.PlacementGroup == extras.PlacementGroup);
-            }
+            Debug.Log($"[{nameof(RoomExtras)}] Removing group {extras.PlacementGroup}, limit reached {count}");
+            DungeonGenerator.m_tempRooms.RemoveAll(r => r.RoomInPrefab.TryGetComponent(out RoomExtras re) && re.PlacementGroup == extras.PlacementGroup);
+            DungeonGenerator.m_availableRooms.RemoveAll(r => r.RoomInPrefab.TryGetComponent(out RoomExtras re) && re.PlacementGroup == extras.PlacementGroup);
         }
-        else if (placements.ContainsKey(extras.name))
+        else
         {
-            int count = placements[extras.name] += 1;
-            if (count >= extras.PlacementLimit)
-            {
-                Debug.Log($"[{nameof(RoomExtras)}] Removing {extras.name}, limit reached {count}");
-                DungeonGenerator.m_tempRooms.Remove(roomData);
-                DungeonGenerator.m_availableRooms.Remove(roomData);
-            }
+            Debug.Log($"[{nameof(RoomExtras)}] Removing {extras.name}, limit reached {count}");
+            DungeonGenerator.m_tempRooms.Remove(roomData);
+            DungeonGenerator.m_availableRooms.Remove(roomData);
         }
     }
 }
