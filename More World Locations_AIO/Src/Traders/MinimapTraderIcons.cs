@@ -32,6 +32,8 @@ public class MinimapTraderIcons
     public static Minimap.LocationSpriteData port4Icon;
     public static Minimap.LocationSpriteData port5Icon;
     public static Minimap.LocationSpriteData port6Icon;
+    public static readonly string[] port7Names = { "MWL_Port7_Igloo22", "MWL_Port7_Lighthouse", "MWL_Port7_DeepNorth" };
+    public static Minimap.LocationSpriteData[] port7Icons = new Minimap.LocationSpriteData[0];
     
     public static void LoadIcons()
     {
@@ -153,6 +155,16 @@ public class MinimapTraderIcons
             m_name = "MWL_Port6",
             m_icon = achorSprite
         };
+
+        port7Icons = new Minimap.LocationSpriteData[port7Names.Length];
+        for (int i = 0; i < port7Names.Length; i++)
+        {
+            port7Icons[i] = new Minimap.LocationSpriteData
+            {
+                m_name = port7Names[i],
+                m_icon = achorSprite
+            };
+        }
     }
     
     [HarmonyPatch(typeof(Minimap), nameof(Minimap.Awake))]
@@ -227,6 +239,13 @@ public class MinimapTraderIcons
             if (__instance.GetLocationIcon(port6Icon.m_name) == null)
             {
                 __instance.m_locationIcons.Add(port6Icon);
+            }
+            foreach (Minimap.LocationSpriteData port7Icon in port7Icons)
+            {
+                if (__instance.GetLocationIcon(port7Icon.m_name) == null)
+                {
+                    __instance.m_locationIcons.Add(port7Icon);
+                }
             }
         }
     }
