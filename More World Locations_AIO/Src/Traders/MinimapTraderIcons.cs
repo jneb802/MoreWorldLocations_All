@@ -32,8 +32,8 @@ public class MinimapTraderIcons
     public static Minimap.LocationSpriteData port4Icon;
     public static Minimap.LocationSpriteData port5Icon;
     public static Minimap.LocationSpriteData port6Icon;
-    public static readonly string[] port7Names = { "MWL_Port7_Igloo22", "MWL_Port7_Lighthouse", "MWL_Port7_DeepNorth" };
-    public static Minimap.LocationSpriteData[] port7Icons = new Minimap.LocationSpriteData[0];
+    public static readonly string[] deepNorthPortNames = { "MWL_Port7", "MWL_Port8", "MWL_Port9" };
+    public static Minimap.LocationSpriteData[] deepNorthPortIcons = new Minimap.LocationSpriteData[0];
     
     public static void LoadIcons()
     {
@@ -156,12 +156,12 @@ public class MinimapTraderIcons
             m_icon = achorSprite
         };
 
-        port7Icons = new Minimap.LocationSpriteData[port7Names.Length];
-        for (int i = 0; i < port7Names.Length; i++)
+        deepNorthPortIcons = new Minimap.LocationSpriteData[deepNorthPortNames.Length];
+        for (int i = 0; i < deepNorthPortNames.Length; i++)
         {
-            port7Icons[i] = new Minimap.LocationSpriteData
+            deepNorthPortIcons[i] = new Minimap.LocationSpriteData
             {
-                m_name = port7Names[i],
+                m_name = deepNorthPortNames[i],
                 m_icon = achorSprite
             };
         }
@@ -240,11 +240,11 @@ public class MinimapTraderIcons
             {
                 __instance.m_locationIcons.Add(port6Icon);
             }
-            foreach (Minimap.LocationSpriteData port7Icon in port7Icons)
+            foreach (Minimap.LocationSpriteData deepNorthPortIcon in deepNorthPortIcons)
             {
-                if (__instance.GetLocationIcon(port7Icon.m_name) == null)
+                if (__instance.GetLocationIcon(deepNorthPortIcon.m_name) == null)
                 {
-                    __instance.m_locationIcons.Add(port7Icon);
+                    __instance.m_locationIcons.Add(deepNorthPortIcon);
                 }
             }
         }

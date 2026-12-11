@@ -626,14 +626,14 @@ public static class LocationDefinitions
         new() { Name = "MWL_Port6", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port6.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 1, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
 
-        new() { Name = "MWL_Port7_Igloo22", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port7_Igloo22.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
-
-        new() { Name = "MWL_Port7_Lighthouse", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port7_Lighthouse.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
-
-        new() { Name = "MWL_Port7_DeepNorth", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port7_DeepNorth.prefab",
+        new() { Name = "MWL_Port7", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port7.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 16, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+
+        new() { Name = "MWL_Port8", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port8.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+
+        new() { Name = "MWL_Port9", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port9.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
     };
 
     // ── Traders ──────────────────────────────────────────────────────────

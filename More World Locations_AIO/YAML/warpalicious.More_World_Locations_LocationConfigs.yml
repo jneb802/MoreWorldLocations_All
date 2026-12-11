@@ -201,9 +201,9 @@ Ports:
   MWL_Port4: 10
   MWL_Port5: 3
   MWL_Port6: 10
-  MWL_Port7_Igloo22: 10
-  MWL_Port7_Lighthouse: 10
-  MWL_Port7_DeepNorth: 10
+  MWL_Port7: 10
+  MWL_Port8: 10
+  MWL_Port9: 10
 
 Traders:
   MWL_BlackForestBlacksmith1: 5
