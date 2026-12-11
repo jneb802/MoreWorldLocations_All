@@ -508,6 +508,8 @@ public class Port : MonoBehaviour, Interactable, Hoverable
         public readonly Vector3 position;
         public readonly List<Shipment> deliveries;
         public readonly List<Shipment> shipments;
+        /// <summary>A fixed coin cost set by another mod's travel (PortApi); null for MWL's own teleport cost.</summary>
+        internal readonly int? Fare;
         
         private double _estimatedDuration;
         private double EstimatedDuration
@@ -540,6 +542,18 @@ public class Port : MonoBehaviour, Interactable, Hoverable
             shipments = ShipmentManager.GetShipments(portID.GUID)
                 .Where(shipment => shipment.CanAccess(Player.m_localPlayer))
                 .ToList();
+        }
+        /// <summary>A port offered at a fixed fare by another mod's travel (PortApi.OpenTravelMap).</summary>
+        internal PortInfo(ZDO zdo, int fare) : this(zdo) => Fare = Mathf.Max(0, fare);
+
+        /// <summary>Another mod's travel destination at a fixed fare (PortApi.AddPortMapDestinations).</summary>
+        internal PortInfo(string guid, string name, Vector3 position, int fare)
+        {
+            portID = new ShipmentManager.PortID(guid, name);
+            this.position = position;
+            deliveries = new List<Shipment>();
+            shipments = new List<Shipment>();
+            Fare = Mathf.Max(0, fare);
         }
         public void Reload()
         {

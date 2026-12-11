@@ -34,12 +34,10 @@ public static class PortMap
     public static bool IsOpen => s_open;
 
     private static bool s_open;
-    /// <summary>The port the map was opened from; null when a road travel stop opened it.</summary>
+    /// <summary>The port the map was opened from; null when another mod's travel opened it (PortApi.OpenTravelMap).</summary>
     private static Port? s_origin;
+    private static ZDO? s_originZdo;
     private static string s_originName = "";
-    /// <summary>Road travel: the port GUIDs offered, and the check run before paying (RoadTravelPorts).</summary>
-    private static ICollection<string>? s_onlyPorts;
-    private static Action<Port.PortInfo, Action>? s_approve;
     private static int s_pinType = -1;
     private static readonly List<PortEntry> s_entries = new();
     private static readonly List<PortEntry> s_favorites = new();
@@ -58,6 +56,10 @@ public static class PortMap
         public Minimap.PinData Pin = null!;
         public bool Favorite;
         public bool Adopted; // the location pin the mod already shows for this port, labeled for the picker
+        /// <summary>Another mod's travel (PortApi): asked with the id before it takes the fare and teleports.</summary>
+        public Action<string, Action>? Approve;
+        /// <summary>Another mod's destination, not a port: it cannot be a favorite.</summary>
+        public bool External;
     }
 
     // ------------------------------------------------------------------ open / close
@@ -75,21 +77,23 @@ public static class PortMap
     }
 
     /// <summary>
-    /// Opens the picker from a road travel stop (RoadTravelPorts.OpenRoadTravelMap): only the known ports among
-    /// <paramref name="onlyPorts"/> are offered, and once the player confirms, <paramref name="approve"/> is asked first; it
-    /// calls its action to pay and teleport as the port teleport does. Closing it does not return to a port panel.
+    /// Opens the picker from another mod's travel point (PortApi.OpenTravelMap): only the known ports among
+    /// <paramref name="fares"/> are offered, each at its fare, and once the player confirms, <paramref name="approve"/> is
+    /// asked first; it calls its action to pay and teleport as the port teleport does. Closing it does not return to a port panel.
     /// </summary>
-    internal static void OpenForRoadTravel(Vector3 position, string name, ICollection<string> onlyPorts, Action<Port.PortInfo, Action> approve) =>
-        OpenFrom(position, name, null, null, onlyPorts, approve);
+    internal static void OpenForTravel(Vector3 position, string name, IDictionary<string, int> fares, Action<string, Action> approve) =>
+        OpenFrom(position, name, null, null, fares, approve);
 
-    private static void OpenFrom(Vector3 position, string name, Port? origin, ZDO? originZdo, ICollection<string>? onlyPorts,
-        Action<Port.PortInfo, Action>? approve)
+    private static void OpenFrom(Vector3 position, string name, Port? origin, ZDO? originZdo, IDictionary<string, int>? fares,
+        Action<string, Action>? approve)
     {
         if (Minimap.instance == null || Player.m_localPlayer == null || !Available) return;
         if (s_open) Close(false);
 
-        List<Port.PortInfo> ports = CollectPorts(originZdo, onlyPorts);
-        if (ports.Count == 0)
+        List<Port.PortInfo> ports = CollectPorts(originZdo, fares);
+        // From a port, other mods may still add destinations once the map is open (PortApi.AddPortMapDestinations).
+        bool sources = origin != null && originZdo != null && PortApi.HasPortMapSources;
+        if (ports.Count == 0 && !sources)
         {
             Player.m_localPlayer.Message(MessageHud.MessageType.Center, LocalKeys.NoKnownPorts);
             return;
@@ -101,19 +105,27 @@ public static class PortMap
         if (Minimap.instance.m_mode != Minimap.MapMode.Large) return;
 
         s_origin = origin;
+        s_originZdo = originZdo;
         s_originName = name;
-        s_onlyPorts = onlyPorts;
-        s_approve = approve;
         s_open = true;
         s_hovered = null;
         s_favoriteIndex = -1;
         s_cycleIndex = -1;
 
-        AddPins(ports);
+        AddPins(ports, approve, false);
         ApplyIconFilters();
         MapHints.Show(true);
         EnsureSidebar().Show();
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
+        if (sources) PortApi.PortMapOpened(originZdo!, position);
+    }
+
+    /// <summary>PortApi.AddPortMapDestinations: false unless the map is open from <paramref name="fromPort"/>.</summary>
+    internal static bool AddDestinations(ZDO fromPort, List<Port.PortInfo> destinations, Action<string, Action> approve)
+    {
+        if (!s_open || s_originZdo != fromPort || Minimap.instance == null) return false;
+        AddPins(destinations, approve, true);
+        return true;
     }
 
     private static void Close(bool returnToPortUi)
@@ -148,25 +160,25 @@ public static class PortMap
 
         Port? origin = s_origin;
         s_origin = null;
+        s_originZdo = null;
         s_originName = "";
-        s_onlyPorts = null;
-        s_approve = null;
         if (!returnToPortUi || origin == null || PortUI.instance == null) return;
         if (origin.m_view == null || !origin.m_view.IsValid()) return;
         if (Player.m_localPlayer == null || Player.m_localPlayer.IsDead()) return;
         PortUI.instance.Show(origin);
     }
 
-    private static List<Port.PortInfo> CollectPorts(ZDO? originZdo, ICollection<string>? onlyPorts)
+    private static List<Port.PortInfo> CollectPorts(ZDO? originZdo, IDictionary<string, int>? fares)
     {
         List<Port.PortInfo> ports = new();
         if (Player.m_localPlayer == null) return ports;
         foreach (ZDO port in ShipmentManager.GetPorts())
         {
             if (port == originZdo) continue;
-            Port.PortInfo info = new Port.PortInfo(port);
+            int fare = 0;
+            if (fares != null && !fares.TryGetValue(port.GetString("PortGUID"), out fare)) continue;
+            Port.PortInfo info = fares != null ? new Port.PortInfo(port, fare) : new Port.PortInfo(port);
             if (string.IsNullOrEmpty(info.portID.Name)) continue;
-            if (onlyPorts != null && !onlyPorts.Contains(info.portID.GUID)) continue;
             if (!Player.m_localPlayer.IsKnownPort(info.portID)) continue;
             ports.Add(info);
         }
@@ -176,14 +188,14 @@ public static class PortMap
     // Discovered port locations already carry a large anchor pin (a vanilla location pin with the
     // mod's icon). Labeling that pin is cleaner than stacking a second one on top of it; a port
     // without one gets its own pin of the same size.
-    private static void AddPins(List<Port.PortInfo> ports)
+    private static void AddPins(List<Port.PortInfo> ports, Action<string, Action>? approve, bool external)
     {
         Minimap map = Minimap.instance;
         Minimap.PinType type = s_pinType >= 0 ? (Minimap.PinType)s_pinType : Minimap.PinType.Icon4;
         HashSet<Minimap.PinData> taken = new();
         foreach (Port.PortInfo info in ports)
         {
-            Minimap.PinData? pin = FindLocationPin(map, info.position, taken);
+            Minimap.PinData? pin = external ? null : FindLocationPin(map, info.position, taken);
             bool adopted = pin != null;
             if (pin == null)
             {
@@ -197,7 +209,7 @@ public static class PortMap
                 pin.m_NamePinData = new Minimap.PinNameData(pin);
                 map.m_pinUpdateRequired = true;
             }
-            s_entries.Add(new PortEntry { Info = info, Pin = pin, Adopted = adopted });
+            s_entries.Add(new PortEntry { Info = info, Pin = pin, Adopted = adopted, Approve = approve, External = external });
         }
         s_entries.Sort((a, b) => string.Compare(a.Info.portID.Name, b.Info.portID.Name, StringComparison.OrdinalIgnoreCase));
         RefreshFavorites();
@@ -351,7 +363,7 @@ public static class PortMap
     /// <summary>Takes the fee and goes. Callers run CheckTeleport first.</summary>
     internal static void PayAndTeleport(Player player, Port.PortInfo info)
     {
-        if (!player.NoCostCheat()) PortUI.ConsumeTeleportRequirements(player, PortUI.GetTeleportRequirements(info));
+        if (!player.NoCostCheat()) PortUI.ConsumeTeleportRequirements(player, TravelRequirements(info));
         player.TeleportTo(info.position, Quaternion.identity, true);
     }
 
@@ -362,7 +374,7 @@ public static class PortMap
         // Re-checked here: the popup may have been answered after the player lost coins or the map.
         if (!CheckTeleport(player, entry.Info)) return;
         Port.PortInfo destination = entry.Info;
-        Action<Port.PortInfo, Action>? approve = s_approve;
+        Action<string, Action>? approve = entry.Approve;
         Close(false); // also consumes the pad press that answered the confirmation
         Minimap.instance.SetMapMode(Minimap.MapMode.Small);
         if (approve == null)
@@ -370,8 +382,8 @@ public static class PortMap
             PayAndTeleport(player, destination);
             return;
         }
-        // Road travel: the caller checks first (its server), then pays and teleports through here.
-        approve(destination, () =>
+        // Another mod's travel: the caller checks first (its server), then pays and teleports through here.
+        approve(destination.portID.GUID, () =>
         {
             Player? traveller = Player.m_localPlayer;
             if (traveller != null && CheckTeleport(traveller, destination)) PayAndTeleport(traveller, destination);
@@ -379,12 +391,19 @@ public static class PortMap
     }
 
     internal static bool CanAfford(Player player, Port.PortInfo info) =>
-        player.NoCostCheat() || PortUI.HasTeleportRequirements(player, PortUI.GetTeleportRequirements(info));
+        player.NoCostCheat() || PortUI.HasTeleportRequirements(player, TravelRequirements(info));
+
+    /// <summary>A fixed fare from another mod's travel, else MWL's own teleport cost.</summary>
+    private static List<Manifest.Requirement> TravelRequirements(Port.PortInfo info) =>
+        info.Fare is not int fare ? PortUI.GetTeleportRequirements(info) : fare <= 0 ? new List<Manifest.Requirement>() : new List<Manifest.Requirement>
+        {
+            new() { Item = ShipmentManager.CurrencyItem ?? ObjectDB.instance.GetItemPrefab("Coins").GetComponent<ItemDrop>().m_itemData, Amount = fare }
+        };
 
     /// <summary>"Cost: 42 Coins" (red when unaffordable) or "Cost: Free". Not yet localized.</summary>
     internal static string CostText(Player player, Port.PortInfo info)
     {
-        List<Manifest.Requirement> cost = PortUI.GetTeleportRequirements(info);
+        List<Manifest.Requirement> cost = TravelRequirements(info);
         if (cost.Count == 0 || player.NoCostCheat())
         {
             return $"{LocalKeys.Cost}: <color=yellow>{LocalKeys.Free}</color>";
@@ -395,7 +414,7 @@ public static class PortMap
 
     private static void ToggleFavorite(PortEntry? entry)
     {
-        if (entry == null || Player.m_localPlayer == null) return;
+        if (entry == null || entry.External || Player.m_localPlayer == null) return;
         Player.m_localPlayer.ToggleFavoritePort(entry.Info.portID);
         PortEntry? highlighted = CurrentTarget();
         RefreshFavorites();
@@ -766,9 +785,8 @@ public static class PortMap
         {
             s_open = false;
             s_origin = null;
+            s_originZdo = null;
             s_originName = "";
-            s_onlyPorts = null;
-            s_approve = null;
             s_entries.Clear();
             s_favorites.Clear();
             s_hovered = null;
