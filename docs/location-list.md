@@ -17,7 +17,7 @@ This list is for MWL 5.2.5. It has 194 locations.
   - Trainer: an NPC that sells skill books.
   - Location: everything else (ruins, towers, houses, altars, forts and so on).
 - **Per world**: how many the game tries to place in a new world. The real number is often lower because not every spot fits. You can change it in `warpalicious.More_World_Locations_LocationConfigs.yml` in your config folder. 0 turns a location off.
-- **Notes**: the NPC's name, Shrine if the location has an Odin's Shrine, and Waystone if it has an Odin's Waystone. 14 locations have a waystone.
+- **Notes**: the NPC's name, Shrine if the location has an Odin's Shrine, and Waystone if it has an Odin's Waystone. 13 locations have a waystone.
 
 Ports, traders, blacksmiths and trainers can also be turned off in the MWL BepInEx config (`Enable Port Locations`, `Enable Traders`, `Enable Trainers`). When they are off they don't spawn.
 
@@ -155,7 +155,7 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 | `MWL_GuckPit1` | Location | 15 |  |
 | `MWL_Shipyard1` | Location | 20 |  |
 | `MWL_StoneBeacon1` | Location | 15 |  |
-| `MWL_StoneCircle1` | Location | 10 | Shrine, Waystone |
+| `MWL_StoneCircle1` | Location | 10 | Shrine |
 | `MWL_SwampAltar1` | Location | 15 | Shrine |
 | `MWL_SwampAltar2` | Location | 10 | Shrine |
 | `MWL_SwampAltar3` | Location | 10 | Shrine |
