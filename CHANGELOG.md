@@ -1,5 +1,14 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 5.2.6     | - Fixed waystone locations duplicating on every zone load (`MWL_SwampTower1` was the worst). After any `MWL_StoneCircle1` spawned, the waystone prefab got turned off, so every later location with a waystone failed to spawn and spawned again on the next load. This piled up objects until the client lagged out and the server crashed. |
+|           | - Removed the waystone from `MWL_StoneCircle1`. The shrine still has its 50% chance. |
+|           | - Underground Ruins chest spots that picked between a trap chest and a loot chest now always hold one chest. `BFD_ModularEnd7` used to spawn both. |
+|           | - Forbidden Catacombs floor pieces that roll on or off can no longer turn off the floor prefab for later rooms. |
+|           | - Fixed the Underground Ruins puzzle. New dungeons always get exactly one puzzle room and one solution room. Before, about 4 in 10 were missing one of them, so the lever did nothing. |
+|           | - The puzzle now accepts the pattern in any rotation, since the two rooms can face different ways. |
+|           | - Old dungeons that never got a solution room can now be opened with a core on every stand. |
+|           | - Removed the `8_PuzzleStand` missing prefab warning at startup. |
+|           | - Existing dungeons keep their saved rooms, and objects that already duplicated stay in the world. Update both server and clients to 5.2.6. |
 | 5.2.5     | - Fixed Mindrip Hollow (`MWL_MinddripHallow1`) failing to spawn with a null instantiate error. The interior environment now loads from the game at startup. |
 |           | - Fixed Underground Ruins room lights in `BFD_Modular12_Solution` and `BFD_Modular14` being treated as unresolved Jotunn mocks. This removes 153 warnings and a freeze of about a third of a second on the first Underground Ruins dungeon of each session. |
 |           | - Stone Tower Ruins and Ruined Root Tower vines now always load, regardless of what was in memory when Jotunn built its cache. |
