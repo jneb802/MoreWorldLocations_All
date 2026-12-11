@@ -220,3 +220,4 @@ Trainers:
 Dungeons:
   BFD_Exterior: 30
   CD_Exterior1: 30
+  MC_Exterior1: 0 # Unfinished dungeon (#183); place manually for testing.
