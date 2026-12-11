@@ -1,4 +1,5 @@
 using Jotunn.Configs;
+using More_World_Locations_AIO.Dungeons;
 
 namespace More_World_Locations_AIO;
 
@@ -679,6 +680,9 @@ public static class LocationDefinitions
 
         new() { Name = "CD_Exterior1", AssetPath = "Assets/WarpProjects/Dungeons/ForbiddenCatacombs/CD_Exterior1.prefab", DungeonTheme = "CD_Catacomb", InteriorPrefabName = "InteriorEnvironmentZoneForce",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, BiomeArea = Heightmap.BiomeArea.Median, Priotized = true, ExteriorRadius = 12, ClearArea = true, RandomRotation = false, Group = "Dungeon_Catacomb", MinDistanceFromSimilar = 512, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance } },
+
+        new() { Name = "MC_Exterior1", AssetPath = "Assets/WarpProjects/CryptRecovery/Exterior/MC_Exterior1.prefab", DungeonTheme = CryptsCavernsDungeon.ThemeName, InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, BiomeArea = Heightmap.BiomeArea.Median, Priotized = true, ExteriorRadius = 24, ClearArea = true, RandomRotation = false, Group = "Dungeon_CryptsCaverns", MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 10, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
     };
 
 }

@@ -6,6 +6,7 @@ public static class DungeonPackDB
     {
         UndergroundRuinsPack.Pack,
         ForbiddenCatacombsPack.Pack,
+        CryptsCavernsPack.Pack,
     };
 
     public static bool IsPackGenerator(string prefabName)
