@@ -41,8 +41,6 @@
 
     <!-- Embedded Resources -->
     <ItemGroup>
-        <EmbeddedResource Include="assets/ports" />
-        <EmbeddedResource Include="assets/portlocation" />
         <EmbeddedResource Include="assets/portbundle" />
         <EmbeddedResource Include="YAML/warpalicious.More_World_Locations_CreatureLists.yml" />
         <EmbeddedResource Include="YAML/warpalicious.More_World_Locations_LootLists.yml" />

@@ -1,98 +1,63 @@
-using System.Reflection;
-using Jotunn.Configs;
 using Jotunn.Entities;
-using Jotunn.Managers;
-using Jotunn.Utils;
-using TMPro;
+using More_World_Locations_AIO.Managers;
 using UnityEngine;
-using UnityEngine.UI;
+using JotunnPrefabManager = Jotunn.Managers.PrefabManager;
 
 namespace More_World_Locations_AIO.Shipments;
 
-public class PortPrefabs
+public static class PortPrefabs
 {
-    public static AssetBundle portsBundle;
-    public static AssetBundle portsLocationBundle;
-    public static void LoadPrefabBundles()
+    // Port chests are exact copies of the vanilla chests. Existing worlds may hold them, so the names stay.
+    private static readonly (string Name, string VanillaSource)[] PortContainers =
     {
-        portsBundle = AssetUtils.LoadAssetBundleFromResources(
-            "ports",
-            Assembly.GetExecutingAssembly());
-        
-        portsLocationBundle = AssetUtils.LoadAssetBundleFromResources(
-            "portlocation",
-            Assembly.GetExecutingAssembly());
-    }
-    
+        ("MWL_portContainer_woodChest", "piece_chest_wood"),
+        ("MWL_portContainer_finewoodChest", "piece_chest"),
+        ("MWL_portContainer_blackmetalChest", "piece_chest_blackmetal"),
+    };
+
     public static void AddPortPrefabs()
     {
-        GameObject portTraderPrefab = portsBundle.LoadAsset<GameObject>("PortTrader");
-        if (portTraderPrefab == null)
+        AddPortTrader();
+
+        foreach ((string name, string vanillaSource) in PortContainers)
         {
-            Debug.LogError("Error: Could not load Port Trader prefab from bundle");
+            GameObject container = JotunnPrefabManager.Instance.CreateClonedPrefab(name, vanillaSource);
+            if (container == null)
+            {
+                Debug.LogError($"PortPrefabs: could not clone '{vanillaSource}' for '{name}'");
+                continue;
+            }
+            JotunnPrefabManager.Instance.AddPrefab(new CustomPrefab(container, fixReference: false));
         }
-        CustomPrefab portTraderCustomPrefab = new CustomPrefab(portTraderPrefab, true);
-        portTraderCustomPrefab.Prefab.AddComponent<Port>();
-        portTraderCustomPrefab.Prefab.AddComponent<PortTrader>();
-        
-        PrefabManager.Instance.AddPrefab(portTraderCustomPrefab);
-        ShipmentManager.PrefabsToSearch.Add("PortTrader");
-        
-        GameObject portContainerWoodChest = portsBundle.LoadAsset<GameObject>("MWL_portContainer_woodChest");
-        CustomPrefab MWL_portContainer_woodChest = new CustomPrefab(portContainerWoodChest, true);
-        PrefabManager.Instance.AddPrefab(MWL_portContainer_woodChest);
-        
-        GameObject portContainerFinewoodChest = portsBundle.LoadAsset<GameObject>("MWL_portContainer_finewoodChest");
-        CustomPrefab MWL_portContainer_finewoodChest = new CustomPrefab(portContainerFinewoodChest, true);
-        PrefabManager.Instance.AddPrefab(MWL_portContainer_finewoodChest);
-        
-        GameObject portContainerBlackmetalChest = portsBundle.LoadAsset<GameObject>("MWL_portContainer_blackmetalChest");
-        CustomPrefab MWL_portContainer_blackmetalChest = new CustomPrefab(portContainerBlackmetalChest, true);
-        PrefabManager.Instance.AddPrefab(MWL_portContainer_blackmetalChest);
-        
     }
 
-    public static void AddPortLocation()
+    // Ports 1-9 reference JVLmock_PortTrader, which Jotunn resolves to this prefab.
+    private static void AddPortTrader()
     {
-        LocationConfig locationConfig = new LocationConfig
+        GameObject portTrader = JotunnPrefabManager.Instance.CreateClonedPrefab("PortTrader", "Haldor");
+        if (portTrader == null)
         {
-            Quantity = 20, Biome = Heightmap.Biome.Meadows, Group = "Port", Priotized = true, RandomRotation = false,
-            ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f,
-            MaxTerrainDelta = 10f, MinAltitude = 0f, MinDistance = LocationDefinitions.LocationRings.Ring2.MinDistance,
-            InForest = false, BiomeArea = Heightmap.BiomeArea.Median
-        };
-        
-        LocationConfig locationConfig2 = new LocationConfig
+            Debug.LogError("PortPrefabs: could not clone 'Haldor' for 'PortTrader'");
+            return;
+        }
+
+        PortTrader trader = portTrader.AddComponent<PortTrader>();
+        if (portTrader.TryGetComponent(out Trader vanillaTrader))
         {
-            Quantity = 20, Biome = Heightmap.Biome.Meadows, Group = "Port", Priotized = true, RandomRotation = false,
-            ExteriorRadius = 16, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, SlopeRotation = true,
-            MaxTerrainDelta = 10f, MinAltitude = 0f, MaxAltitude = 1f, MinDistance = LocationDefinitions.LocationRings.Ring2.MinDistance,
-            InForest = false, BiomeArea = Heightmap.BiomeArea.Everything
-        };
-        
-        LocationConfig locationConfig3 = new LocationConfig
-        {
-            Quantity = 20, Biome = Heightmap.Biome.BlackForest, Group = "Port", Priotized = true, RandomRotation = false,
-            ExteriorRadius = 16, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, SlopeRotation = true,
-            MaxTerrainDelta = 10f, MinAltitude = 0f, MaxAltitude = 1f, MinDistance = LocationDefinitions.LocationRings.Ring2.MinDistance,
-            InForest = false, BiomeArea = Heightmap.BiomeArea.Everything
-        };
-        
-        GameObject portLocation = portsBundle.LoadAsset<GameObject>("MWL_PortLocation");
-        GameObject jotunnLocationContainer = ZoneManager.Instance.CreateLocationContainer(portLocation);
-        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
-        ZoneManager.Instance.AddCustomLocation(customLocation);
-        
-        GameObject portLocation2 = portsLocationBundle.LoadAsset<GameObject>("MWL_DragonPort1");
-        GameObject jotunnLocationContainer2 = ZoneManager.Instance.CreateLocationContainer(portLocation2);
-        CustomLocation customLocation2 = new CustomLocation(jotunnLocationContainer2, fixReference: true, locationConfig3);
-        ZoneManager.Instance.AddCustomLocation(customLocation2);
-        
-        GameObject portLocation3 = portsBundle.LoadAsset<GameObject>("MWL_PortStone1");
-        GameObject jotunnLocationContainer3 = ZoneManager.Instance.CreateLocationContainer(portLocation3);
-        CustomLocation customLocation3 = new CustomLocation(jotunnLocationContainer3, fixReference: true, locationConfig2);
-        ZoneManager.Instance.AddCustomLocation(customLocation3);
-        
-        ZoneManager.OnVanillaLocationsAvailable -= PortPrefabs.AddPortLocation;
+            trader.m_standRange = vanillaTrader.m_standRange;
+            trader.m_greetRange = vanillaTrader.m_greetRange;
+            trader.m_byeRange = vanillaTrader.m_byeRange;
+            trader.m_hideDialogDelay = vanillaTrader.m_hideDialogDelay;
+            trader.m_randomTalkInterval = vanillaTrader.m_randomTalkInterval;
+            trader.m_dialogHeight = vanillaTrader.m_dialogHeight;
+            trader.m_randomTalkFX = vanillaTrader.m_randomTalkFX;
+            trader.m_randomGreetFX = vanillaTrader.m_randomGreetFX;
+            trader.m_randomGoodbyeFX = vanillaTrader.m_randomGoodbyeFX;
+        }
+        portTrader.RemoveAllComponents<MonoBehaviour>(false, typeof(ZNetView), typeof(PortTrader));
+        portTrader.AddComponent<Port>();
+
+        JotunnPrefabManager.Instance.AddPrefab(new CustomPrefab(portTrader, fixReference: false));
+        ShipmentManager.PrefabsToSearch.Add("PortTrader");
     }
 }
