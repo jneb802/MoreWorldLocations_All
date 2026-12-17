@@ -21,6 +21,8 @@ public class AssetBundles
 
     public static string manifestPath = Path.Combine(BepInEx.Paths.PluginPath, "warpalicious-More_World_Locations_AIO", manifestFull);
 
+    private static string? bundlesDirectory;
+
     [HarmonyPatch(typeof(EntryPointSceneLoader), "Start")]
     public static class EntryPatch
     {
@@ -28,8 +30,33 @@ public class AssetBundles
         {
             string manifestPathFull = GetManifest();
             
-            if (manifestPathFull != null) Runtime.AddManifest(manifestPathFull);
+            if (manifestPathFull != null)
+            {
+                bundlesDirectory = FindNestedBundlesDirectory(manifestPathFull);
+                Runtime.AddManifest(manifestPathFull);
+            }
         }
+    }
+
+    // The manifest says its bundles are in ./Bundles beside it. Mod managers install the package's plugins/Bundles
+    // folder there, but server installers and manual unzips keep it at plugins/Bundles.
+    [HarmonyPatch(typeof(SoftReferenceableAssets.AssetBundleManifest), nameof(SoftReferenceableAssets.AssetBundleManifest.GetAbsoluteBundlesDirectory))]
+    public static class BundlesDirectoryPatch
+    {
+        public static void Postfix(string ___m_filepath, ref string __result)
+        {
+            if (bundlesDirectory != null && ___m_filepath == manifestPath) __result = bundlesDirectory;
+        }
+    }
+
+    private static string? FindNestedBundlesDirectory(string manifest)
+    {
+        string modDirectory = Path.GetDirectoryName(manifest);
+        string nested = Path.Combine(modDirectory, "plugins", "Bundles");
+        if (Directory.Exists(Path.Combine(modDirectory, "Bundles")) || !Directory.Exists(nested)) return null;
+
+        Debug.Log($"Found bundles folder: {nested}");
+        return nested;
     }
     
     public static string GetManifest()
