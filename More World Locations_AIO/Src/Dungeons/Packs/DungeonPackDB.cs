@@ -8,6 +8,19 @@ public static class DungeonPackDB
         ForbiddenCatacombsPack.Pack,
     };
 
+    public static bool IsPackGenerator(string prefabName)
+    {
+        foreach (MWLDungeonPack pack in All)
+        {
+            if (pack.DungeonGeneratorPrefab?.Name == prefabName)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
     public static void RegisterAll()
     {
         foreach (MWLDungeonPack pack in All)

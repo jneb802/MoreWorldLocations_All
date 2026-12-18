@@ -3,6 +3,25 @@
 | Unreleased | - Added `MWL_DvergrRockHut1` in Mistlands and `MWL_FulingWalkways1` in Plains. Default spawn quantities are 10 and 15 respectively. |
 |           | - Added `MWL_CharredTower1` in Ashlands with a default spawn quantity of 5. |
 |           | - Added `MWL_SunkenTower1` in Ashlands with quantity 5, altitude limits of -3 to 1, and placement in the biome centre. |
+| 5.2.7     | - Fixed the chests in `MWL_TreeTowers1` (1 chest) and `MWL_StoreHouseStone1` (2 chests). They were copies of vanilla chests whose loot pointed at game files that no longer exist, so every spawn logged a `NullReferenceException` and the chests came up empty. They now use the same chests as the rest of the locations and hold normal loot. |
+|           | - Fixed about 416 `Failed to find expected binary shader data` warnings in the log every time the game starts. They came from the port trader and port chests, which were built into the mod as old asset bundles. The mod now makes them at startup from Haldor and the vanilla chests instead, and the mod file is much smaller (about 10 MB instead of 61 MB). The port trader and chests keep their names, so ports already in your world keep working. |
+|           | - Rebuilt the `MWL_TreeTowers1` and `MWL_StoreHouseStone1` bundles. Update both server and clients to 5.2.7. |
+| 5.2.6     | - Fixed waystone locations duplicating on every zone load (`MWL_SwampTower1` was the worst). After any `MWL_StoneCircle1` spawned, the waystone prefab got turned off, so every later location with a waystone failed to spawn and spawned again on the next load. This piled up objects until the client lagged out and the server crashed. |
+|           | - Removed the waystone from `MWL_StoneCircle1`. The shrine still has its 50% chance. |
+|           | - Underground Ruins chest spots that picked between a trap chest and a loot chest now always hold one chest. `BFD_ModularEnd7` used to spawn both. |
+|           | - Forbidden Catacombs floor pieces that roll on or off can no longer turn off the floor prefab for later rooms. |
+|           | - Fixed the Underground Ruins puzzle. New dungeons always get exactly one puzzle room and one solution room. Before, about 4 in 10 were missing one of them, so the lever did nothing. |
+|           | - The puzzle now accepts the pattern in any rotation, since the two rooms can face different ways. |
+|           | - Old dungeons that never got a solution room can now be opened with a core on every stand. |
+|           | - Removed the `8_PuzzleStand` missing prefab warning at startup. |
+|           | - Existing dungeons keep their saved rooms, and objects that already duplicated stay in the world. Update both server and clients to 5.2.6. |
+| 5.2.5     | - Fixed Mindrip Hollow (`MWL_MinddripHallow1`) failing to spawn with a null instantiate error. The interior environment now loads from the game at startup. |
+|           | - Fixed Underground Ruins room lights in `BFD_Modular12_Solution` and `BFD_Modular14` being treated as unresolved Jotunn mocks. This removes 153 warnings and a freeze of about a third of a second on the first Underground Ruins dungeon of each session. |
+|           | - Stone Tower Ruins and Ruined Root Tower vines now always load, regardless of what was in memory when Jotunn built its cache. |
+|           | - Fixed the blue ground torches in the Swamp port (`MWL_Port6`) showing as magenta squares the first time you visit it. |
+|           | - Rebuilt the six port bundles (`MWL_Port1` to `MWL_Port6`). Their dependency lists now name Valheim's own asset bundles. |
+|           | - Requires Jotunn 2.30.3, which works with the current Valheim build. Update both server and clients to 5.2.5. |
+| 5.2.4     | - Added placement markers for optional body retrieval bounty traders at all six shipping ports. Requires PraetorisClient for the traders to appear. Existing ports are not updated automatically. |
 | 5.2.3     | - Reworked the port Teleport tab into a Port Map: the world map with every discovered port pinned and labeled. Click a port (or a favorite in the new sidebar) and confirm the cost to teleport, middle click or P to favorite. Hovering a favorite centers the map on it. Your own pins keep their vanilla controls. Closing the map returns to the port. Worlds and characters without a map keep a list of ports in the tab instead. |
 |           | - Added full gamepad support to the port UI and the Port Map, with on-screen controller glyph hints: bumpers switch tabs, d-pad walks lists, A confirms, X opens the Port Map, Y favorites, B closes. On the map, the right stick walks favorites and the bumpers cycle ports. |
 |           | - Added the client config `Hide Pins On Port Map` (default on) that hides player-placed pins while the Port Map is open. |

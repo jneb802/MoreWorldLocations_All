@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 using Jotunn;
 using UnityEngine;
@@ -13,10 +14,13 @@ public class AttachPuzzle : MonoBehaviour
     private const string SolutionKey = "BFD_puzzleSolution";
     private const int DefaultPuzzleStandCount = 8;
     private const string PuzzleDoorPrefabName = "BFD_PuzzleSecretDoor";
+    private const string DungeonGeneratorPrefabName = "DG_BlackForestDungeon";
+    private const string SolutionRoomName = "BFD_Modular12_Solution";
 
     private readonly List<PuzzleTarget> puzzleItemStandList = new();
     private readonly List<PuzzleTarget> puzzleSolutionPickableList = new();
     private readonly List<int> puzzleSolution = new();
+    private bool solutionRoomMissing;
 
     public int countPuzzleStands = DefaultPuzzleStandCount;
     public Door? targetDoor;
@@ -70,8 +74,11 @@ public class AttachPuzzle : MonoBehaviour
             return;
         }
 
+        // A dungeon generated before RequiredRoomPlacement can have no solution room.
+        // Its puzzle then uses the fixed solution from GenerateSolution.
+        solutionRoomMissing = puzzleSolutionPickableList.Count == 0 && IsSolutionRoomMissing();
         if (puzzleItemStandList.Count != countPuzzleStands
-            || puzzleSolutionPickableList.Count != countPuzzleStands
+            || (!solutionRoomMissing && puzzleSolutionPickableList.Count != countPuzzleStands)
             || targetDoor == null
             || puzzleSwitch == null)
         {
@@ -104,18 +111,23 @@ public class AttachPuzzle : MonoBehaviour
         puzzleItemStandList.Clear();
         puzzleSolutionPickableList.Clear();
 
-        CollectPuzzleTargets("_PuzzleStand", puzzleItemStandList);
-        CollectPuzzleTargets("_PuzzlePickable", puzzleSolutionPickableList);
+        // A dungeon generated before the room placement limit worked can hold more than one puzzle
+        // room or solution room. Use the stands and door nearest to this lever, and the pickables
+        // of the solution room nearest to it.
+        CollectPuzzleTargets("_PuzzleStand", puzzleItemStandList, transform.position);
+        Vector3 solutionAnchor = FindNearestGameObjectInSector("0_PuzzlePickable", transform.position)?.transform.position
+                                 ?? transform.position;
+        CollectPuzzleTargets("_PuzzlePickable", puzzleSolutionPickableList, solutionAnchor);
 
-        targetDoor = FindGameObjectInSector(PuzzleDoorPrefabName, transform.position)?.GetComponent<Door>();
+        targetDoor = FindNearestGameObjectInSector(PuzzleDoorPrefabName, transform.position)?.GetComponent<Door>();
         puzzleSwitch = GetComponentInChildren<Switch>();
     }
 
-    private void CollectPuzzleTargets(string suffix, List<PuzzleTarget> targets)
+    private void CollectPuzzleTargets(string suffix, List<PuzzleTarget> targets, Vector3 anchor)
     {
         for (int i = 0; i < countPuzzleStands; i++)
         {
-            GameObject? puzzleObject = FindGameObjectInSector($"{i}{suffix}", transform.position);
+            GameObject? puzzleObject = FindNearestGameObjectInSector($"{i}{suffix}", anchor);
             if (puzzleObject == null)
             {
                 continue;
@@ -227,9 +239,12 @@ public class AttachPuzzle : MonoBehaviour
     private void GenerateSolution()
     {
         puzzleSolution.Clear();
+
+        // Without a solution room there is no pattern to copy: every stand needs a core.
+        int defaultValue = solutionRoomMissing ? 1 : 0;
         for (int i = 0; i < countPuzzleStands; i++)
         {
-            puzzleSolution.Add(0);
+            puzzleSolution.Add(defaultValue);
         }
 
         foreach (PuzzleTarget puzzleTarget in puzzleSolutionPickableList)
@@ -326,10 +341,84 @@ public class AttachPuzzle : MonoBehaviour
                 itemStand.GetAttachedItem() == solutionItemName.GetStableHashCode() ? 1 : 0;
         }
 
-        return providedSolution.SequenceEqual(puzzleSolution);
+        // The puzzle room and the solution room turn independently in 90 degree steps, so the
+        // solution ring can be turned against the stand ring. Accept the pattern in any of the
+        // four turns: a quarter turn moves each position by a quarter of the ring.
+        int quarterTurn = countPuzzleStands / 4;
+        for (int shift = 0; shift < countPuzzleStands; shift += quarterTurn)
+        {
+            if (MatchesWithShift(providedSolution, shift))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
-    public GameObject? FindGameObjectInSector(string prefabName, Vector3 position)
+    private bool MatchesWithShift(List<int> providedSolution, int shift)
+    {
+        for (int i = 0; i < countPuzzleStands; i++)
+        {
+            if (providedSolution[(i + shift) % countPuzzleStands] != puzzleSolution[i])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    // Reads the room list that DungeonGenerator.Save writes: count, then hash, position and rotation per room.
+    private bool IsSolutionRoomMissing()
+    {
+        ZDO? generator = FindZdosInSector(DungeonGeneratorPrefabName, transform.position).FirstOrDefault();
+        if (generator == null || !generator.GetByteArray(ZDOVars.s_roomData, out byte[] roomData))
+        {
+            return false;
+        }
+
+        int solutionRoomHash = SolutionRoomName.GetStableHashCode();
+        using BinaryReader reader = new(new MemoryStream(roomData));
+        int roomCount = reader.ReadInt32();
+        for (int i = 0; i < roomCount; i++)
+        {
+            if (reader.ReadInt32() == solutionRoomHash)
+            {
+                return false;
+            }
+
+            reader.ReadVector3();
+            reader.ReadQuaternion();
+        }
+
+        return true;
+    }
+
+    private static GameObject? FindNearestGameObjectInSector(string prefabName, Vector3 position)
+    {
+        GameObject? nearest = null;
+        float nearestDistance = float.MaxValue;
+        foreach (ZDO zdo in FindZdosInSector(prefabName, position))
+        {
+            GameObject? instance = ZNetScene.instance?.FindInstance(zdo)?.gameObject;
+            if (instance == null)
+            {
+                continue;
+            }
+
+            float distance = Vector3.Distance(instance.transform.position, position);
+            if (distance < nearestDistance)
+            {
+                nearest = instance;
+                nearestDistance = distance;
+            }
+        }
+
+        return nearest;
+    }
+
+    private static IEnumerable<ZDO> FindZdosInSector(string prefabName, Vector3 position)
     {
         int prefabHash = prefabName.GetStableHashCode();
 
@@ -338,30 +427,16 @@ public class AttachPuzzle : MonoBehaviour
 
         if (sectorIndex.Sector >= ZDOMan.instance.m_objectsBySector.Length)
         {
-            return null;
+            return Enumerable.Empty<ZDO>();
         }
 
-        List<ZDO> sectorList = ZDOMan.instance.m_objectsBySector[(int)sectorIndex.Sector];
+        List<ZDO>? sectorList = ZDOMan.instance.m_objectsBySector[(int)sectorIndex.Sector];
         if (sectorList == null)
         {
-            return null;
+            return Enumerable.Empty<ZDO>();
         }
 
-        foreach (ZDO zdo in sectorList)
-        {
-            if (zdo.GetPrefab() != prefabHash)
-            {
-                continue;
-            }
-
-            GameObject? instance = ZNetScene.instance?.FindInstance(zdo)?.gameObject;
-            if (instance != null)
-            {
-                return instance;
-            }
-        }
-
-        return null;
+        return sectorList.Where(zdo => zdo.GetPrefab() == prefabHash);
     }
 
     private string SerializeSolution()
