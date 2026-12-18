@@ -27,7 +27,9 @@ public class Port : MonoBehaviour, Interactable, Hoverable
         if (!m_view.IsValid()) return;
         m_view.Register("MWL_RequestPortControl", RPC_RequestPortControl);
         
-        m_name = m_view.GetZDO().GetString(PortVars.Name, NameGenerator.GenerateName());
+        m_name = m_view.GetZDO().GetString(PortVars.Name);
+        if (string.IsNullOrEmpty(m_name))
+            m_name = IslandPortNames.TryGetName(transform.position, out string islandName) ? islandName : NameGenerator.GenerateName();
         m_portID.GUID = m_view.GetZDO().GetString(PortVars.GUID, Guid.NewGuid().ToString());
         m_portID.Name = m_name;
         
