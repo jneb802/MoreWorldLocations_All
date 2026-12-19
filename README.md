@@ -246,14 +246,9 @@ Several aspects of the mod can be customized via YAML files in your BepInEx conf
   - `notRequiredGlobalKey` — The item is only visible in the shop **until** this boss has been defeated. Used to phase out early-game items once the player progresses past them.
 
 ## Instructions - Manually Installing Mod
-- This mod has unique requirements if you are not using a mod manager (such as r2modman) or are manually placing files on your dedicated server so please read carefully. If you're using a mod manager you can safely ignore these unique instructions.
-- When you unzip the file, there will be a "plugins" folder. Inside the "plugins" folder there is a "Bundles" folder. You must take the "Bundles" folder out of the "plugins" folder and put it in my mods folder. See the visual guide below.
-- This mod requires additional files beyond the standard mod DLL file you are used to. It requires an asset bundle manifest file and also asset bundle files. The asset bundles must be inside a folder titled "Bundles".
-- In my code I have written very specific file paths to locate these files on your storage disk. The file path I expect these files to be at is: `BepInEx.Paths.PluginPath\warpalicious-More_World_Locations_AIO`
-- BepInEx.Paths.PluginPath is the "Plugins" folder inside your BepInEx installation.
-- An example of this path on my computer is: `C:\Users\{username}\AppData\Roaming\r2modmanPlus-local\Valheim\profiles\ValheimModTesting\BepInEx\plugins\warpalicious-More_World_Locations_AIO`
-- Common Mistake 1: Placing my mod files directly in your plugins without the `warpalicious-More_World_Locations_AIO` folder. You must put my mod files inside my folder and then put my folder in your plugins folder.
-- Common Mistake 2: Downloading my mod manually and placing a folder with the version number in the folder name. When you download my mod from Thunderstore the folder name will include a version number like this `warpalicious-More_World_Locations_AIO-1.1.0`. This is wrong and won't work. Please remove the version number so that it looks like this: `warpalicious-More_World_Locations_AIO`
+- Mod managers (such as r2modman or Gale) and server hosts that install Thunderstore packages set this mod up correctly, so you can skip these instructions.
+- To install by hand, unzip the package into a folder of its own inside your `BepInEx/plugins` folder, for example `BepInEx/plugins/warpalicious-More_World_Locations_AIO`.
+- Keep `More_World_Locations_AIO.dll` and `assetBundleManifest_full` together in that folder. The mod also needs its asset bundles, which come in the package's `plugins/Bundles` folder. You can leave them there or move the `Bundles` folder up beside the DLL, as in the visual guide below; the mod finds them either way.
 
 <details>
   <summary>Manual Installation Guide, click to view</summary>
