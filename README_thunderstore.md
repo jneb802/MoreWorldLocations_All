@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-This mod massively enhances the world exploration component of Valheim by adding 190 new POI locations across all biomes, including 188 custom locations and 2 procedurally generated dungeons.
+This mod massively enhances the world exploration component of Valheim by adding 194 new POI locations across all biomes, including 192 custom locations and 2 procedurally generated dungeons.
 
 ## Features
-- Adds 188 custom locations across all biomes. Each spawns up to 20 times.
+- Adds 192 custom locations across all biomes. Each spawns up to 20 times.
 - Adds 2 procedurally generated dungeons, one in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -43,19 +43,19 @@ This mod massively enhances the world exploration component of Valheim by adding
 
 </details>
 <details>
-  <summary>Adds 23 locations to the Plains.</summary>
+  <summary>Adds 24 locations to the Plains.</summary>
 
   ![Plains Pack 1](https://i.imgur.com/APTsEfG.png)
 
 </details>
 <details>
-  <summary>Adds 23 locations to the Mistlands.</summary>
+  <summary>Adds 24 locations to the Mistlands.</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
 </details>
 <details>
-  <summary>Adds 7 locations to the Ashlands.</summary>
+  <summary>Adds 9 locations to the Ashlands.</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 
@@ -269,6 +269,10 @@ Please feel free to share any and all feedback or ask questions. You can find me
 Q: I'm seeing a lot of "Failed to place all X, placed Y out of Z" warning messages during world generation. Is something wrong?
 A: No, this is completely normal! When Valheim generates a world, it tries to place each location type a set number of times. For each attempt, it checks many conditions: Is this the right biome? Is the ground flat enough? Is it far enough from similar locations? Is the altitude correct? Sometimes there simply isn't enough suitable conditions to hit the target spawn quantity.
 
+## Performance and Stuttering
+
+Base-game Valheim can stutter when locations and dungeons load. More World Locations adds more locations, which can make this more noticeable. We recommend installing [Valheim Community Patch](https://thunderstore.io/c/valheim/p/MidnightMods/ValheimCommunityPatch/), which includes fixes that reduce these loading stutters.
+
 ## Known Incompatibilities
 - Currently incompatible with the mod SeedTotem by MathiasDecrock. If SeedTotem is loaded alongside this mod, you will experience significant FPS drops.
 - Previously incompatible with the mod RuneMagic by HyenaLegend. We fixed the incompatibility in version 2.0.7 of MWL_AIO.
@@ -378,6 +382,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_WoodFarm1 | H1lli           |
 | MWL_WoodHouse1 | H1lli           |
 | MWL_FulingRock1 | BatgirlXXRobin               |
+| MWL_FulingWalkways1 | |
 | MWL_FulingTarPit1 | |
 | MWL_FulingTemple1 | Hilli               |
 | MWL_FulingTemple2 | Hilli               |
@@ -402,6 +407,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_DvergrHouse1 | MaxFoxGaming           |
 | MWL_DvergrKnowledgeExtractor1 | MaxFoxGaming           |
 | MWL_AshlandsFort1 | Insanity               |
+| MWL_CharredTower1 | |
+| MWL_SunkenTower1 | |
 | MWL_AshlandsFort2 | Insanity               |
 | MWL_AshlandsFort3 | Insanity               |
 | MWL_CastleCorner1       | Ninebyte & Dhakhar |
@@ -418,6 +425,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_Port5 | |
 | MWL_Port6 | |
 | MWL_DvergrHouseWood1 | Hilli |
+| MWL_DvergrRockHut1 | |
 | MWL_DvergrHouseWood2 | Hilli |
 | MWL_MarbleJail1 | Bryn |
 | MWL_FulingTempleBroken1 | Hilli |
