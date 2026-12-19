@@ -1,7 +1,7 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-This mod massively enhances the world exploration component of Valheim by adding 194 new POI locations across all biomes, including 192 custom locations and 2 procedurally generated dungeons.
+This mod massively enhances the world exploration component of Valheim by adding 195 new POI locations across all biomes, including 192 custom locations and 3 procedurally generated dungeons.
 
 ## Table of Contents
 - [Features](#features)
@@ -32,7 +32,7 @@ This mod massively enhances the world exploration component of Valheim by adding
 
 ## Features
 - Adds 192 custom locations across all biomes. Each spawns up to 20 times.
-- Adds 2 procedurally generated dungeons, one in Black Forest and one in Swamp.
+- Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
 - Adds Waystones that mark dungeon locations on the map or reveal unexplored map area.

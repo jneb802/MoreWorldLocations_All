@@ -1,8 +1,12 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Unreleased | - Added `MWL_DvergrRockHut1` in Mistlands and `MWL_FulingWalkways1` in Plains. Default spawn quantities are 10 and 15 respectively. |
+| 5.3.0     | - Added the Crypts & Caverns dungeon in the Black Forest. Its entrance is the Great Barrow (`MC_Exterior1`), with a default spawn quantity of 30. Inside are 22 room types with their own loot and creatures. |
+|           | - Added `MWL_DvergrRockHut1` in Mistlands and `MWL_FulingWalkways1` in Plains. Default spawn quantities are 10 and 15 respectively. |
 |           | - Added `MWL_CharredTower1` in Ashlands with a default spawn quantity of 5. |
 |           | - Added `MWL_SunkenTower1` in Ashlands with quantity 5, altitude limits of -3 to 1, and placement in the biome centre. |
+|           | - Fixed every location failing to load with `Unable to open archive file` on server installs and manual unzips that keep the bundles in `plugins/Bundles`. The mod now finds them there too, so you no longer need to move the `Bundles` folder by hand. |
+|           | - With PraetorisClient installed, new shipping ports are named after their island. Ports already in your world keep their names. |
+|           | - Update both server and clients to 5.3.0. |
 | 5.2.7     | - Fixed the chests in `MWL_TreeTowers1` (1 chest) and `MWL_StoreHouseStone1` (2 chests). They were copies of vanilla chests whose loot pointed at game files that no longer exist, so every spawn logged a `NullReferenceException` and the chests came up empty. They now use the same chests as the rest of the locations and hold normal loot. |
 |           | - Fixed about 416 `Failed to find expected binary shader data` warnings in the log every time the game starts. They came from the port trader and port chests, which were built into the mod as old asset bundles. The mod now makes them at startup from Haldor and the vanilla chests instead, and the mod file is much smaller (about 10 MB instead of 61 MB). The port trader and chests keep their names, so ports already in your world keep working. |
 |           | - Rebuilt the `MWL_TreeTowers1` and `MWL_StoreHouseStone1` bundles. Update both server and clients to 5.2.7. |
