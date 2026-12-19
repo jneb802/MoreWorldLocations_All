@@ -3,18 +3,6 @@ version: 2
 bundles directory: ./Bundles
 bundle dependencies:
 asset locations:
-- asset ID: 0ea5c0290ea5c0290ea5c0290ea5c029
-  bundle: mwl_sunkentower1
-  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_SunkenTower1.prefab
-- asset ID: 3959cb003959cb003959cb003959cb00
-  bundle: mwl_charredtower1
-  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredTower1.prefab
-- asset ID: 9eb3127b9eb3127b9eb3127b9eb3127b
-  bundle: mwl_dvergrrockhut1
-  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrRockHut1.prefab
-- asset ID: f4c8a343f4c8a343f4c8a343f4c8a343
-  bundle: mwl_fulingwalkways1
-  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingWalkways1.prefab
 - asset ID: 000080bc000080bc000080bc000080bc
   bundle: mwl_foresthouse2
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestHouse2.prefab
@@ -24,6 +12,12 @@ asset locations:
 - asset ID: 021cf240021cf240021cf240021cf240
   bundle: mwl_secretroom1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_SecretRoom1.prefab
+- asset ID: 038a9984038a9984038a9984038a9984
+  bundle: mwl_smallmeadowhouse1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_SmallMeadowHouse1.prefab
+- asset ID: 04770ae204770ae204770ae204770ae2
+  bundle: mc_endcap_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MC_EndCap_ru.prefab
 - asset ID: 05078907050789070507890705078907
   bundle: mwl_meadowshouse2
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsHouse2.prefab
@@ -33,6 +27,9 @@ asset locations:
 - asset ID: 055693d6055693d6055693d6055693d6
   bundle: mwl_fulingvillage1
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingVillage1.prefab
+- asset ID: 06cc184c06cc184c06cc184c06cc184c
+  bundle: bfd_modular2
+  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular2.prefab
 - asset ID: 07280a5807280a5807280a5807280a58
   bundle: mwl_swampcomplex1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampComplex1.prefab
@@ -51,12 +48,21 @@ asset locations:
 - asset ID: 0c71eb750c71eb750c71eb750c71eb75
   bundle: mwl_swamptower3
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower3.prefab
+- asset ID: 0e6f21520e6f21520e6f21520e6f2152
+  bundle: mwl_plainsoracle1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_PlainsOracle1.prefab
+- asset ID: 0ea5c0290ea5c0290ea5c0290ea5c029
+  bundle: mwl_sunkentower1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_SunkenTower1.prefab
 - asset ID: 101434cd101434cd101434cd101434cd
   bundle: mwl_marblehome1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleHome1.prefab
 - asset ID: 10a8d8e810a8d8e810a8d8e810a8d8e8
   bundle: mwl_swampbrokentower3
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampBrokenTower3.prefab
+- asset ID: 1373e9341373e9341373e9341373e934
+  bundle: mwl_fulingstoneopen2
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneOpen2.prefab
 - asset ID: 13b6ce4d13b6ce4d13b6ce4d13b6ce4d
   bundle: mwl_ruins1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins1.prefab
@@ -87,15 +93,27 @@ asset locations:
 - asset ID: 181c2b7b181c2b7b181c2b7b181c2b7b
   bundle: mwl_ruinswell1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_RuinsWell1.prefab
+- asset ID: 18e2e22918e2e22918e2e22918e2e229
+  bundle: mwl_minddriphallow1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_MinddripHallow1.prefab
+- asset ID: 19213087192130871921308719213087
+  bundle: mwl_ashtower1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_AshTower1.prefab
 - asset ID: 1bd9b5c01bd9b5c01bd9b5c01bd9b5c0
   bundle: cd_lower_cell5
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Lower_Cell5.prefab
 - asset ID: 1ce3cb521ce3cb521ce3cb521ce3cb52
   bundle: mwl_marblehome2
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleHome2.prefab
+- asset ID: 1e83539d1e83539d1e83539d1e83539d
+  bundle: mcroom17_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom17_ru.prefab
 - asset ID: 2041c01a2041c01a2041c01a2041c01a
   bundle: cd_endcap2
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Endcap2.prefab
+- asset ID: 20437fb920437fb920437fb920437fb9
+  bundle: mwl_fulingstoneopen1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneOpen1.prefab
 - asset ID: 209087b8209087b8209087b8209087b8
   bundle: mwl_fulingwall1
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingWall1.prefab
@@ -111,18 +129,30 @@ asset locations:
 - asset ID: 23a7326523a7326523a7326523a73265
   bundle: mwl_fulingvillage2
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingVillage2.prefab
+- asset ID: 242e6852242e6852242e6852242e6852
+  bundle: mc_exterior1
+  path in bundle: Assets/WarpProjects/CryptRecovery/Exterior/MC_Exterior1.prefab
 - asset ID: 25431b9625431b9625431b9625431b96
   bundle: mwl_forestcamp1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestCamp1.prefab
+- asset ID: 2560c6002560c6002560c6002560c600
+  bundle: mcroom27_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom27_ru.prefab
 - asset ID: 25a678e225a678e225a678e225a678e2
   bundle: bfd_modulardivider1
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_ModularDivider1.prefab
 - asset ID: 26829411268294112682941126829411
   bundle: mwl_forestruin3
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin3.prefab
+- asset ID: 2aad9ea12aad9ea12aad9ea12aad9ea1
+  bundle: mwl_stonetowerruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab
 - asset ID: 2ad618212ad618212ad618212ad61821
   bundle: mwl_swampaltar2
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar2.prefab
+- asset ID: 2ba9e21e2ba9e21e2ba9e21e2ba9e21e
+  bundle: mwl_ashlandsfort4
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort4.prefab
 - asset ID: 2bab8ebb2bab8ebb2bab8ebb2bab8ebb
   bundle: mwl_ashlandsfort1
   path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort1.prefab
@@ -162,6 +192,9 @@ asset locations:
 - asset ID: 38714b2e38714b2e38714b2e38714b2e
   bundle: cd_endcap6
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Endcap6.prefab
+- asset ID: 3959cb003959cb003959cb003959cb00
+  bundle: mwl_charredtower1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredTower1.prefab
 - asset ID: 3a270b5e3a270b5e3a270b5e3a270b5e
   bundle: mwl_treehouse1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_Treehouse1.prefab
@@ -174,6 +207,9 @@ asset locations:
 - asset ID: 3dd6d4b53dd6d4b53dd6d4b53dd6d4b5
   bundle: mwl_mountainoverlook1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainOverlook1.prefab
+- asset ID: 3e7477ce3e7477ce3e7477ce3e7477ce
+  bundle: mwl_mountainshogan1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsHogan1.prefab
 - asset ID: 3ebbe3e53ebbe3e53ebbe3e53ebbe3e5
   bundle: bfd_modular9
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular9.prefab
@@ -198,6 +234,9 @@ asset locations:
 - asset ID: 416f6f6e416f6f6e416f6f6e416f6f6e
   bundle: mwl_forestskull1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestSkull1.prefab
+- asset ID: 420732ce420732ce420732ce420732ce
+  bundle: mcroom10_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom10_ru.prefab
 - asset ID: 461126df461126df461126df461126df
   bundle: mwl_rockgarden1
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_RockGarden1.prefab
@@ -207,6 +246,9 @@ asset locations:
 - asset ID: 46aa4f9d46aa4f9d46aa4f9d46aa4f9d
   bundle: mwl_ruinscastle1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsCastle1.prefab
+- asset ID: 47563f1747563f1747563f1747563f17
+  bundle: cd_lower_hallway4
+  path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Lower_Hallway4.prefab
 - asset ID: 4756cfef4756cfef4756cfef4756cfef
   bundle: cd_entrance2
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Entrance2.prefab
@@ -282,24 +324,39 @@ asset locations:
 - asset ID: 5c67afdd5c67afdd5c67afdd5c67afdd
   bundle: mwl_mistworkshop1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistWorkshop1.prefab
+- asset ID: 5d525bf85d525bf85d525bf85d525bf8
+  bundle: mwl_crookedhut1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_CrookedHut1.prefab
 - asset ID: 5df6291b5df6291b5df6291b5df6291b
   bundle: cd_room1
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Room1.prefab
 - asset ID: 5e5fb3ea5e5fb3ea5e5fb3ea5e5fb3ea
   bundle: mwl_plainstrainer1
   path in bundle: Assets/WarpProjects/MoreWorldTraders/MWL_PlainsTrainer1.prefab
+- asset ID: 5f9899635f9899635f9899635f989963
+  bundle: bfd_modularelbow
+  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_ModularElbow.prefab
 - asset ID: 5fc89d415fc89d415fc89d415fc89d41
   bundle: mwl_port3
   path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port3.prefab
 - asset ID: 60c96abb60c96abb60c96abb60c96abb
   bundle: mwl_swampgrave1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampGrave1.prefab
+- asset ID: 6197727a6197727a6197727a6197727a
+  bundle: mwl_mountainstower1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsTower1.prefab
 - asset ID: 6326cc5b6326cc5b6326cc5b6326cc5b
   bundle: mwl_woodbarn1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_WoodBarn1.prefab
+- asset ID: 65f7424465f7424465f7424465f74244
+  bundle: mwl_supplybarn1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_SupplyBarn1.prefab
 - asset ID: 66937d7566937d7566937d7566937d75
   bundle: bfd_exterior
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/BFD_Exterior.prefab
+- asset ID: 66c1674966c1674966c1674966c16749
+  bundle: mwl_mountainsaedicule1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsAedicule1.prefab
 - asset ID: 6764822a6764822a6764822a6764822a
   bundle: mwl_misthut2
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut2.prefab
@@ -318,6 +375,9 @@ asset locations:
 - asset ID: 6c6240596c6240596c6240596c624059
   bundle: cd_lower_room3
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Lower_Room3.prefab
+- asset ID: 6cc354306cc354306cc354306cc35430
+  bundle: mcroom3_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom3_ru.prefab
 - asset ID: 6cfbcf7a6cfbcf7a6cfbcf7a6cfbcf7a
   bundle: mwl_swamptower2
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower2.prefab
@@ -342,9 +402,15 @@ asset locations:
 - asset ID: 6e65e4086e65e4086e65e4086e65e408
   bundle: bfd_stairwell5
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Stairwell5.prefab
+- asset ID: 6f373c536f373c536f373c536f373c53
+  bundle: mcroom4_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom4_ru.prefab
 - asset ID: 716351dd716351dd716351dd716351dd
   bundle: mwl_templeshrine1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_TempleShrine1.prefab
+- asset ID: 734095a4734095a4734095a4734095a4
+  bundle: mwl_fulingtarpit1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingTarPit1.prefab
 - asset ID: 7436e3ea7436e3ea7436e3ea7436e3ea
   bundle: mwl_meadowsfarm1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsFarm1.prefab
@@ -357,9 +423,21 @@ asset locations:
 - asset ID: 75327e4875327e4875327e4875327e48
   bundle: mwl_forestforge1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestForge1.prefab
+- asset ID: 761394b4761394b4761394b4761394b4
+  bundle: mcroom7_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom7_ru.prefab
 - asset ID: 7691e69c7691e69c7691e69c7691e69c
   bundle: mwl_swampaltar1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar1.prefab
+- asset ID: 78877ac778877ac778877ac778877ac7
+  bundle: mcroom8_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom8_ru.prefab
+- asset ID: 7ab4d7c47ab4d7c47ab4d7c47ab4d7c4
+  bundle: mcroom12_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom12_ru.prefab
+- asset ID: 7ab982e67ab982e67ab982e67ab982e6
+  bundle: mcroom9_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom9_ru.prefab
 - asset ID: 7c674e5d7c674e5d7c674e5d7c674e5d
   bundle: mwl_mountaincultshrine1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainCultShrine1.prefab
@@ -372,12 +450,21 @@ asset locations:
 - asset ID: 7d0d1be47d0d1be47d0d1be47d0d1be4
   bundle: mwl_tavern1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_Tavern1.prefab
+- asset ID: 7d89f2a67d89f2a67d89f2a67d89f2a6
+  bundle: mcroom18_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom18_ru.prefab
 - asset ID: 7e3895497e3895497e3895497e389549
   bundle: mwl_stonecircle1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_StoneCircle1.prefab
 - asset ID: 7fa615b87fa615b87fa615b87fa615b8
   bundle: mwl_swamphouse1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampHouse1.prefab
+- asset ID: 814312ae814312ae814312ae814312ae
+  bundle: bfd_modular4
+  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular4.prefab
+- asset ID: 81924a2781924a2781924a2781924a27
+  bundle: mcroom22_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom22_ru.prefab
 - asset ID: 82537862825378628253786282537862
   bundle: mwl_meadowswall1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsWall1.prefab
@@ -405,6 +492,9 @@ asset locations:
 - asset ID: 8e12a9338e12a9338e12a9338e12a933
   bundle: bfd_modular7
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular7.prefab
+- asset ID: 8e1ae8638e1ae8638e1ae8638e1ae863
+  bundle: mwl_swamptreehut1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTreeHut1.prefab
 - asset ID: 8e21848d8e21848d8e21848d8e21848d
   bundle: mwl_mistpond1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistPond1.prefab
@@ -414,9 +504,15 @@ asset locations:
 - asset ID: 904200bb904200bb904200bb904200bb
   bundle: mwl_goblinfort1
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_GoblinFort1.prefab
+- asset ID: 9065f26b9065f26b9065f26b9065f26b
+  bundle: mwl_mountainspagota1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsPagota1.prefab
 - asset ID: 93338f0e93338f0e93338f0e93338f0e
   bundle: mwl_marblecage1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MarbleCage1.prefab
+- asset ID: 93626a5993626a5993626a5993626a59
+  bundle: mwl_stoneshrine2
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_StoneShrine2.prefab
 - asset ID: 93dc0e9b93dc0e9b93dc0e9b93dc0e9b
   bundle: mwl_forestruin1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestRuin1.prefab
@@ -435,6 +531,12 @@ asset locations:
 - asset ID: 9d26bfcf9d26bfcf9d26bfcf9d26bfcf
   bundle: mwl_mountaindvergrshrine1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_MountainDvergrShrine1.prefab
+- asset ID: 9eb3127b9eb3127b9eb3127b9eb3127b
+  bundle: mwl_dvergrrockhut1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrRockHut1.prefab
+- asset ID: 9ee7b3939ee7b3939ee7b3939ee7b393
+  bundle: mcroom11_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom11_ru.prefab
 - asset ID: 9f0679789f0679789f0679789f067978
   bundle: mwl_ruinedroottower5
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinedRootTower5.prefab
@@ -447,6 +549,12 @@ asset locations:
 - asset ID: a162bb5ea162bb5ea162bb5ea162bb5e
   bundle: cd_lower_cell3
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Lower_Cell3.prefab
+- asset ID: a1d68faba1d68faba1d68faba1d68fab
+  bundle: mwl_stonebeacon1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_StoneBeacon1.prefab
+- asset ID: a31852e2a31852e2a31852e2a31852e2
+  bundle: mcroom14_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom14_ru.prefab
 - asset ID: a346becca346becca346becca346becc
   bundle: mwl_ruinschurch2
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_RuinsChurch2.prefab
@@ -477,6 +585,9 @@ asset locations:
 - asset ID: a9d02cb9a9d02cb9a9d02cb9a9d02cb9
   bundle: mwl_swampcourtyard1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCourtyard1.prefab
+- asset ID: a9f5c545a9f5c545a9f5c545a9f5c545
+  bundle: mcroom24_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom24_ru.prefab
 - asset ID: ac3a691dac3a691dac3a691dac3a691d
   bundle: mwl_meadowstomb4
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTomb4.prefab
@@ -510,12 +621,18 @@ asset locations:
 - asset ID: b5b65112b5b65112b5b65112b5b65112
   bundle: cd_endcap11
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Endcap11.prefab
+- asset ID: b780dad0b780dad0b780dad0b780dad0
+  bundle: mwl_storehousestone1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_StoreHouseStone1.prefab
 - asset ID: b7e76e28b7e76e28b7e76e28b7e76e28
   bundle: mwl_guardtower1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_GuardTower1.prefab
 - asset ID: b8ef581cb8ef581cb8ef581cb8ef581c
   bundle: mwl_stonealtar1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_StoneAltar1.prefab
+- asset ID: b93c58a1b93c58a1b93c58a1b93c58a1
+  bundle: mwl_stonetophouse1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_StoneTopHouse1.prefab
 - asset ID: b96624a7b96624a7b96624a7b96624a7
   bundle: mwl_ruinstower8
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower8.prefab
@@ -525,6 +642,9 @@ asset locations:
 - asset ID: b96a4df8b96a4df8b96a4df8b96a4df8
   bundle: mwl_fulingtemple4
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple4.prefab
+- asset ID: b96ad1d7b96ad1d7b96ad1d7b96ad1d7
+  bundle: mwl_fulingtemple5
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple5.prefab
 - asset ID: b96b573eb96b573eb96b573eb96b573e
   bundle: mwl_fulingtemple2
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingTemple2.prefab
@@ -534,6 +654,9 @@ asset locations:
 - asset ID: b9ba2d4eb9ba2d4eb9ba2d4eb9ba2d4e
   bundle: mwl_swampsanctuary1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampSanctuary1.prefab
+- asset ID: baff9c1fbaff9c1fbaff9c1fbaff9c1f
+  bundle: mcroomentrance_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoomEntrance_ru.prefab
 - asset ID: bba76259bba76259bba76259bba76259
   bundle: bfd_mainentrance2
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_MainEntrance2.prefab
@@ -543,6 +666,9 @@ asset locations:
 - asset ID: bd013de1bd013de1bd013de1bd013de1
   bundle: cd_lower_endcap1
   path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Lower_Endcap1.prefab
+- asset ID: bd723389bd723389bd723389bd723389
+  bundle: mcroom13_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom13_ru.prefab
 - asset ID: be0e558abe0e558abe0e558abe0e558a
   bundle: mwl_fortbakkarhalt1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_FortBakkarhalt1.prefab
@@ -561,12 +687,21 @@ asset locations:
 - asset ID: c3eac054c3eac054c3eac054c3eac054
   bundle: mwl_ruinstower3
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsTower3.prefab
+- asset ID: c44fa5ecc44fa5ecc44fa5ecc44fa5ec
+  bundle: mcroom23_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom23_ru.prefab
+- asset ID: c5bd72eac5bd72eac5bd72eac5bd72ea
+  bundle: mwl_stonetower3
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTower3.prefab
 - asset ID: c5c36fbdc5c36fbdc5c36fbdc5c36fbd
   bundle: bfd_modular12_solution
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular12_Solution.prefab
 - asset ID: c7f667f2c7f667f2c7f667f2c7f667f2
   bundle: mwl_woodfarm1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_WoodFarm1.prefab
+- asset ID: c9027b0dc9027b0dc9027b0dc9027b0d
+  bundle: mwl_vikingsacrifice1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_VikingSacrifice1.prefab
 - asset ID: c9c8bb04c9c8bb04c9c8bb04c9c8bb04
   bundle: mwl_meadowstavern1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTavern1.prefab
@@ -600,15 +735,27 @@ asset locations:
 - asset ID: d9a3b77dd9a3b77dd9a3b77dd9a3b77d
   bundle: mwl_mistlandsblacksmith1
   path in bundle: Assets/WarpProjects/MoreWorldTraders/MWL_MistlandsBlacksmith1.prefab
+- asset ID: da6a736bda6a736bda6a736bda6a736b
+  bundle: mcroom19_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom19_ru.prefab
 - asset ID: db526465db526465db526465db526465
   bundle: mwl_plainstavern1
   path in bundle: Assets/WarpProjects/MoreWorldTraders/MWL_PlainsTavern1.prefab
 - asset ID: db796d5fdb796d5fdb796d5fdb796d5f
   bundle: mwl_rootruins1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_RootRuins1.prefab
+- asset ID: dbc5f7d8dbc5f7d8dbc5f7d8dbc5f7d8
+  bundle: mcroom16_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom16_ru.prefab
 - asset ID: dbe9a85bdbe9a85bdbe9a85bdbe9a85b
   bundle: mwl_fulingrock1
   path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingRock1.prefab
+- asset ID: e2a36a3be2a36a3be2a36a3be2a36a3b
+  bundle: mcroom26_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom26_ru.prefab
+- asset ID: e499ad6ce499ad6ce499ad6ce499ad6c
+  bundle: mwl_ashwallpost1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_AshWallPost1.prefab
 - asset ID: e70f2e28e70f2e28e70f2e28e70f2e28
   bundle: mwl_port6
   path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port6.prefab
@@ -639,6 +786,9 @@ asset locations:
 - asset ID: e83d7bdee83d7bdee83d7bdee83d7bde
   bundle: mwl_dvergrhousewood1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouseWood1.prefab
+- asset ID: e87b79bde87b79bde87b79bde87b79bd
+  bundle: bfd_modular1
+  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular1.prefab
 - asset ID: e8a9f8e8e8a9f8e8e8a9f8e8e8a9f8e8
   bundle: mwl_meadowsruin1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsRuin1.prefab
@@ -666,12 +816,18 @@ asset locations:
 - asset ID: f38c19bff38c19bff38c19bff38c19bf
   bundle: mwl_dvergrhouse1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrHouse1.prefab
+- asset ID: f4c8a343f4c8a343f4c8a343f4c8a343
+  bundle: mwl_fulingwalkways1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingWalkways1.prefab
 - asset ID: f63a6360f63a6360f63a6360f63a6360
   bundle: mwl_ancientshrine1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_AncientShrine1.prefab
 - asset ID: f9896f00f9896f00f9896f00f9896f00
   bundle: mwl_forestgrove1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestGrove1.prefab
+- asset ID: f98def1ff98def1ff98def1ff98def1f
+  bundle: mwl_swampstakefort1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampStakeFort1.prefab
 - asset ID: fa1dd1fdfa1dd1fdfa1dd1fdfa1dd1fd
   bundle: mwl_swamptemple1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTemple1.prefab
@@ -693,15 +849,27 @@ asset locations:
 - asset ID: fe00b2ecfe00b2ecfe00b2ecfe00b2ec
   bundle: mwl_rockshrine1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_RockShrine1.prefab
+- asset ID: fe079d66fe079d66fe079d66fe079d66
+  bundle: mwl_plainsarena2
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_PlainsArena2.prefab
+- asset ID: fec09511fec09511fec09511fec09511
+  bundle: mwl_fulingstonehouse1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse1.prefab
+- asset ID: fec2c58dfec2c58dfec2c58dfec2c58d
+  bundle: mwl_fulingstonehouse5
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse5.prefab
+- asset ID: fec349f4fec349f4fec349f4fec349f4
+  bundle: mwl_fulingstonehouse2
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse2.prefab
+- asset ID: fec3cdd3fec3cdd3fec3cdd3fec3cdd3
+  bundle: mwl_fulingstonehouse3
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse3.prefab
+- asset ID: fec681aefec681aefec681aefec681ae
+  bundle: mwl_fulingstonehouse4
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_FulingStoneHouse4.prefab
 - asset ID: ff3eb93cff3eb93cff3eb93cff3eb93c
   bundle: mwl_port2
   path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port2.prefab
-- asset ID: e87b79bde87b79bde87b79bde87b79bd
-  bundle: bfd_modular1
-  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular1.prefab
-- asset ID: 06cc184c06cc184c06cc184c06cc184c
-  bundle: bfd_modular2
-  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular2.prefab
-- asset ID: 814312ae814312ae814312ae814312ae
-  bundle: bfd_modular4
-  path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular4.prefab
+- asset ID: fff8d3a7fff8d3a7fff8d3a7fff8d3a7
+  bundle: mcroom15_ru
+  path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom15_ru.prefab
