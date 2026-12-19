@@ -62,6 +62,7 @@ public static class PortInit
     
     public static GameObject root = null!;
     public static ConfigEntry<Toggle> EnablePortLocations = null!;
+    public static ConfigEntry<Toggle> PortsRequireRoads = null!;
 
     public enum Toggle { On = 1, Off = 0 }
 
@@ -75,6 +76,9 @@ public static class PortInit
     {
         // Master toggle for port locations
         EnablePortLocations = plugin.Config.BindConfig("0 - Shipment Ports", "Enable Port Locations", Toggle.On, "If Off, port locations will not spawn in the world", synced: true);
+        EnablePortLocations.SettingChanged += (_, _) => PortRoadIntegration.SyncRequiredLocations();
+        PortsRequireRoads = plugin.Config.BindConfig("0 - Shipment Ports", "Ports Require Roads", Toggle.Off, "If On and ProceduralRoads is installed, registers MWL port locations as required road destinations via RoadLocationsApi so roads prioritize reaching ports.", synced: true);
+        PortsRequireRoads.SettingChanged += (_, _) => PortRoadIntegration.SyncRequiredLocations();
         
         // Client-only configs (not synced - personal UI preferences)
         // Legacy config - kept for compatibility but no longer used

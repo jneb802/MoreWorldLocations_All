@@ -14,8 +14,71 @@ public static class PortApi
     /// <summary>Changes when a member's meaning or signature changes.</summary>
     public const int ApiVersion = 1;
 
-    internal static bool IsPortLocation(ZoneSystem.ZoneLocation location) =>
-        location.m_group == "MWL_Ports" || location.m_prefabName is "MWL_PortLocation" or "MWL_DragonPort1" or "MWL_PortStone1";
+    private static readonly string[] LegacyPortPrefabNames =
+    {
+        "MWL_PortLocation",
+        "MWL_DragonPort1",
+        "MWL_PortStone1",
+    };
+
+    private static readonly HashSet<string> KnownPortPrefabNames = BuildKnownPortPrefabNames();
+
+    private static HashSet<string> BuildKnownPortPrefabNames()
+    {
+        HashSet<string> names = new(StringComparer.Ordinal);
+        foreach (MWLLocation port in LocationDefinitions.Ports)
+        {
+            if (!string.IsNullOrWhiteSpace(port.Name))
+                names.Add(port.Name.Trim());
+        }
+        foreach (string legacy in LegacyPortPrefabNames)
+            names.Add(legacy);
+        return names;
+    }
+
+    internal static bool IsPortLocation(ZoneSystem.ZoneLocation? location) =>
+        location != null && (location.m_group == "MWL_Ports" || KnownPortPrefabNames.Contains(location.m_prefabName ?? ""));
+
+    /// <summary>
+    /// Generation-time port location classifier: true when <paramref name="prefabName"/> is an MWL shipping port
+    /// location prefab (built-in <see cref="LocationDefinitions.Ports"/>, legacy port prefabs, or a registered
+    /// <c>ZoneSystem.ZoneLocation</c> in group <c>MWL_Ports</c>). Safe to call before zones or port traders spawn.
+    /// </summary>
+    public static bool IsPortLocation(string prefabName)
+    {
+        if (string.IsNullOrWhiteSpace(prefabName)) return false;
+        string trimmed = prefabName.Trim();
+        if (KnownPortPrefabNames.Contains(trimmed)) return true;
+        ZoneSystem? zs = ZoneSystem.instance;
+        if (!ReferenceEquals(zs, null) && zs != null)
+        {
+            ZoneSystem.ZoneLocation? definition = zs.GetLocation(trimmed);
+            if (definition != null && IsPortLocation(definition)) return true;
+        }
+        return false;
+    }
+
+    /// <summary>
+    /// Returns the distinct MWL shipping port location prefab names in deterministic sorted order.
+    /// Safe to call at startup or generation time before port trader ZDOs exist.
+    /// </summary>
+    public static string[] GetPortPrefabNames()
+    {
+        HashSet<string> names = new(KnownPortPrefabNames, StringComparer.Ordinal);
+        ZoneSystem? zs = ZoneSystem.instance;
+        if (!ReferenceEquals(zs, null) && zs != null && zs.m_locations != null)
+        {
+            foreach (ZoneSystem.ZoneLocation location in zs.m_locations)
+            {
+                if (IsPortLocation(location) && !string.IsNullOrWhiteSpace(location.m_prefabName))
+                    names.Add(location.m_prefabName.Trim());
+            }
+        }
+        string[] result = new string[names.Count];
+        names.CopyTo(result);
+        Array.Sort(result, StringComparer.Ordinal);
+        return result;
+    }
 
     private static bool IsPortTrader(ZDO port)
     {
