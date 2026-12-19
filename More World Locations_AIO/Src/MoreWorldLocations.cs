@@ -21,6 +21,7 @@ namespace More_World_Locations_AIO
 {
     [BepInPlugin(ModGUID, ModName, ModVersion)]
     [BepInDependency(Jotunn.Main.ModGuid)]
+    [BepInDependency(PortRoadIntegration.RoadsGuid, BepInDependency.DependencyFlags.SoftDependency)]
     public class More_World_Locations_AIOPlugin : BaseUnityPlugin
     {
         internal const string ModName = "More_World_Locations_AIO";
@@ -52,6 +53,8 @@ namespace More_World_Locations_AIO
                     "Traders are fully integrated into More World Locations AIO as of version 4.0.0. " +
                     "Please remove the More World Traders mod.");
             }
+
+            PortRoadIntegration.Initialize();
         }
 
         public void Awake()
