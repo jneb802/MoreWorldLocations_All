@@ -15,6 +15,7 @@ public class Prefabs
     public static AssetBundle portIconBundle;
     public static AssetBundle dungeonBlackforest;
     public static AssetBundle dungeonCastle;
+    public static AssetBundle dungeonCryptsCaverns;
     public static AssetBundle mockPlaceHoldersBundle;
 
     public static GameObject[] mockPlaceHoldersGameObjects;
@@ -43,6 +44,10 @@ public class Prefabs
 
         dungeonCastle = AssetUtils.LoadAssetBundleFromResources(
             "dungeoncastle",
+            Assembly.GetExecutingAssembly());
+
+        dungeonCryptsCaverns = AssetUtils.LoadAssetBundleFromResources(
+            "dungeoncryptscaverns",
             Assembly.GetExecutingAssembly());
     }
 

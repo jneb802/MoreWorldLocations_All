@@ -1,56 +1,26 @@
 # Crypts & Caverns dungeon setup
 
-This integrates the rooms and a temporary `Crypt4` exterior clone for manual generation tests.
-The final display name, biome, exterior, creatures and loot are not decided yet.
+This integrates the rooms, the bundled generator and the `MC_Exterior1` entrance location
+(the Great Barrow, issue #168). Creatures and loot are not decided yet.
 
 Latest Unity state: 2,849 additional prefab replacements have been applied and checked,
 including the scaled 1x1 SunkenKit mapping. Only 4 coffin models and 24 slab LOD models
 remain pending from the mapping review. See [Applied reviewed mappings](#applied-reviewed-mappings).
-Bundles have not been rebuilt after these changes.
 
-The old rip's `MDD_Exterior` has also been recreated at
-`Assets/WarpProjects/CryptRecovery/Exterior/MDD_Exterior.prefab` in the current Unity
-project. This is an exterior geometry template; it is not yet connected to the custom
-dungeon or used by the temporary test exterior.
+## Exterior and generator
 
-It contains 276 connected native prefab instances using 12 exact-name matches: 269
-building pieces and 7 `rock1_mountain` instances under `Vegetation`. All
-289 source piece/group transforms and active states were preserved, including the
-Blueprint parent offset and nonuniform scales. Verification reloaded the saved prefab
-and checked its hierarchy, transforms, native source connections and missing components.
-The old project was not changed, and no old meshes, materials or assemblies were copied.
+The dungeon is set up like Underground Ruins and Forbidden Catacombs:
 
-The 13 non-piece objects are empty helper/group transforms. In particular, the two
-gateway cube helpers have no copied blocking colliders or renderers, and the old light,
-terrain modifier, teleport links, Location and dungeon-generator components are not
-installed. Their original settings are preserved in
-[the legacy settings record](mdd-exterior-legacy-settings.json), including the old
-interior height of 5,000 and the obsolete `MDD_BigRoom` requirement. These need deliberate
-setup for the new theme before this asset becomes a working dungeon entrance.
-
-The [recreation input](mdd-exterior-recreation.json) records the source checksum,
-transforms and target asset paths. The [recreation result](mdd-exterior-recreation-result.json)
-records the saved verification. `tools/unity/recreate-mdd-exterior.cs` performs the
-reconstruction through Unity Pipeline and refuses to overwrite an existing destination.
-The first reconstruction omitted the seven nested vegetation prefabs because their
-stripped Transform records do not contain parent fields. Those rocks have now been
-restored using the old source prefab's default transforms plus each instance's overrides.
-The reconstruction tool checks that every source PrefabInstance is accounted for in
-the placement plan. Reloaded verification includes all seven rocks and the 269 pieces.
-The native wall-torch prefab already has a null flare-particle material in this rip;
-both recreated torches inherit that issue. The building geometry uses native assets.
-
-## Temporary test exterior
-
-`MWL_CryptsCaverns_Test` clones the vanilla `Crypt4` location when all room asset references
-are available. Its quantity is zero, so it does not enter natural world generation.
-Use the `location MWL_CryptsCaverns_Test` developer command in a disposable test world.
-
-The clone keeps Crypt4's entrance, interior environment and generator settings. The generator
-uses `MWL_CryptsCaverns`, excludes the vanilla room theme, and clears Crypt4's required vanilla
-room list. Its unique network prefab name, `MWL_DG_CryptsCaverns_Test`, prevents Expand World
-Data from substituting the vanilla generator when it spawns objects by prefab name.
-The original `Crypt4` location is unchanged.
+- `MC_Exterior1` (`Assets/WarpProjects/CryptRecovery/Exterior/MC_Exterior1.prefab`, bundle
+  `mc_exterior1`) is a Black Forest location in `LocationDefinitions.Dungeons` with theme
+  `MWL_CryptsCaverns` and the `InteriorEnvironmentZoneForce` interior prefab.
+- The `Gateway` teleport in the barrow passage targets `Interior/ExteriorGateway` at y 5000,
+  and `ExteriorGateway` targets `Gateway`.
+- `Interior/JVLmock_DG_CryptsCavernsDungeon` resolves to `DG_CryptsCavernsDungeon`, which
+  `CryptsCavernsPack` loads from the embedded `dungeoncryptscaverns` bundle and registers
+  with the theme. The generator keeps Crypt4's layout settings (40 to 20 rooms, 64 m zone)
+  with no vanilla theme, no required rooms and no door types.
+- Skeleton spawners and the location music are mocks of the vanilla prefabs.
 
 ## Room assets
 
@@ -73,39 +43,21 @@ generation. The existing room sets keep their registration behavior.
 
 ## Remaining integration
 
-1. Finish and save the room prefab assets in Unity, including room bounds and connections.
-2. Decide the dungeon name, biome, exterior prefab and generation settings.
-3. Add the generator and exterior using the same custom theme. Add the exterior to
-   `LocationDefinitions`, location quantity configuration and localization.
-4. Configure any required custom props, creatures and loot through the existing systems.
-5. Build the room bundle and regenerate the combined soft-reference manifest with the
-   new `RoomDB.GetAllAssetPaths()` entries. Package all referenced assets and dependencies.
-6. Test the absent, partial and complete asset cases. Generate several dungeon layouts
-   and check room connections, collision, entrances, exits and multiplayer persistence.
-   Complete final validation with the current production season's mod set before release.
+1. Finish the room prefab assets (see the mapping review below).
+2. Configure creatures and loot through the existing systems.
+3. Regenerate the combined soft-reference manifest with the new room and exterior entries
+   before a release (`AssetBundles.BuildCombinedManifest` in `MoreWorldLocations.cs`).
 
 The Unity project and built bundles are maintained outside this repository. A valid manifest
 reference does not prove that a prefab or all of its dependencies can load; live validation is still required.
-
-## Local manifest generation build
-
-The feature branch temporarily enables `AssetBundles.BuildCombinedManifest` in
-`MoreWorldLocations.cs`. Install the candidate DLL and each individual room bundle with
-its Unity `.manifest` file in the local mod's `Bundles` directory before launching.
-Startup writes `assetBundleManifest_full` beside the DLL using the location and room catalogs.
-Keep the previous DLL, manifest and bundles in a backup outside the loaded profile.
-
-This call runs on every launch while enabled. After the first successful generation,
-disable the call and rebuild the DLL before using this as a normal test build or release.
-The generated manifest must stay beside that DLL.
 
 ## Initial generation test (2026-10-09)
 
 On Valnet client 01, the Season 8 profile used the production 8.0.39 dependency versions,
 the candidate DLL, the 22 individual room bundles and the valheimCLI test helper.
 Manual placement in `TestingWorld` found all 22 custom rooms. Seeds 1041, 1042 and 1043
-placed 46, 33 and 27 rooms respectively, including endcaps. The test exterior had no
-naturally placed instances before manual placement.
+placed 46, 33 and 27 rooms respectively, including endcaps. This test used a temporary
+`Crypt4` clone as the exterior, since replaced by `MC_Exterior1`.
 
 An initial test retained the name `DG_ForestCrypt` and generated vanilla rooms because
 Expand World Data resolves spawned objects by prefab name. Giving the cloned generator

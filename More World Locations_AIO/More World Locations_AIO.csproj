@@ -63,6 +63,8 @@
         <EmbeddedResource Include="assets\dungeonblackforest" />
         <None Remove="assets\dungeoncastle" />
         <EmbeddedResource Include="assets\dungeoncastle" />
+        <None Remove="assets\dungeoncryptscaverns" />
+        <EmbeddedResource Include="assets\dungeoncryptscaverns" />
         <None Remove="assets\mockplaceholders" />
         <EmbeddedResource Include="assets\mockplaceholders" />
     </ItemGroup>
