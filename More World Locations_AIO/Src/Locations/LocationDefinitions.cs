@@ -367,6 +367,10 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Mountains =
     {
+        new() { Name = "MWL_MistvaleRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_MistvaleRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Large", Priotized = true, RandomRotation = false, ExteriorRadius = 21, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MaxTerrainDelta = 5f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
+
         new() { Name = "MWL_StoneCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, SlopeRotation = true, MinTerrainDelta = 10f, MaxTerrainDelta = 15f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
