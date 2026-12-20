@@ -257,6 +257,8 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_StoneTowerRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Ruins_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 14, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
+        new() { Name = "MWL_StoneTowerRuins2", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins2.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Ruins_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 14, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
     };
 
     // ── Swamp ─────────────────────────────────────────────────────────
