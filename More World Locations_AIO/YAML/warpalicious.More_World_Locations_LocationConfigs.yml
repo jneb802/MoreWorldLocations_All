@@ -39,6 +39,8 @@ Meadows:
 BlackForest:
   MWL_StoneTower3: 15
   MWL_CoastTower1: 15
+  MWL_OctagonRuins1: 15
+  MWL_GatehouseRuins1: 15
   MWL_CrookedHut1: 20
   MWL_ForestCamp1: 20
   MWL_ForestForge1: 20
@@ -71,6 +73,7 @@ BlackForest:
   MWL_RuinsTower8: 10
   MWL_StoneFormation1: 15
   MWL_StoneTowerRuins1: 20
+  MWL_StoneTowerRuins2: 20
   MWL_Tavern1: 15
   MWL_SupplyBarn1: 10
   MWL_WoodTower1: 10
