@@ -816,6 +816,9 @@ asset locations:
 - asset ID: 772b8beb772b8beb772b8beb772b8beb
   bundle: mwl_lastferry1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_LastFerry1.prefab
+- asset ID: 3f97cb663f97cb663f97cb663f97cb66
+  bundle: mwl_eggthievesperch1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab
 - asset ID: ee21fc1eee21fc1eee21fc1eee21fc1e
   bundle: mwl_stonecastle1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab
