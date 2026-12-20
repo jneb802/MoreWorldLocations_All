@@ -147,6 +147,9 @@ asset locations:
 - asset ID: 2aad9ea12aad9ea12aad9ea12aad9ea1
   bundle: mwl_stonetowerruins1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab
+- asset ID: d49595cdd49595cdd49595cdd49595cd
+  bundle: mwl_mahoniruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_MahoniRuins1.prefab
 - asset ID: bd8b9a23bd8b9a23bd8b9a23bd8b9a23
   bundle: mwl_lighthouseruins1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_LighthouseRuins1.prefab

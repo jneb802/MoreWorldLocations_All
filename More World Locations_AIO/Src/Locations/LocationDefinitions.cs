@@ -237,8 +237,12 @@ public static class LocationDefinitions
         new() { Name = "MWL_ForestPillar1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestPillar1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Ruins_small", Priotized = true, RandomRotation = false, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 2, MaxDistance = LocationRings.Ring3.MaxDistance } },
 
+        new() { Name = "MWL_MahoniRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_MahoniRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Ruins_large", Priotized = true, RandomRotation = false, ExteriorRadius = 36, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MaxTerrainDelta = 2f, MinAltitude = 2, MinDistance = LocationRings.Ring3.MinDistance, MaxDistance = LocationRings.Ring5.MaxDistance, InForest = false } },
+
         new() { Name = "MWL_LighthouseRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_LighthouseRuins1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Coastal", Priotized = true, RandomRotation = false, ExteriorRadius = 14, ClearArea = true,
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Coastal", Priotized = true, RandomRotation = false, ExteriorRadius = 30, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 0.5f, MaxAltitude = 2f } },
 
         new() { Name = "MWL_CoastTower1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_CoastTower1.prefab",
