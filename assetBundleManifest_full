@@ -609,6 +609,9 @@ asset locations:
 - asset ID: b176670cb176670cb176670cb176670c
   bundle: mwl_woodtower3
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower3.prefab
+- asset ID: 8bcf987f8bcf987f8bcf987f8bcf987f
+  bundle: mwl_stonebackwatch1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StonebackWatch1.prefab
 - asset ID: b1776e4ab1776e4ab1776e4ab1776e4a
   bundle: mwl_woodtower1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower1.prefab
