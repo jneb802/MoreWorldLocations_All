@@ -801,6 +801,9 @@ asset locations:
 - asset ID: edc33b83edc33b83edc33b83edc33b83
   bundle: mwl_meadowstrainer1
   path in bundle: Assets/WarpProjects/MoreWorldTraders/MWL_MeadowsTrainer1.prefab
+- asset ID: 3f97cb663f97cb663f97cb663f97cb66
+  bundle: mwl_eggthievesperch1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab
 - asset ID: ee21fc1eee21fc1eee21fc1eee21fc1e
   bundle: mwl_stonecastle1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab
