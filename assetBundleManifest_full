@@ -891,3 +891,12 @@ asset locations:
 - asset ID: fff8d3a7fff8d3a7fff8d3a7fff8d3a7
   bundle: mcroom15_ru
   path in bundle: Assets/WarpProjects/CryptRecovery/Rooms/MCRoom15_ru.prefab
+- asset ID: 4799122d4799122d4799122d4799122d
+  bundle: mwl_port7
+  path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port7.prefab
+- asset ID: bdcc649ebdcc649ebdcc649ebdcc649e
+  bundle: mwl_port8
+  path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port8.prefab
+- asset ID: 1e5648a31e5648a31e5648a31e5648a3
+  bundle: mwl_port9
+  path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port9.prefab

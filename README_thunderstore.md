@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-This mod massively enhances the world exploration component of Valheim by adding 195 new POI locations across all biomes, including 192 custom locations and 3 procedurally generated dungeons.
+This mod massively enhances the world exploration component of Valheim by adding 204 new POI locations across all biomes, including 201 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 192 custom locations across all biomes. Each spawns up to 20 times.
+- Adds 201 custom locations across all biomes. Each spawns up to 20 times.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -62,7 +62,7 @@ This mod massively enhances the world exploration component of Valheim by adding
 </details>
 
 ## Shipping Ports
-Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Six port locations spawn along coastlines in the Meadows, Black Forest, Swamp, Plains, Mistlands, and Ashlands biomes.
+Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Nine port locations spawn along the coasts of the Meadows, Black Forest, Swamp, Plains, Mistlands, Ashlands and Deep North.
 
 **Discovering Ports:** Each port is staffed by an NPC dockmaster. You must interact with the NPC to discover the port and add it to your network. Only discovered ports can be used as shipping destinations.
 
@@ -419,6 +419,15 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_Port4 | iNavite |
 | MWL_Port5 | |
 | MWL_Port6 | |
+| MWL_Port7 | Astreya |
+| MWL_Port8 | Astreya |
+| MWL_Port9 | Deepmont |
+| MWL_StoneTowerRuins2 | be1 |
+| MWL_GatehouseRuins1 | God |
+| MWL_OctagonRuins1 | God |
+| MWL_StonebackWatch1 | |
+| MWL_LastFerry1 | |
+| MWL_EggThievesPerch1 | |
 | MWL_DvergrHouseWood1 | Hilli |
 | MWL_DvergrRockHut1 | |
 | MWL_DvergrHouseWood2 | Hilli |

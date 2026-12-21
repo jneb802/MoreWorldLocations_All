@@ -4,8 +4,8 @@ schemaVersion = "0.0.1"
 [package]
 namespace = "warpalicious"
 name = "More_World_Locations_AIO"
-versionNumber = "5.3.0"
-description = "Adds 195 new POI locations including dungeons, traders, ports and much more to enhance Valheim's world exploration."
+versionNumber = "5.4.0"
+description = "Adds 204 new POI locations including dungeons, traders, ports and much more to enhance Valheim's world exploration."
 websiteUrl = "https://discord.gg/3aaru2VyHJ"
 containsNsfwContent = false
 
