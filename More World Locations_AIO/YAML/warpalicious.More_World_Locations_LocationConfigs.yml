@@ -6,6 +6,14 @@
 version: 1
 
 Meadows:
+  MWL_Well1: 18
+  MWL_HomesteadRuins1: 14
+  MWL_TrailShelter1: 30
+  MWL_TrailShelter2: 30
+  MWL_TrailShelter5: 22
+  MWL_TrailShelter6: 22
+  MWL_TimberHouse1: 12
+  MWL_TimberHouseRuins1: 15
   MWL_StoneShrine2: 15
   MWL_StoreHouseStone1: 15
   MWL_DeerShrine1: 10
@@ -37,6 +45,9 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
+  MWL_TrailShelter3: 25
+  MWL_TrailShelter4: 25
+  MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
   MWL_CoastTower1: 15
   MWL_OctagonRuins1: 15
@@ -203,6 +214,9 @@ Ashlands:
   MWL_AshlandsFort1: 5
   MWL_AshlandsFort2: 5
   MWL_AshlandsFort3: 5
+
+DeepNorth:
+  MWL_ForgeOfPotential1: 2
 
 Ports:
   MWL_Port1: 8

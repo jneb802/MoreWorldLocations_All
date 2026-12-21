@@ -21,6 +21,7 @@ public static class UpgradeWorldCommands
                 LocationDefinitions.Plains,
                 LocationDefinitions.Mistlands,
                 LocationDefinitions.Ashlands,
+                LocationDefinitions.DeepNorth,
                 LocationDefinitions.Ports,
                 LocationDefinitions.Traders,
                 LocationDefinitions.Trainers,
@@ -64,6 +65,9 @@ public static class UpgradeWorldCommands
         // Ashlands biome command
         UpgradeWorld.Upgrade.Register("mwl_ashlands", "Adds MWL locations to the Ashlands biome.",
             "locations_add " + Names(LocationDefinitions.Ashlands) + " start");
+
+        UpgradeWorld.Upgrade.Register("mwl_deepnorth", "Adds MWL locations to the Deep North biome.",
+            "locations_add " + Names(LocationDefinitions.DeepNorth) + " start");
 
         // Ports command
         UpgradeWorld.Upgrade.Register("mwl_ports", "Adds MWL shipping port locations to corresponding biomes.",

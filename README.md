@@ -1,7 +1,7 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-This mod massively enhances the world exploration component of Valheim by adding 204 new POI locations across all biomes, including 201 custom locations and 3 procedurally generated dungeons.
+This mod massively enhances the world exploration component of Valheim by adding 216 new POI locations across all biomes, including 213 custom locations and 3 procedurally generated dungeons.
 
 ## Table of Contents
 - [Features](#features)
@@ -31,7 +31,7 @@ This mod massively enhances the world exploration component of Valheim by adding
 - [Credit & Thanks](#credit--thanks)
 
 ## Features
-- Adds 201 custom locations across all biomes. Each spawns up to 20 times.
+- Adds 213 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -46,13 +46,13 @@ This mod massively enhances the world exploration component of Valheim by adding
 
 ## Location Previews
 <details>
-  <summary>Adds 31 locations to the Meadows.</summary>
+  <summary>Adds 39 locations to the Meadows.</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Adds 41 locations to the Blackforest.</summary>
+  <summary>Adds 44 locations to the Blackforest.</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
@@ -269,6 +269,7 @@ Several aspects of the mod can be customized via YAML files in your BepInEx conf
 - Add Plains locations: `mwl_plains`
 - Add Mistlands locations: `mwl_mistlands`
 - Add Ashlands locations: `mwl_ashlands`
+- Add Deep North locations: `mwl_deepnorth`
 - Add Ports locations: `mwl_ports`
 - Add Trader locations: `mwl_traders`
 
@@ -321,6 +322,18 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 
 | Location               | Creator     |
 |------------------------|-------------|
+| MWL_Well1 | Sykares |
+| MWL_HomesteadRuins1 | Sykares |
+| MWL_ForgeOfPotential1 | Sykares |
+| MWL_TrailShelter1 | Sykares |
+| MWL_TrailShelter2 | Sykares |
+| MWL_TrailShelter3 | Sykares |
+| MWL_TrailShelter4 | Sykares |
+| MWL_TrailShelter5 | Sykares |
+| MWL_TrailShelter6 | Sykares |
+| MWL_TimberHouse1 | Sykares |
+| MWL_TimberHouseRuins1 | Sykares |
+| MWL_TimberHouseRuins2 | Sykares |
 | MWL_Ruins1 | H1lli               |
 | MWL_Ruins2 | H1lli               |
 | MWL_Ruins3 | H1lli               |
