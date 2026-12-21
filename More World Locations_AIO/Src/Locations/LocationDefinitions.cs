@@ -144,6 +144,14 @@ public static class LocationDefinitions
         new() { Name = "MWL_RuinsArena2", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsArena2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Ruins_large", MinDistanceFromSimilar = 1024, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring4.MinDistance, MaxDistance = LocationRings.Ring4.MaxDistance, InForest = false } },
 
+        new() { Name = "MWL_OctagonRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_OctagonRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Tower_large", Priotized = true, RandomRotation = false, ExteriorRadius = 13, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
+
+        new() { Name = "MWL_GatehouseRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_GatehouseRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Tower_large", Priotized = true, RandomRotation = false, ExteriorRadius = 10, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
+
         new() { Name = "MWL_RuinsCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsCastle1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 12.5f, ClearArea = true, RandomRotation = false, Group = "Ruins_medium", MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring2.MaxDistance, InForest = false } },
 
@@ -164,6 +172,9 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_SupplyBarn1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_SupplyBarn1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Wood_small", MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring4.MinDistance, InForest = false } },
+
+        new() { Name = "MWL_StonebackWatch1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_StonebackWatch1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 16, ClearArea = true, RandomRotation = false, Group = "Wood_small", MinDistanceFromSimilar = 256, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring5.MaxDistance, InForest = false } },
 
         new() { Name = "MWL_WoodTower1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 8, ClearArea = true, RandomRotation = false, Group = "Wood_small", MinDistanceFromSimilar = 256, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring2.MaxDistance, InForest = false } },
@@ -256,6 +267,8 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Tower_large", Priotized = true, RandomRotation = false, ExteriorRadius = 10, ClearArea = true, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
 
         new() { Name = "MWL_StoneTowerRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Ruins_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 14, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
+        new() { Name = "MWL_StoneTowerRuins2", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "Ruins_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 14, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 2, MinDistance = LocationRings.Ring2.MinDistance, MaxDistance = LocationRings.Ring6.MaxDistance } },
     };
 
@@ -367,6 +380,13 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Mountains =
     {
+        new() { Name = CliffPlacement.Ferry, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_LastFerry1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Ferry, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 26, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MinTerrainDelta = 9f, MaxTerrainDelta = 45f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = CliffPlacement.Perch, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Perch, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 31, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MinTerrainDelta = 10f, MaxTerrainDelta = 50f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance } },
+
         new() { Name = "MWL_StoneCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, SlopeRotation = true, MinTerrainDelta = 10f, MaxTerrainDelta = 15f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 

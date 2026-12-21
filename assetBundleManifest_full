@@ -147,6 +147,15 @@ asset locations:
 - asset ID: 2aad9ea12aad9ea12aad9ea12aad9ea1
   bundle: mwl_stonetowerruins1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins1.prefab
+- asset ID: 06b9cbdc06b9cbdc06b9cbdc06b9cbdc
+  bundle: mwl_octagonruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_OctagonRuins1.prefab
+- asset ID: 6628273a6628273a6628273a6628273a
+  bundle: mwl_gatehouseruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_GatehouseRuins1.prefab
+- asset ID: 2aad1a422aad1a422aad1a422aad1a42
+  bundle: mwl_stonetowerruins2
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StoneTowerRuins2.prefab
 - asset ID: 2ad618212ad618212ad618212ad61821
   bundle: mwl_swampaltar2
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar2.prefab
@@ -600,6 +609,9 @@ asset locations:
 - asset ID: b176670cb176670cb176670cb176670c
   bundle: mwl_woodtower3
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower3.prefab
+- asset ID: 8bcf987f8bcf987f8bcf987f8bcf987f
+  bundle: mwl_stonebackwatch1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StonebackWatch1.prefab
 - asset ID: b1776e4ab1776e4ab1776e4ab1776e4a
   bundle: mwl_woodtower1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_WoodTower1.prefab
@@ -801,6 +813,12 @@ asset locations:
 - asset ID: edc33b83edc33b83edc33b83edc33b83
   bundle: mwl_meadowstrainer1
   path in bundle: Assets/WarpProjects/MoreWorldTraders/MWL_MeadowsTrainer1.prefab
+- asset ID: 772b8beb772b8beb772b8beb772b8beb
+  bundle: mwl_lastferry1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_LastFerry1.prefab
+- asset ID: 3f97cb663f97cb663f97cb663f97cb66
+  bundle: mwl_eggthievesperch1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab
 - asset ID: ee21fc1eee21fc1eee21fc1eee21fc1e
   bundle: mwl_stonecastle1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab
