@@ -70,7 +70,8 @@ internal static class CliffPlacement
             {
                 // The entrance looks along local -Z, with rising ground behind it.
                 // Quarter turns only: the interior is as wide as the zone.
-                if (i % 4 != 0 || Mathf.Abs(Drop(0, -7)) > 1.5f || Drop(0, -14) < -1f || Drop(0, -14) > 6f)
+                // A front that falls more than about 3 m leaves a bank that players cannot climb.
+                if (i % 4 != 0 || Mathf.Abs(Drop(0, -7)) > 1.5f || Drop(0, -14) < -1f || Drop(0, -14) > 3f)
                     continue;
 
                 float rise = float.MaxValue;
@@ -78,7 +79,7 @@ internal static class CliffPlacement
                 for (int side = -1; side <= 1 && valid; ++side)
                 {
                     float back = -Drop(side * 7, 12);
-                    valid = Mathf.Abs(Drop(side * 6, -2)) <= 2.5f && back >= 2.5f && back <= 12f;
+                    valid = Mathf.Abs(Drop(side * 6, -2)) <= 2.5f && Drop(side * 4, -12) <= 2.5f && back >= 2.5f && back <= 12f;
                     rise = Mathf.Min(rise, back);
                 }
 
