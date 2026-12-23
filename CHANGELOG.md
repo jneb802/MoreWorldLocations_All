@@ -1,5 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 5.3.1     | - Fixed loot and bones that floated in one of the Crypts & Caverns rooms (`MCRoom12`). The stone shelves in its niches were invisible. Update both server and clients to 5.3.1. |
 | 5.3.0     | - Added the Crypts & Caverns dungeon in the Black Forest. Its entrance is the Great Barrow (`MC_Exterior1`), with a default spawn quantity of 30. Inside are 22 room types with their own loot and creatures. |
 |           | - Added `MWL_DvergrRockHut1` in Mistlands and `MWL_FulingWalkways1` in Plains. Default spawn quantities are 10 and 15 respectively. |
 |           | - Added `MWL_CharredTower1` in Ashlands with a default spawn quantity of 5. |
