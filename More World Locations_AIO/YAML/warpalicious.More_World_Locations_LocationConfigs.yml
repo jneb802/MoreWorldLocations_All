@@ -197,6 +197,8 @@ Mistlands:
 Ashlands:
   MWL_SunkenTower1: 5
   MWL_CharredTower1: 5
+  MWL_AshlandsShrine1: 5
+  MWL_CharredCloister1: 5
   MWL_AshWallPost1: 5
   MWL_AshlandsFort4: 5
   MWL_AshTower1: 5
