@@ -64,7 +64,7 @@ This mod massively enhances the world exploration component of Valheim by adding
 
 </details>
 <details>
-  <summary>Adds 22 locations to the Mountain.</summary>
+  <summary>Adds 23 locations to the Mountain.</summary>
 
   ![Mountains Pack 1](https://i.imgur.com/BvdATdc.png)
 
@@ -452,6 +452,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_OctagonRuins1 | God |
 | MWL_StonebackWatch1 | |
 | MWL_LastFerry1 | |
+| MWL_CrystalCave2 | |
 | MWL_EggThievesPerch1 | |
 | MWL_DvergrHouseWood1 | Hilli |
 | MWL_DvergrRockHut1 | |

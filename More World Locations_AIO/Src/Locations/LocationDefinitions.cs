@@ -387,6 +387,11 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Perch, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 31, ClearArea = true,
                 MinDistanceFromSimilar = 1024, MinTerrainDelta = 10f, MaxTerrainDelta = 50f, MinAltitude = 150, MinDistance = LocationRings.Ring2.MinDistance } },
 
+        // The interior fills one zone. InteriorRadius 32 puts the location on the zone centre.
+        new() { Name = CliffPlacement.Cave, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CrystalCave2.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Cave, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, InteriorRadius = 32, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MinTerrainDelta = 4f, MaxTerrainDelta = 25f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance } },
+
         new() { Name = "MWL_StoneCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, SlopeRotation = true, MinTerrainDelta = 10f, MaxTerrainDelta = 15f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
