@@ -44,7 +44,7 @@ public class ShipmentManager : MonoBehaviour
     private static string GetFilePath(string worldName) => MWL_FolderPath + Path.DirectorySeparatorChar + worldName + "_" + ShipmentFileName;
     private const bool COMPRESS_DATA = true;
     internal static Dictionary<string, Shipment> Shipments = new();
-    private static readonly List<ZDO> TempZDO = new(); // server side
+    private static List<ZDO> ServerPorts = new(); // server side: the last complete scan
     private static HashSet<ZDO> TempZDOHashSet = new(); // client side
     public static readonly List<string> PrefabsToSearch = new();
     public static event Action? OnShipmentsUpdated;
@@ -132,14 +132,16 @@ public class ShipmentManager : MonoBehaviour
         {
             if (Game.instance && ZDOMan.instance != null && ZNet.instance && ZNet.instance.IsServer())
             {
-                TempZDO.Clear();
+                List<ZDO> found = new();
                 foreach (string prefab in PrefabsToSearch)
                 {
                     int index = 0;
-                    while (!ZDOMan.instance.GetAllZDOsWithPrefabIterative(prefab, TempZDO, ref index)) yield return null;
+                    while (!ZDOMan.instance.GetAllZDOsWithPrefabIterative(prefab, found, ref index)) yield return null;
                 }
+                // Replaced only when complete, so PortApi never reads a half-finished scan.
+                ServerPorts = found;
 
-                foreach (ZDO zdo in TempZDO)
+                foreach (ZDO zdo in found)
                 {
                     ZDOMan.instance.ForceSendZDO(zdo.m_uid);
                 }
@@ -246,6 +248,9 @@ public class ShipmentManager : MonoBehaviour
     }
     
     public static HashSet<ZDO> GetTempPorts() => TempZDOHashSet;
+
+    /// <summary>Server: the ports found by the last complete scan that still exist.</summary>
+    internal static List<ZDO> GetServerPorts() => ServerPorts.FindAll(port => port.IsValid());
 
     public static List<Shipment> GetShipments(string portID)
     {
