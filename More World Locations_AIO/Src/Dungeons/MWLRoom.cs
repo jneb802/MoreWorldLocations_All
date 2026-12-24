@@ -36,6 +36,7 @@ public class MWLRoom
         {
             if (prefab == null) return;
 
+            SizedPieces.Apply(prefab);
             if (placementLimit > 0 && prefab.GetComponent<RoomExtras>() == null)
             {
                 RoomExtras extras = prefab.AddComponent<RoomExtras>();
