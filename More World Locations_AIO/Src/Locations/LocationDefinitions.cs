@@ -41,6 +41,9 @@ public static class LocationDefinitions
         new() { Name = "MWL_TrailShelter1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
                 MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 2, MaxAltitude = 35, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TrailShelter3", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter3.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
+                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 55, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_TrailShelter6", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter6.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true,
                 MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 45, MinDistance = LocationRings.Ring2.MinDistance } },
@@ -159,9 +162,6 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] BlackForest =
     {
-        new() { Name = "MWL_TrailShelter3", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_TrailShelter3.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
-                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 55, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_TrailShelter4", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_TrailShelter4.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
                 MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 5, MaxAltitude = 60, MinDistance = LocationRings.Ring2.MinDistance } },

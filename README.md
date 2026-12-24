@@ -46,13 +46,13 @@ This mod massively enhances the world exploration component of Valheim by adding
 
 ## Location Previews
 <details>
-  <summary>Adds 37 locations to the Meadows.</summary>
+  <summary>Adds 38 locations to the Meadows.</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Adds 44 locations to the Blackforest.</summary>
+  <summary>Adds 43 locations to the Blackforest.</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 

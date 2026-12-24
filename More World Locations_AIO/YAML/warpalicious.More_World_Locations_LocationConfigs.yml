@@ -9,6 +9,7 @@ Meadows:
   MWL_Well1: 18
   MWL_HomesteadRuins1: 14
   MWL_TrailShelter1: 18
+  MWL_TrailShelter3: 18
   MWL_TrailShelter6: 18
   MWL_TimberHouse1: 12
   MWL_TimberHouseRuins1: 15
@@ -43,7 +44,6 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
-  MWL_TrailShelter3: 25
   MWL_TrailShelter4: 25
   MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15

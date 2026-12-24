@@ -915,9 +915,9 @@ asset locations:
 - asset ID: 327478ba327478ba327478ba327478ba
   bundle: mwl_timberhouseruins1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TimberHouseRuins1.prefab
-- asset ID: 3593f0f33593f0f33593f0f33593f0f3
+- asset ID: 8795df2b8795df2b8795df2b8795df2b
   bundle: mwl_trailshelter3
-  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_TrailShelter3.prefab
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter3.prefab
 - asset ID: 3ff4d8923ff4d8923ff4d8923ff4d892
   bundle: mwl_well1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_Well1.prefab
