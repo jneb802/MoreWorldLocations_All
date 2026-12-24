@@ -136,6 +136,7 @@ Mountains:
   MWL_MountainsHogan1: 10
   MWL_MountainsPagota1: 10
   MWL_MountainsTower1: 10
+  MWL_CrownTower1: 10
   MWL_MountainShrine1: 20
   MWL_RuinsChurch2: 15
   MWL_StoneAltar1: 15
@@ -217,9 +218,6 @@ Ashlands:
   MWL_AshlandsFort1: 5
   MWL_AshlandsFort2: 5
   MWL_AshlandsFort3: 5
-
-DeepNorth:
-  MWL_NorthTower1: 10
 
 Ports:
   MWL_Port1: 8

@@ -324,7 +324,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 |------------------------|-------------|
 | MWL_Well1 | Sykares |
 | MWL_HomesteadRuins1 | Sykares |
-| MWL_NorthTower1 | Sykares |
+| MWL_CrownTower1 | Sykares |
 | MWL_TrailShelter1 | Sykares |
 | MWL_TrailShelter2 | Sykares |
 | MWL_TrailShelter3 | Sykares |

@@ -930,9 +930,9 @@ asset locations:
 - asset ID: 855a8633855a8633855a8633855a8633
   bundle: mwl_timberhouseruins2
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_TimberHouseRuins2.prefab
-- asset ID: c40c2257c40c2257c40c2257c40c2257
-  bundle: mwl_northtower1
-  path in bundle: Assets/WarpProjects/More World Locations/DeepNorth/MWL_NorthTower1.prefab
+- asset ID: 666b4c2b666b4c2b666b4c2b666b4c2b
+  bundle: mwl_crowntower1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_CrownTower1.prefab
 - asset ID: c49f7f96c49f7f96c49f7f96c49f7f96
   bundle: mwl_trailshelter4
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_TrailShelter4.prefab

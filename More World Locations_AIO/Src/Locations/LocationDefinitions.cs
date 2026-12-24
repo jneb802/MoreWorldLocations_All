@@ -446,6 +446,9 @@ public static class LocationDefinitions
         new() { Name = "MWL_MountainsTower1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsTower1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Medium", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 10f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
+        new() { Name = "MWL_CrownTower1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CrownTower1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Priotized = true, RandomRotation = true, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 10f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
+
         new() { Name = "MWL_MountainsPagota1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsPagota1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Medium", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 10f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
@@ -679,13 +682,6 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_AshWallPost1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshWallPost1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
-    };
-
-    public static readonly MWLLocation[] DeepNorth =
-    {
-        new() { Name = "MWL_NorthTower1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_NorthTower1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Group = "NorthTower1", Priotized = true, RandomRotation = true, ExteriorRadius = 20, ClearArea = true,
-                MinDistanceFromSimilar = 1024, MaxTerrainDelta = 4f, MinAltitude = 15, MaxAltitude = 75, MinDistance = LocationRings.Ring2.MinDistance } },
     };
 
     // ── Ports ────────────────────────────────────────────────────────────
