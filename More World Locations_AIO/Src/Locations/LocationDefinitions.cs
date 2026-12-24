@@ -413,16 +413,16 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Mountains =
     {
-        new() { Name = CliffPlacement.Ferry, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_LastFerry1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Ferry, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 26, ClearArea = true,
+        new() { Name = SitePlacement.Ferry, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_LastFerry1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = SitePlacement.Ferry, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 26, ClearArea = true,
                 MinDistanceFromSimilar = 1024, MinTerrainDelta = 9f, MaxTerrainDelta = 45f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance } },
-        new() { Name = CliffPlacement.Perch, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Perch, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 31, ClearArea = true,
+        new() { Name = SitePlacement.Perch, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = SitePlacement.Perch, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 31, ClearArea = true,
                 MinDistanceFromSimilar = 1024, MinTerrainDelta = 10f, MaxTerrainDelta = 50f, MinAltitude = 150, MinDistance = LocationRings.Ring2.MinDistance } },
 
         // The interior fills one zone. InteriorRadius 32 puts the location on the zone centre.
-        new() { Name = CliffPlacement.Cave, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CrystalCave2.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Cave, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, InteriorRadius = 32, ClearArea = true,
+        new() { Name = SitePlacement.Cave, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CrystalCave2.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = SitePlacement.Cave, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, InteriorRadius = 32, ClearArea = true,
                 MinDistanceFromSimilar = 1024, MinTerrainDelta = 4f, MaxTerrainDelta = 25f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance } },
 
         new() { Name = "MWL_StoneCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
@@ -689,33 +689,33 @@ public static class LocationDefinitions
     public static readonly MWLLocation[] Ports =
     {
         new() { Name = "MWL_Port1", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = -2f, MaxAltitude = 1, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true, MinDistance = 1000} },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = -2f, MaxAltitude = 1, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true, MinDistance = 1000} },
 
         new() { Name = "MWL_Port2", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port2.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = -2f, MaxAltitude = 1, SlopeRotation = true, Group = "MWL_Ports", BiomeArea = Heightmap.BiomeArea.Edge, IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 3f, MinAltitude = -2f, MaxAltitude = 1, SlopeRotation = false, Group = "MWL_Ports", BiomeArea = Heightmap.BiomeArea.Edge, IconPlaced = true } },
 
         new() { Name = "MWL_Port3", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port3.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 10f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 10f, MinAltitude = -1f, MaxAltitude = 2, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
 
         new() { Name = "MWL_Port4", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port4.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 4f, MinAltitude = -1f, MaxAltitude = 1, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 4f, MinAltitude = -1f, MaxAltitude = 1, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
 
         new() { Name = "MWL_Port5", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port5.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -0.5f, MaxAltitude = 2, SlopeRotation = true, Group = "MWL_Ports" , MaxDistance = 9100, IconPlaced = true}  },
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -0.5f, MaxAltitude = 2, SlopeRotation = false, Group = "MWL_Ports" , MaxDistance = 9100, IconPlaced = true}  },
 
         new() { Name = "MWL_Port6", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port6.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 1, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 1, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
 
         // Use sea level at spawn. The loaded shore can sit below the sampled generation height.
         new() { Name = "MWL_Port7", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port7.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 16, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 16, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
 
         new() { Name = "MWL_Port8", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port8.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
 
         // Port9 competes for the remaining shore after Ports 7 and 8. Keep the shared group for shipping.
         new() { Name = "MWL_Port9", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port9.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 384, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = true, Group = "MWL_Ports", IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 384, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
     };
 
     // ── Traders ──────────────────────────────────────────────────────────
