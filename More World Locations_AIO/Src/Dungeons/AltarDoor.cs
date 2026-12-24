@@ -1,6 +1,7 @@
 #nullable enable
 
 using System.Collections.Generic;
+using More_World_Locations_AIO.Dungeons;
 using UnityEngine;
 
 namespace Forbidden_Catacombs
@@ -65,7 +66,9 @@ namespace Forbidden_Catacombs
                 return false;
             }
 
-            if (CheckOffering())
+            GameObject dungeon = FindGameObjectInSector(CatacombPassage.Generator, transform.position);
+            if (dungeon != null && dungeon.TryGetComponent(out DungeonGenerator generator)
+                && CatacombPassage.HasPassage(generator) && CheckOffering())
             {
                 Vector3 normalized = (character.transform.position - transform.position).normalized;
                 targetDoor.Open(normalized);

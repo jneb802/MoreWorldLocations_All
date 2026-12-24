@@ -10,6 +10,7 @@
 |           | - Added `MWL_LastFerry1` in the Mountains with a default spawn quantity of 5. |
 |           | - Added `MWL_EggThievesPerch1` in the Mountains with a default spawn quantity of 4 and a minimum altitude of 150 m. The Perch uses wood supports and the vanilla drake nest. |
 |           | - Fixed the treasure, bones, skulls and coffins floating in the air in one Crypts & Caverns room (`MCRoom12`). Its 12 wall shelves were invisible. They now show, and the items sit on them again. |
+|           | - Fixed gaps below the skeleton trophy altar in the Forbidden Catacombs. If the passage is missing, the door stays closed and the trophy stays on the stand. |
 |           | - Ports already in your world keep working. |
 |           | - To add the new locations to an existing world, install Upgrade World and run `locations_add MWL_Port7,MWL_Port8,MWL_Port9,MWL_StoneTowerRuins2,MWL_GatehouseRuins1,MWL_OctagonRuins1,MWL_StonebackWatch1,MWL_LastFerry1,MWL_EggThievesPerch1 start` |
 |           | - Update both server and clients to 5.4.0. |
