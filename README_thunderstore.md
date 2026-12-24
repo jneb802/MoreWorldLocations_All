@@ -55,7 +55,7 @@ This mod massively enhances the world exploration component of Valheim by adding
 
 </details>
 <details>
-  <summary>Adds 9 locations to the Ashlands.</summary>
+  <summary>Adds 11 locations to the Ashlands.</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 
@@ -403,6 +403,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_DvergrKnowledgeExtractor1 | MaxFoxGaming           |
 | MWL_AshlandsFort1 | Insanity               |
 | MWL_CharredTower1 | |
+| MWL_AshlandsShrine1 | |
+| MWL_CharredCloister1 | |
 | MWL_SunkenTower1 | |
 | MWL_AshlandsFort2 | Insanity               |
 | MWL_AshlandsFort3 | Insanity               |
