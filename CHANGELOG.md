@@ -15,6 +15,8 @@
 |           | - Removed the stone platform that covered the skeleton spring in one Crypts & Caverns room (`MCRoom22`). |
 |           | - Added `MWL_AshlandsShrine1` in Ashlands with a default spawn quantity of 5. |
 |           | - Added `MWL_CharredCloister1` in Ashlands with a default spawn quantity of 5. |
+|           | - Chests in six Meadows locations can now hold the axe heads from Call to Arms: `MWL_SmallHouse1`, `MWL_MeadowsBarn1`, `MWL_MeadowsTower1` and `MWL_Ruins3` (`AxeHead1`), `MWL_RuinsArena1` and `MWL_Ruins7` (`AxeHead2`). This applies to newly generated locations. |
+|           | - Fixed the chest of `MWL_MeadowsTower1`, which appeared 300 m away from the tower. |
 |           | - Ports already in your world keep working. |
 |           | - To add the new locations to an existing world, install Upgrade World and run `locations_add MWL_Port7,MWL_Port8,MWL_Port9,MWL_StoneTowerRuins2,MWL_GatehouseRuins1,MWL_OctagonRuins1,MWL_StonebackWatch1,MWL_CrystalCave2,MWL_LastFerry1,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1 start` |
 |           | - Update both server and clients to 5.4.0. |
