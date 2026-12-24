@@ -33,10 +33,10 @@ public static class LocationDefinitions
     public static readonly MWLLocation[] Meadows =
     {
         new() { Name = "MWL_Well1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_Well1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "Well1", Priotized = true, RandomRotation = true, ExteriorRadius = 8, ClearArea = true,
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, RandomRotation = true, ExteriorRadius = 8, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 45, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_HomesteadRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_HomesteadRuins1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "HomesteadRuins1", Priotized = true, RandomRotation = true, ExteriorRadius = 12, ClearArea = true,
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, RandomRotation = true, ExteriorRadius = 12, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 55, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_TrailShelter1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
