@@ -11,6 +11,7 @@
 |           | - Added `MWL_LastFerry1` in the Mountains with a default spawn quantity of 5. |
 |           | - Added `MWL_EggThievesPerch1` in the Mountains with a default spawn quantity of 4 and a minimum altitude of 150 m. The Perch uses wood supports and the vanilla drake nest. |
 |           | - Added `MWL_CrystalCave2` in the Mountains with a default spawn quantity of 5. Its interior is an ice cave with a Fenring shrine. |
+|           | - Fixed shipping ports that faced inland or stood beside shallow pools. New ports check for dry land and a route to open water. |
 |           | - Fixed 4 invisible dirt walls in one Crypts & Caverns room (`MCRoom27`). |
 |           | - Removed the stone platform that covered the skeleton spring in one Crypts & Caverns room (`MCRoom22`). |
 |           | - Added `MWL_AshlandsShrine1` in Ashlands with a default spawn quantity of 5. |
