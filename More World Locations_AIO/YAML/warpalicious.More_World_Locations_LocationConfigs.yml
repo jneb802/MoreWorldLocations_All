@@ -89,24 +89,24 @@ Swamp:
   MWL_FortBakkarhalt1: 5
   MWL_GuckPit1: 15
   MWL_Shipyard1: 20
-  MWL_StoneCircle1: 10
+  MWL_StoneCircle1: 3
   MWL_SwampAltar1: 15
   MWL_SwampAltar2: 10
   MWL_SwampAltar3: 10
   MWL_SwampAltar4: 10
-  MWL_SwampBrokenTower1: 15
-  MWL_SwampBrokenTower3: 10
+  MWL_SwampBrokenTower1: 3
+  MWL_SwampBrokenTower3: 3
   MWL_SwampCastle2: 10
-  MWL_SwampCourtyard1: 5
+  MWL_SwampCourtyard1: 3
   MWL_SwampGrave1: 25
   MWL_SwampHouse1: 20
-  MWL_SwampRuin1: 25
+  MWL_SwampRuin1: 3
   MWL_SwampStakeFort1: 10
-  MWL_SwampTemple1: 10
-  MWL_SwampTempleSmall1: 10
-  MWL_SwampTemple2: 10
+  MWL_SwampTemple1: 3
+  MWL_SwampTempleSmall1: 3
+  MWL_SwampTemple2: 3
   MWL_SwampShrine1: 10
-  MWL_SwampSanctuary1: 10
+  MWL_SwampSanctuary1: 3
   MWL_SwampComplex1: 10
   MWL_SwampTreeHut1: 20
   MWL_SwampTower1: 20
