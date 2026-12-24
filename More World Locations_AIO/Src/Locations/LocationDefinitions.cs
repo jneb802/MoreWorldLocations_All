@@ -683,9 +683,9 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] DeepNorth =
     {
-        new() { Name = "MWL_ForgeOfPotential1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_ForgeOfPotential1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Group = "ForgeOfPotential1", Priotized = true, RandomRotation = true, ExteriorRadius = 20, ClearArea = true,
-                MinDistanceFromSimilar = 2048, MaxTerrainDelta = 4f, MinAltitude = 15, MaxAltitude = 75, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_NorthTower1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_NorthTower1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Group = "NorthTower1", Priotized = true, RandomRotation = true, ExteriorRadius = 20, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MaxTerrainDelta = 4f, MinAltitude = 15, MaxAltitude = 75, MinDistance = LocationRings.Ring2.MinDistance } },
     };
 
     // ── Ports ────────────────────────────────────────────────────────────

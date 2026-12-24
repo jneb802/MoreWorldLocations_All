@@ -1,6 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Unreleased | - Added 12 locations by Sykares. These include the Forge of Potential, six trail shelters, a well, a timber house and three ruins. |
+| Unreleased | - Added 12 locations by Sykares. These include `MWL_NorthTower1` (a stone tower with loot and creatures in the Deep North), six trail shelters, a well, a timber house and three ruins. |
 | 5.4.0     | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port9` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
