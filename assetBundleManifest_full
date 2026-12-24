@@ -204,6 +204,12 @@ asset locations:
 - asset ID: 3959cb003959cb003959cb003959cb00
   bundle: mwl_charredtower1
   path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredTower1.prefab
+- asset ID: 34de0a3b34de0a3b34de0a3b34de0a3b
+  bundle: mwl_ashlandsshrine1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsShrine1.prefab
+- asset ID: fe3ed5b2fe3ed5b2fe3ed5b2fe3ed5b2
+  bundle: mwl_charredcloister1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredCloister1.prefab
 - asset ID: 3a270b5e3a270b5e3a270b5e3a270b5e
   bundle: mwl_treehouse1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_Treehouse1.prefab
@@ -816,6 +822,9 @@ asset locations:
 - asset ID: 772b8beb772b8beb772b8beb772b8beb
   bundle: mwl_lastferry1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_LastFerry1.prefab
+- asset ID: 69af04bb69af04bb69af04bb69af04bb
+  bundle: mwl_crystalcave2
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_CrystalCave2.prefab
 - asset ID: 3f97cb663f97cb663f97cb663f97cb66
   bundle: mwl_eggthievesperch1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_EggThievesPerch1.prefab

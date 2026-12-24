@@ -387,6 +387,11 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Perch, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 31, ClearArea = true,
                 MinDistanceFromSimilar = 1024, MinTerrainDelta = 10f, MaxTerrainDelta = 50f, MinAltitude = 150, MinDistance = LocationRings.Ring2.MinDistance } },
 
+        // The interior fills one zone. InteriorRadius 32 puts the location on the zone centre.
+        new() { Name = CliffPlacement.Cave, AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CrystalCave2.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = CliffPlacement.Cave, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, InteriorRadius = 32, ClearArea = true,
+                MinDistanceFromSimilar = 1024, MinTerrainDelta = 4f, MaxTerrainDelta = 25f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance } },
+
         new() { Name = "MWL_StoneCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, SlopeRotation = true, MinTerrainDelta = 10f, MaxTerrainDelta = 15f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
@@ -617,6 +622,12 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_CharredTower1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredTower1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Ashlands_Tower", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
+
+        new() { Name = "MWL_AshlandsShrine1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsShrine1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Ashlands_Shrine", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
+
+        new() { Name = "MWL_CharredCloister1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredCloister1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 22, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
         new() { Name = "MWL_AshlandsFort1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsFort1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
