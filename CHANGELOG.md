@@ -13,6 +13,7 @@
 |           | - Added `MWL_CrystalCave2` in the Mountains with a default spawn quantity of 5. Its interior is an ice cave with a Fenring shrine. |
 |           | - Fixed shipping ports that faced inland or stood beside shallow pools. New ports check for dry land and a route to open water. |
 |           | - Fixed 4 invisible dirt walls in one Crypts & Caverns room (`MCRoom27`). |
+|           | - Fixed open passages behind the altar and at hallway ends in new Forbidden Catacombs. Dungeons already saved in a world keep their old layout. |
 |           | - Removed the stone platform that covered the skeleton spring in one Crypts & Caverns room (`MCRoom22`). |
 |           | - Added `MWL_AshlandsShrine1` in Ashlands with a default spawn quantity of 5. |
 |           | - Added `MWL_CharredCloister1` in Ashlands with a default spawn quantity of 5. |
