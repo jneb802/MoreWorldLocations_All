@@ -3,6 +3,7 @@
 | 5.4.0     | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port9` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
+|           | - Fixed 13 rare locations that could fail to appear in new worlds. Nine Swamp locations now default to 3 copies each. |
 |           | - Added `MWL_StoneTowerRuins2` in the Black Forest with a default spawn quantity of 20. |
 |           | - Added `MWL_GatehouseRuins1` in the Black Forest with a default spawn quantity of 15. |
 |           | - Added `MWL_OctagonRuins1` in the Black Forest with a default spawn quantity of 15. |
