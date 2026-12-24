@@ -8,13 +8,14 @@ internal static class CliffPlacement
 {
     internal const string Perch = "MWL_EggThievesPerch1";
     internal const string Ferry = "MWL_LastFerry1";
+    internal const string Cave = "MWL_CrystalCave2";
 
     // Vanilla checks separation after biome, altitude and terrain delta.
     // Reject here so the generator retries without counting a skipped location.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
     private static void CheckSite(string group, Vector3 p, bool maxGroup, ref bool __result)
     {
-        if (!__result && !maxGroup && (group == Ferry || group == Perch))
+        if (!__result && !maxGroup && (group == Ferry || group == Perch || group == Cave))
             __result = !FindHeading(group, p, out _);
     }
 
@@ -23,7 +24,7 @@ internal static class CliffPlacement
     private static void FaceDrop(ZoneSystem.ZoneLocation location, Vector3 pos,
         ZoneSystem.SpawnMode mode, ref Quaternion rot)
     {
-        if (mode != ZoneSystem.SpawnMode.Client && (location.m_prefabName == Ferry || location.m_prefabName == Perch) &&
+        if (mode != ZoneSystem.SpawnMode.Client && (location.m_prefabName == Ferry || location.m_prefabName == Perch || location.m_prefabName == Cave) &&
             FindHeading(location.m_prefabName, pos, out Quaternion heading))
             rot = heading;
     }
@@ -64,6 +65,27 @@ internal static class CliffPlacement
                 if (!valid) continue;
                 score = Mathf.Min(Drop(-3.5f, 24), Drop(3.5f, 24));
                 if (score < 7f || score <= best) continue;
+            }
+            else if (name == Cave)
+            {
+                // The entrance looks along local -Z, with rising ground behind it.
+                // Quarter turns only: the interior is as wide as the zone.
+                // A front that falls more than about 3 m leaves a bank that players cannot climb.
+                if (i % 4 != 0 || Mathf.Abs(Drop(0, -7)) > 1.5f || Drop(0, -14) < -1f || Drop(0, -14) > 3f)
+                    continue;
+
+                float rise = float.MaxValue;
+                bool valid = true;
+                for (int side = -1; side <= 1 && valid; ++side)
+                {
+                    float back = -Drop(side * 7, 12);
+                    valid = Mathf.Abs(Drop(side * 6, -2)) <= 2.5f && Drop(side * 4, -12) <= 2.5f && back >= 2.5f && back <= 12f;
+                    rise = Mathf.Min(rise, back);
+                }
+
+                if (!valid) continue;
+                score = rise;
+                if (score <= best) continue;
             }
             else
             {
