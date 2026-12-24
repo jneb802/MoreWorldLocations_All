@@ -204,6 +204,12 @@ asset locations:
 - asset ID: 3959cb003959cb003959cb003959cb00
   bundle: mwl_charredtower1
   path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredTower1.prefab
+- asset ID: 34de0a3b34de0a3b34de0a3b34de0a3b
+  bundle: mwl_ashlandsshrine1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsShrine1.prefab
+- asset ID: fe3ed5b2fe3ed5b2fe3ed5b2fe3ed5b2
+  bundle: mwl_charredcloister1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredCloister1.prefab
 - asset ID: 3a270b5e3a270b5e3a270b5e3a270b5e
   bundle: mwl_treehouse1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_Treehouse1.prefab
