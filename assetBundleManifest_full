@@ -921,9 +921,9 @@ asset locations:
 - asset ID: 3ff4d8923ff4d8923ff4d8923ff4d892
   bundle: mwl_well1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_Well1.prefab
-- asset ID: 5914348d5914348d5914348d5914348d
+- asset ID: 21f5cc3b21f5cc3b21f5cc3b21f5cc3b
   bundle: mwl_trailshelter5
-  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter5.prefab
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter5.prefab
 - asset ID: 7143bfa17143bfa17143bfa17143bfa1
   bundle: mwl_trailshelter1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter1.prefab
@@ -939,9 +939,9 @@ asset locations:
 - asset ID: cff0381ccff0381ccff0381ccff0381c
   bundle: mwl_trailshelter6
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter6.prefab
-- asset ID: e81fc330e81fc330e81fc330e81fc330
+- asset ID: 85e125ca85e125ca85e125ca85e125ca
   bundle: mwl_trailshelter2
-  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter2.prefab
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter2.prefab
 - asset ID: f7f67e61f7f67e61f7f67e61f7f67e61
   bundle: mwl_homesteadruins1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_HomesteadRuins1.prefab

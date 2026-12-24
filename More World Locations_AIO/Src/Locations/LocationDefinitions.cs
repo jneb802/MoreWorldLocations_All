@@ -41,12 +41,6 @@ public static class LocationDefinitions
         new() { Name = "MWL_TrailShelter1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
                 MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 2, MaxAltitude = 35, MinDistance = LocationRings.Ring2.MinDistance } },
-        new() { Name = "MWL_TrailShelter2", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter2.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
-                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 40, MinDistance = LocationRings.Ring2.MinDistance } },
-        new() { Name = "MWL_TrailShelter5", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter5.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true,
-                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 45, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_TrailShelter6", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter6.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true,
                 MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 45, MinDistance = LocationRings.Ring2.MinDistance } },
@@ -309,6 +303,12 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Swamp =
     {
+        new() { Name = "MWL_TrailShelter2", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter2.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+
+        new() { Name = "MWL_TrailShelter5", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter5.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_GuckPit1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
