@@ -1,6 +1,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Jotunn;
 using Jotunn.Configs;
 using Jotunn.Entities;
@@ -22,37 +23,30 @@ public class LocationManager
     public static LocationManager instance;
     public static LocationManager Instance => instance ??= new LocationManager();
     
-    // Original method used by most mods
-    // Added check for new loot list version
-    // public static void AddLocation(AssetBundle assetBundle, string locationName, string creatureYAMLContent, string creatureListName, int creatureCount, string lootYAMLContent, string lootListName, LocationConfig locationConfig)
-    // {
-    //     var locationGameObject = assetBundle.LoadAsset<GameObject>(locationName);
-    //     GameObject jotunnLocationContainer = ZoneManager.Instance.CreateLocationContainer(locationGameObject);
-    //     
-    //     CreatureManager.SetupCreatures(LocationPosition.Exterior,creatureListName,jotunnLocationContainer,creatureCount,creatureYAMLContent);
-    //     
-    //     if (LootManager.isLootListVersion2(lootYAMLContent))
-    //     {
-    //         List<DropTable.DropData> dropDataList = LootManager.ParseContainerYaml_v2(lootListName, lootYAMLContent);
-    //         List<Container> locationChestContainers = LootManager.GetLocationsContainers(jotunnLocationContainer);
-    //         LootManager.SetupChestLoot(locationChestContainers,dropDataList);
-    //     }
-    //     else
-    //     {
-    //         List<string> lootList = LootManager.CreateLootList(lootListName, lootYAMLContent);
-    //         List<Container> locationChestContainers = LootManager.GetLocationsContainers(jotunnLocationContainer);
-    //         LootManager.SetupChestLoot(locationChestContainers,lootList);   
-    //         var locationDropOnDestroyedLoot = LootManager.GetLocationsDropOnDestroyeds(jotunnLocationContainer,LocationPosition.Exterior);
-    //         if (locationDropOnDestroyedLoot != null)
-    //         {
-    //             LootManager.SetupDropOnDestroyedLoot(locationDropOnDestroyedLoot,lootList);
-    //         }
-    //     }
-    //     CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
-    //     
-    //     ZoneManager.Instance.AddCustomLocation(customLocation);
-    // }
-    
+    // WoodHouse6 and WoodHouse2 supply about 20% and 10% of the game's house chests.
+    // Use single-chest locations so a building cannot give the same head twice.
+    private static void SetMeadowsChest(GameObject location, string variant)
+    {
+        const string ordinary = "TreasureChest_meadows";
+        GameObject source = PrefabManager.Instance.GetPrefab(ordinary);
+        GameObject replacement = PrefabManager.Instance.GetPrefab(ordinary + variant);
+        if (!location || !source || !replacement) return;
+
+        DropTable standard = source.GetComponent<Container>().m_defaultItems;
+        foreach (Container chest in location.GetComponentsInChildren<Container>(true))
+        {
+            DropTable current = chest.m_defaultItems;
+            if (chest.name != ordinary || current.m_dropMin != standard.m_dropMin ||
+                current.m_dropMax != standard.m_dropMax || current.m_dropChance != standard.m_dropChance ||
+                current.m_oneOfEach != standard.m_oneOfEach || !current.m_drops.SequenceEqual(standard.m_drops))
+                continue;
+
+            DropTable table = replacement.GetComponent<Container>().m_defaultItems.Clone();
+            table.m_drops = new List<DropTable.DropData>(table.m_drops);
+            chest.m_defaultItems = table;
+        }
+    }
+
     // Alternate method that doesn't use creatureCount
     // Alternate method to check for new loot list version
     public static void AddLocation(AssetBundle assetBundle, string locationName, string creatureYAMLContent, string creatureListName, string lootYAMLContent, string lootListName, LocationConfig locationConfig)
@@ -223,11 +217,19 @@ public class LocationManager
     public static void AddLocation(string locationName, LocationConfig locationConfig)
     {
         SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
+        string variant = locationName switch
+        {
+            "MWL_SmallHouse1" or "MWL_MeadowsBarn1" or "MWL_MeadowsTower1" or "MWL_Ruins3" => "_01",
+            "MWL_RuinsArena1" or "MWL_Ruins7" => "_02",
+            _ => string.Empty
+        };
 
         Jotunn.Managers.AssetManager.Instance.ResolveMocksOnLoad(
             softReferencePrefab.m_assetID,
             null,
-            null);
+            locationConfig.Biome == Heightmap.Biome.Meadows && variant.Length > 0
+                ? resolved => { if (resolved is GameObject location) SetMeadowsChest(location, variant); }
+                : null);
 
         CustomLocation customLocation = new
             CustomLocation(
