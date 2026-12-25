@@ -4,7 +4,7 @@ Hey friends, this is every location More World Locations (MWL) adds, sorted by b
 
 The name in the first column is the exact name the game uses. Copy it from here into your commands.
 
-This list is for MWL 5.4.0. It has 223 locations.
+This list is for MWL 5.4.0. It has 222 locations.
 
 ## What the columns mean
 
@@ -36,7 +36,7 @@ With [Upgrade World](https://thunderstore.io/c/valheim/p/JereKuusela/Upgrade_Wor
 ```
 locations_list MWL_SwampTower1
 locations_count MWL_*
-locations_add MWL_Well1,MWL_HomesteadRuins1,MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter6,MWL_TimberHouse1,MWL_TimberHouseRuins1,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8,MWL_Port9 start
+locations_add MWL_Well1,MWL_HomesteadRuins1,MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter6,MWL_TimberHouse1,MWL_TimberHouseRuins1,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8 start
 ```
 
 `*` matches anything, so `MWL_Port*` means every port and `MWL_*` means every MWL location except the three dungeons.
@@ -55,8 +55,8 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 | [Mistlands](#mistlands) |  | 1 |  | 1 | 1 | 22 | 25 |
 | [Ashlands](#ashlands) |  | 1 |  |  |  | 10 | 11 |
 | [Ocean](#ocean) |  |  | 1 |  |  |  | 1 |
-| [Deep North](#deep-north) |  | 3 |  |  |  |  | 3 |
-| **Total** | 3 | 9 | 3 | 4 | 4 | 200 | 223 |
+| [Deep North](#deep-north) |  | 2 |  |  |  |  | 2 |
+| **Total** | 3 | 8 | 3 | 4 | 4 | 200 | 222 |
 
 ## Meadows
 
@@ -324,4 +324,3 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 |---|---|---:|---|
 | `MWL_Port7` | Port | 10 |  |
 | `MWL_Port8` | Port | 10 |  |
-| `MWL_Port9` | Port | 10 |  |

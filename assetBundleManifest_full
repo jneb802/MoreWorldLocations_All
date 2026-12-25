@@ -906,9 +906,6 @@ asset locations:
 - asset ID: bdcc649ebdcc649ebdcc649ebdcc649e
   bundle: mwl_port8
   path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port8.prefab
-- asset ID: 1e5648a31e5648a31e5648a31e5648a3
-  bundle: mwl_port9
-  path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port9.prefab
 - asset ID: 00ffa83700ffa83700ffa83700ffa837
   bundle: mwl_timberhouse1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TimberHouse1.prefab

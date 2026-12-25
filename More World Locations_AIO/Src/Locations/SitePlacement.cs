@@ -37,13 +37,13 @@ internal static class SitePlacement
     private static readonly (float X, float Z, float Back)[] Ports =
     {
         (4, 7, 8), (0, 19, 6), (-3, 35, 9), (0, 17, 10), (0, 14, 12),
-        (0, 27, 14), (1, 11, 9), (-5, 6, 13), (1, 14, 13)
+        (0, 27, 14), (1, 11, 9), (-5, 6, 13)
     };
 
     private static bool UsesRule(string name) =>
         name == Ferry || name == Perch || name == Cave ||
         (name is { Length: 9 } && name.StartsWith("MWL_Port", System.StringComparison.Ordinal) &&
-         name[8] >= '1' && name[8] <= '9');
+         name[8] >= '1' && name[8] <= '8');
 
     private static float ScorePort(WorldGenerator world, Vector3 origin, Quaternion rotation, int index)
     {

@@ -5,7 +5,7 @@ schemaVersion = "0.0.1"
 namespace = "warpalicious"
 name = "More_World_Locations_AIO"
 versionNumber = "5.4.0"
-description = "Adds 223 locations across all biomes, including 3 dungeons and 9 shipping ports."
+description = "Adds 222 locations across all biomes, including 3 dungeons and 8 shipping ports."
 websiteUrl = "https://discord.gg/3aaru2VyHJ"
 containsNsfwContent = false
 
