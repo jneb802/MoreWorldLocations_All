@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +11,8 @@ namespace More_World_Locations_AIO;
 
 public class Port : MonoBehaviour, Interactable, Hoverable
 {
+    private const string ContainerPositionName = "containerPosition";
+    private const float LocationSearchDistance = 25f;
     public ZNetView m_view = null!;
     public ShipmentManager.PortID m_portID;
     public string m_name = "Port";
@@ -63,11 +65,11 @@ public class Port : MonoBehaviour, Interactable, Hoverable
     {
         if (m_initialized) return;
 
-        LocationProxy? locationProxy = WorldUtils.GetLocationInRange(this.transform.position, 10);
+        LocationProxy? locationProxy = WorldUtils.GetNearestLocationWithChild(this.transform.position, LocationSearchDistance, ContainerPositionName);
         if (locationProxy == null) return;
 
         Transform locationRoot = locationProxy.transform;
-        foreach (Transform child in locationRoot.FindAllRecursive("containerPosition"))
+        foreach (Transform child in locationRoot.FindAllRecursive(ContainerPositionName))
         {
             TempContainer temp = new TempContainer(this, child, m_containers.Placements.Count);
             m_containers.Placements.Add(temp);
