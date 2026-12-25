@@ -15,7 +15,6 @@ internal static class DiceServer
 
     private static void Postfix()
     {
-        if (!Gambler.BundleInstalled) return;
         ZRoutedRpc.instance.Register<string, string, int, int>(Request, Receive);
         ZRoutedRpc.instance.Register<string, long, string>(Reply, Answer);
     }
@@ -26,11 +25,10 @@ internal static class DiceServer
         DiceWindow.Answer(token, free, JsonConvert.DeserializeObject<DiceRound>(json));
     }
 
-    // A zero bet reads the balance or recovers a payment. A new bet also
-    // confirms the previous result, so no separate acknowledgement can get lost.
+    // A zero bet reads the balance or recovers a payment.
     private static void Receive(long sender, string token, string marker, int bet, int side)
     {
-        if (!ZNet.instance.IsServer() || sender == 0 || token.Length != 32 || marker.Length > 37) return;
+        if (!ZNet.instance.IsServer() || sender == 0 || token.Length != 32 || marker.Length > 48) return;
         long player = sender == ZNet.GetUID() && Player.m_localPlayer
             ? Player.m_localPlayer.GetPlayerID() : ShipmentManager.GetSenderPlayerID(sender);
         if (player == 0) return;
@@ -40,15 +38,15 @@ internal static class DiceServer
         try
         {
             string path = Path.Combine(Paths.ConfigPath, $"MWL_Razk_{ZNet.instance.GetWorldUID()}.json");
-            DiceGame game = File.Exists(path)
-                ? JsonConvert.DeserializeObject<DiceGame>(File.ReadAllText(path)) ?? throw new InvalidDataException(path)
-                : new DiceGame();
+            DiceGame game;
+            try { game = JsonConvert.DeserializeObject<DiceGame>(File.ReadAllText(path)) ?? throw new InvalidDataException(path); }
+            catch (FileNotFoundException) { game = new DiceGame(); }
             long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
             int day = EnvMan.instance.GetDay();
-            bool changed = day != game.Day;
+            bool changed = day > game.Day;
             game.StartDay(day, BepinexConfigs.DailyPurse.Value, now);
             if (bet == 0 && marker.StartsWith("paid:", StringComparison.Ordinal))
-                result = game.Paid(player, marker.Substring(5), now, () => UnityEngine.Random.Range(1, 7));
+                result = game.Recover(player, marker, now, () => UnityEngine.Random.Range(1, 7));
             else if (bet > 0 && Gambler.Enabled)
                 result = game.Ask(player, marker, bet, side, DiceGame.Bets(BepinexConfigs.Bets.Value), now);
 

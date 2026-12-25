@@ -77,7 +77,7 @@ internal sealed partial class DiceWindow : MonoBehaviour
         }
         if (round.Settled)
         {
-            if (Marker != "paid:" + round.Id) return;
+            if (Marker != DiceGame.Payment(round)) return;
             result = round;
             side = round.Side;
             int match = Array.IndexOf(bets, round.Bet);
@@ -87,8 +87,7 @@ internal sealed partial class DiceWindow : MonoBehaviour
         }
         else if (Visible && !Paid && !player.IsDead() && round.Bet == Bet && round.Side == side && Coins >= Bet)
         {
-            player.GetInventory().RemoveItem(Currency, Bet);
-            player.m_customData[key] = "paid:" + round.Id;
+            if (!Transfer(DiceGame.Payment(round), () => player.GetInventory().RemoveItem(Currency, round.Bet))) return;
             Send(0);
             return;
         }
@@ -97,24 +96,40 @@ internal sealed partial class DiceWindow : MonoBehaviour
 
     private void Collect()
     {
-        if (result == null || !DiceGame.CanCollect(Marker, result, player.IsDead(), Visible, reveal - Time.unscaledTime)) return;
-        ItemDrop.ItemData stack = Coin.m_itemData;
-        DiceGame.Deliver(result.Payout, stack.m_shared.m_maxStackSize, amount =>
+        if (failed || result == null || !DiceGame.CanCollect(Marker, result, player.IsDead(), Visible, reveal - Time.unscaledTime)) return;
+        ItemDrop.ItemData stack = Coin.m_itemData.Clone();
+        stack.m_dropPrefab = Coin.gameObject;
+        stack.m_worldLevel = Game.m_worldLevel;
+        bool dropping = false;
+        if (!Transfer(result.Id, () => DiceGame.Deliver(result.Payout, stack.m_shared.m_maxStackSize, amount =>
         {
             ItemDrop.ItemData item = stack.Clone();
-            item.m_dropPrefab = Coin.gameObject;
             item.m_stack = amount;
-            item.m_worldLevel = Game.m_worldLevel;
             return player.GetInventory().AddItem(item) ? 0 : item.m_stack;
         }, left =>
         {
-            ItemDrop.ItemData drop = stack.Clone();
-            drop.m_dropPrefab = Coin.gameObject;
-            ItemDrop.DropItem(drop, left, player.transform.position + Vector3.up * 0.5f, Quaternion.identity);
-        });
-        player.m_customData[key] = result.Id;
+            dropping = true;
+            ItemDrop.DropItem(stack, left, player.transform.position + Vector3.up * 0.5f, Quaternion.identity);
+        }), () => dropping)) return;
         SaveCharacter();
         if (Visible) Refresh();
+    }
+
+    private bool Transfer(string marker, Action change, Func<bool>? dropping = null)
+    {
+        try
+        {
+            DiceGame.Transfer(player.m_customData, key, marker, () => Coins, change, dropping ?? (() => false));
+            return true;
+        }
+        catch (Exception error)
+        {
+            failed = true;
+            Debug.LogError($"MWL Razk transfer failed for {player.GetPlayerID()}, round {marker}, marker {Marker}, payout {result?.Payout}: {error}");
+            SaveCharacter();
+            if (Visible) Refresh();
+            return false;
+        }
     }
 
     private bool SaveCharacter()

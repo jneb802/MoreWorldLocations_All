@@ -6,8 +6,7 @@ namespace More_World_Locations_AIO;
 internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
 {
     internal const string LocationName = "MWL_PlainsGambler1";
-    internal static readonly bool BundleInstalled = false;
-    internal static bool Enabled => BundleInstalled && BepinexConfigs.EnableTraders.Value == PortInit.Toggle.On &&
+    internal static bool Enabled => BepinexConfigs.EnableTraders.Value == PortInit.Toggle.On &&
                                     BepinexConfigs.EnableGambler.Value == PortInit.Toggle.On;
 
     internal static void Attach(Location location)
@@ -25,7 +24,7 @@ internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
         m_randomTalk.Add("$razk_prompt");
         m_randomGoodbye.Add("$razk_bye");
         if (!GetComponentInChildren<LookAt>())
-            GetComponentInChildren<Animator>().gameObject.AddComponent<LookAt>();
+            GetComponentInChildren<Animator>().gameObject.AddComponent<LookAt>().m_bodyWeight = 0.1f;
     }
 
     public string GetHoverName() => Localization.instance.Localize("$razk_name");

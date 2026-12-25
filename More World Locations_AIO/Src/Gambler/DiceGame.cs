@@ -35,7 +35,7 @@ internal sealed class DiceGame
 
     public void StartDay(int day, int daily, long now)
     {
-        if (Day == day) return;
+        if (day <= Day) return;
         Day = day;
         Purse = Math.Max(0, daily);
         // A smaller daily limit cannot cover yesterday's holds. Keep the IDs for recovery.
@@ -46,8 +46,8 @@ internal sealed class DiceGame
     public DiceRound? Ask(long player, string receipt, int bet, int side, int[] bets, long now)
     {
         if (side is not (1 or 2) || !bets.Contains(bet) || Free(now) < bet) return null;
-        if (Rounds.TryGetValue(player, out DiceRound? old) &&
-            (old.Settled ? old.Id != receipt : old.Expires > now)) return null;
+        if (receipt.StartsWith("paid:", StringComparison.Ordinal) ||
+            Rounds.TryGetValue(player, out DiceRound? old) && !old.Settled && old.Expires > now) return null;
 
         DiceRound round = new() { Bet = bet, Side = side, Expires = now + 30 };
         Rounds[player] = round;
@@ -72,8 +72,36 @@ internal sealed class DiceGame
         return round;
     }
 
+    public static string Payment(DiceRound round) => $"paid:{round.Id}:{round.Bet}";
+
+    public DiceRound? Recover(long player, string marker, long now, Func<int> die)
+    {
+        string[] fields = marker.Split(':');
+        if (fields.Length != 3 || fields[0] != "paid" || !Guid.TryParseExact(fields[1], "N", out _) ||
+            !int.TryParse(fields[2], out int bet) || bet <= 0 || bet % 2 != 0 || bet > int.MaxValue / 2) return null;
+        DiceRound? known = Paid(player, fields[1], now, die);
+        // Only a successful ledger read can produce a refund. Never charge the purse.
+        return known ?? new DiceRound { Id = fields[1], Bet = bet, Payout = bet, Settled = true };
+    }
+
     public static bool CanCollect(string marker, DiceRound result, bool dead, bool visible, float remaining) =>
-        result.Settled && marker == "paid:" + result.Id && !dead && (!visible || remaining <= 0);
+        result.Settled && marker == Payment(result) && !dead && (!visible || remaining <= 0);
+
+    // Mark first because inventory callbacks can throw after the mutation.
+    // Roll back only when we know that nothing moved.
+    public static void Transfer(Dictionary<string, string> data, string key, string marker,
+        Func<int> coins, Action transfer, Func<bool> externalChange)
+    {
+        data.TryGetValue(key, out string? previous);
+        int before = coins();
+        data[key] = marker;
+        try { transfer(); }
+        catch
+        {
+            if (!externalChange() && coins() == before) data[key] = previous ?? "";
+            throw;
+        }
+    }
 
     public static void Deliver(int payout, int stackSize, Func<int, int> insert, Action<int> drop)
     {

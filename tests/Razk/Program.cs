@@ -44,9 +44,42 @@ Check(win.Payout == 200 && game.Purse == 400 && game.Free(now + 31) == 300, "rec
 game = JsonConvert.DeserializeObject<DiceGame>(JsonConvert.SerializeObject(game))!;
 DiceRound replay = game.Paid(2, win.Id, now + 32, NoRoll)!;
 Check(replay.First == 1 && replay.Second == 1 && replay.Payout == 200 && game.Purse == 400, "server stopped after roll");
-Check(Ask(2, now + 32) == null && Ask(2, now + 32, win.Id) != null, "next round requires receipt");
+string paid = DiceGame.Payment(win);
+Check(Ask(2, now + 32, paid) == null && Ask(2, now + 32, "older") != null, "paid blocks betting but older backup can bet");
+DiceRound missing = new DiceGame().Recover(2, paid, now, NoRoll)!;
+Check(missing.Id == win.Id && missing.Payout == win.Bet && missing.First == 0 &&
+    !DiceGame.CanCollect(missing.Id, missing, false, true, 0), "missing ledger refunds only the saved stake once");
+Check(game.Recover(1, "paid:bad:2", now, NoRoll) == null, "malformed payment cannot request refund");
 
-string paid = "paid:" + win.Id;
+Dictionary<string, string> data = new() { ["world"] = paid };
+int balance = 0;
+void Fault(bool after)
+{
+    if (!DiceGame.CanCollect(data["world"], win, false, true, 0)) return;
+    try
+    {
+        DiceGame.Transfer(data, "world", win.Id, () => balance, () =>
+        {
+            if (after) balance += win.Payout;
+            throw new InvalidOperationException();
+        }, () => false);
+    }
+    catch (InvalidOperationException) { }
+}
+Fault(false);
+Check(data["world"] == paid && balance == 0, "failure before insertion leaves payment recoverable");
+for (int frame = 0; frame < 3; frame++) Fault(true);
+Check(balance == win.Payout && data["world"] == win.Id, "callback after insertion cannot pay again");
+try
+{
+    DiceGame.Transfer(data, "world", paid, () => balance, () =>
+    {
+        balance -= win.Bet;
+        throw new InvalidOperationException();
+    }, () => false);
+}
+catch (InvalidOperationException) { }
+Check(data["world"] == paid && balance == win.Bet, "throw after removal retains paid marker");
 Check(DiceGame.CanCollect(paid, replay, false, true, 0), "crash before payout save replays result");
 Check(!DiceGame.CanCollect(win.Id, replay, false, true, 0), "duplicate payout ignored");
 Check(!DiceGame.CanCollect(paid, replay, false, true, 1) && DiceGame.CanCollect(paid, replay, false, false, 1), "close while rolling pays immediately");
@@ -67,6 +100,9 @@ DiceRound refund = game.Paid(1, late.Id, now + 31, NoRoll)!;
 Check(refund.Payout == 100 && refund.First == 0 && game.Free(now + 31) == 0, "expired paid round gets full refund");
 game.Paid(2, other.Id, now + 32, () => 2);
 Check(game.Purse == 0 && Ask(3, now + 32) == null, "empty purse refuses new bets");
+game.StartDay(0, 100, now + 32);
+game.StartDay(1, 100, now + 32);
+Check(game.Purse == 0 && game.Day == 1, "clock rollback and return do not refill purse");
 game.StartDay(2, 100, now + 33);
 DiceRound loss = Ask(3, now + 33)!;
 game.Paid(3, loss.Id, now + 34, () => 6);
