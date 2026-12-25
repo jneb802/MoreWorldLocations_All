@@ -10,8 +10,9 @@ internal sealed partial class DiceWindow
 {
     private GameObject panel = null!;
     private Button roll = null!;
-    private TMP_Text message = null!, payout = null!, purse = null!, wallet = null!, caption = null!;
+    private TMP_Text message = null!, purse = null!, wallet = null!, caption = null!;
     private Image cup = null!, left = null!, right = null!;
+    private readonly TMP_Text[] payouts = new TMP_Text[3];
     private GameObject[] selected = null!;
     private Button[] choices = null!;
     private static readonly Sprite[] Faces = new Sprite[6];
@@ -126,7 +127,11 @@ internal sealed partial class DiceWindow
         left = Picture(-37, 197, 60, Face(1));
         right = Picture(37, 197, 60, Face(1));
         message = Label(125, 60);
-        payout = Label(-123, 52);
+        for (int i = 0; i < payouts.Length; i++)
+        {
+            payouts[i] = Label(-106, 50);
+            Place(payouts[i].transform, 98 * (i - 1), -106, 94, 50);
+        }
         purse = Label(-204, 28);
         selected = new GameObject[bets.Length + 2];
         choices = new Button[selected.Length];
@@ -160,7 +165,9 @@ internal sealed partial class DiceWindow
         lastCoins = Coins;
         wallet.text = lastCoins.ToString();
         purse.text = Text("purse", Math.Max(0, free));
-        payout.text = Text("payout", Bet * 2, Bet / 2);
+        payouts[0].text = Text("payright", Bet * 2);
+        payouts[1].text = Text("payseven", Bet / 2);
+        payouts[2].text = Text("paywrong", 0);
         string currency = Localization.instance.Localize(Currency);
         bool over = result != null && !Paid;
         bool dice = over && result!.First != 0;
