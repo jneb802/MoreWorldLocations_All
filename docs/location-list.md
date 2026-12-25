@@ -322,5 +322,5 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 
 | Name | Type | Per world | Notes |
 |---|---|---:|---|
-| `MWL_Port7` | Port | 10 |  |
-| `MWL_Port8` | Port | 10 |  |
+| `MWL_Port7` | Port | 2 |  |
+| `MWL_Port8` | Port | 2 |  |
