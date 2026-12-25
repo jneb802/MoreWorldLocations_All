@@ -1,6 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 5.4.0     | - Added 12 locations by Sykares. They include a well, six trail shelters, a timber house, three ruins and a Mountain tower. |
+| 5.4.0     | - Added 7 locations by Sykares. They include five trail shelters, a ruined timber house and a Mountain tower. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Fixed ports that could fail to find their shipping chests. |
@@ -11,7 +11,6 @@
 |           | - Added `MWL_OctagonRuins1` in the Black Forest with a default spawn quantity of 15. |
 |           | - Added `MWL_StonebackWatch1` in the Black Forest with a default spawn quantity of 10. |
 |           | - Added `MWL_LastFerry1` in the Mountains with a default spawn quantity of 5. |
-|           | - Added `MWL_EggThievesPerch1` in the Mountains with a default spawn quantity of 4 and a minimum altitude of 150 m. The Perch uses wood supports and the vanilla drake nest. |
 |           | - Added `MWL_CrystalCave2` in the Mountains with a default spawn quantity of 5. Its interior is an ice cave with a Fenring shrine. |
 |           | - New shipping ports check for dry land and face a route to open water. |
 |           | - Fixed 4 invisible dirt walls in one Crypts & Caverns room (`MCRoom27`). |
@@ -22,7 +21,7 @@
 |           | - Chests in six Meadows locations can now hold the axe heads from Call to Arms: `MWL_SmallHouse1`, `MWL_MeadowsBarn1`, `MWL_MeadowsTower1` and `MWL_Ruins3` (`AxeHead1`), `MWL_RuinsArena1` and `MWL_Ruins7` (`AxeHead2`). This applies to newly generated locations. |
 |           | - Fixed the chest of `MWL_MeadowsTower1`, which appeared 300 m away from the tower. |
 |           | - Existing ports keep their positions and names. |
-|           | - To add the new locations to an existing world, install Upgrade World and run `locations_add MWL_Well1,MWL_HomesteadRuins1,MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter6,MWL_TimberHouse1,MWL_TimberHouseRuins1,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8 start` |
+|           | - To add the new locations to an existing world, install Upgrade World and run `locations_add MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8 start` |
 |           | - Update both server and clients to 5.4.0. |
 | 5.3.1     | - Fixed loot and bones that floated in one of the Crypts & Caverns rooms (`MCRoom12`). The stone shelves in its niches were invisible. Update both server and clients to 5.3.1. |
 | 5.3.0     | - Added the Crypts & Caverns dungeon in the Black Forest. Its entrance is the Great Barrow (`MC_Exterior1`), with a default spawn quantity of 30. Inside are 22 room types with their own loot and creatures. |

@@ -6,7 +6,6 @@ namespace More_World_Locations_AIO;
 [HarmonyPatch]
 internal static class SitePlacement
 {
-    internal const string Perch = "MWL_EggThievesPerch1";
     internal const string Ferry = "MWL_LastFerry1";
     internal const string Cave = "MWL_CrystalCave2";
 
@@ -41,7 +40,7 @@ internal static class SitePlacement
     };
 
     private static bool UsesRule(string name) =>
-        name == Ferry || name == Perch || name == Cave ||
+        name == Ferry || name == Cave ||
         (name is { Length: 9 } && name.StartsWith("MWL_Port", System.StringComparison.Ordinal) &&
          name[8] >= '1' && name[8] <= '8');
 
@@ -89,8 +88,8 @@ internal static class SitePlacement
         return clearance;
     }
 
-    // Origin at the stair foot or bridge head. Use world heights at both stages so zone
-    // loading order and the random terrain samples do not change the heading.
+    // Use world heights at both stages so zone loading order and random terrain
+    // samples do not change the heading.
     private static bool FindHeading(string name, Vector3 origin, out Quaternion heading)
     {
         WorldGenerator world = WorldGenerator.instance;
@@ -132,7 +131,7 @@ internal static class SitePlacement
                 score = Mathf.Min(Drop(-3.5f, 24), Drop(3.5f, 24));
                 if (score < 7f || score <= best) continue;
             }
-            else if (name == Cave)
+            else
             {
                 // The entrance looks along local -Z, with rising ground behind it.
                 // Quarter turns only: the interior is as wide as the zone.
@@ -151,26 +150,6 @@ internal static class SitePlacement
 
                 if (!valid) continue;
                 score = rise;
-                if (score <= best) continue;
-            }
-            else
-            {
-                // Local +Z runs from the grounded bridge head to the spire.
-                if (Drop(0, 12) < 5f || Mathf.Abs(Drop(0, -2)) > 1.25f)
-                    continue;
-
-                bool valid = true;
-                for (int side = -1; side <= 1 && valid; ++side)
-                {
-                    float baseDrop = Drop(side * 3 - 2, 23);
-                    valid = Mathf.Abs(Drop(side * 1.25f, 0)) <= 0.45f &&
-                            Drop(side, 3) >= 0f && Drop(side, 7) >= 2f &&
-                            Drop(side * 5, 15) >= 5f &&
-                            baseDrop >= 9f && baseDrop <= 34f;
-                }
-
-                if (!valid) continue;
-                score = Mathf.Min(Drop(-4, 20), Drop(5, 20));
                 if (score <= best) continue;
             }
             best = score;

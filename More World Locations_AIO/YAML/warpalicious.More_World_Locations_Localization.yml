@@ -11,6 +11,9 @@ mwl_swamptrainer1_trainer: Grimhild
 mwl_plainstrainer1_trainer: Asmund
 mwl_misttrainer1_trainer: Sigrun
 
+# Entrance text
+mwl_crystalcave2_enter: Crystal Cave
+
 # Blacksmith Stone
 se_blacksmithStone: Blacksmith Stone
 se_skillBook: Skill Book

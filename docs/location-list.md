@@ -4,7 +4,7 @@ Hey friends, this is every location More World Locations (MWL) adds, sorted by b
 
 The name in the first column is the exact name the game uses. Copy it from here into your commands.
 
-This list is for MWL 5.4.0. It has 222 locations.
+This list is for MWL 5.4.0. It has 216 locations.
 
 ## What the columns mean
 
@@ -36,7 +36,7 @@ With [Upgrade World](https://thunderstore.io/c/valheim/p/JereKuusela/Upgrade_Wor
 ```
 locations_list MWL_SwampTower1
 locations_count MWL_*
-locations_add MWL_Well1,MWL_HomesteadRuins1,MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter6,MWL_TimberHouse1,MWL_TimberHouseRuins1,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8 start
+locations_add MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8 start
 ```
 
 `*` matches anything, so `MWL_Port*` means every port and `MWL_*` means every MWL location except the three dungeons.
@@ -47,16 +47,16 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 
 | Biome | Dungeons | Ports | Traders | Blacksmiths | Trainers | Locations | Total |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| [Meadows](#meadows) |  | 1 |  |  | 1 | 36 | 38 |
+| [Meadows](#meadows) |  | 1 |  |  | 1 | 31 | 33 |
 | [Black Forest](#black-forest) | 2 | 1 |  | 2 |  | 45 | 50 |
 | [Swamp](#swamp) | 1 | 1 |  |  | 1 | 35 | 38 |
-| [Mountains](#mountains) |  |  |  | 1 |  | 25 | 26 |
+| [Mountains](#mountains) |  |  |  | 1 |  | 24 | 25 |
 | [Plains](#plains) |  | 1 | 2 |  | 1 | 27 | 31 |
 | [Mistlands](#mistlands) |  | 1 |  | 1 | 1 | 22 | 25 |
 | [Ashlands](#ashlands) |  | 1 |  |  |  | 10 | 11 |
 | [Ocean](#ocean) |  |  | 1 |  |  |  | 1 |
 | [Deep North](#deep-north) |  | 2 |  |  |  |  | 2 |
-| **Total** | 3 | 8 | 3 | 4 | 4 | 200 | 222 |
+| **Total** | 3 | 8 | 3 | 4 | 4 | 194 | 216 |
 
 ## Meadows
 
@@ -93,13 +93,8 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 | `MWL_StoneShrine2` | Location | 15 |  |
 | `MWL_StoreHouseStone1` | Location | 15 |  |
 | `MWL_VikingSacrifice1` | Location | 10 |  |
-| `MWL_Well1` | Location | 18 |  |
-| `MWL_HomesteadRuins1` | Location | 14 |  |
 | `MWL_TrailShelter1` | Location | 18 |  |
 | `MWL_TrailShelter3` | Location | 18 |  |
-| `MWL_TrailShelter6` | Location | 18 |  |
-| `MWL_TimberHouse1` | Location | 12 |  |
-| `MWL_TimberHouseRuins1` | Location | 15 |  |
 
 ## Black Forest
 
@@ -228,7 +223,6 @@ If your world lost its MWL locations after a Valheim update, follow [Fix a world
 | `MWL_CrownTower1` | Location | 10 |  |
 | `MWL_LastFerry1` | Location | 5 |  |
 | `MWL_CrystalCave2` | Location | 5 |  |
-| `MWL_EggThievesPerch1` | Location | 4 |  |
 
 ## Plains
 
