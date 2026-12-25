@@ -1,5 +1,7 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Unreleased | - Added Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
+|           | - To add both caves to an existing world with Upgrade World, run `locations_add MWL_IronmouthCrypt1,MWL_WraithCrossing1 start`. |
 | 5.4.0     | - Added 12 locations by Sykares. They include a well, six trail shelters, a timber house, three ruins and a Mountain tower. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |

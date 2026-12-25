@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 223 locations across all biomes. These include 220 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 225 locations across all biomes. These include 222 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 220 custom locations across all biomes.
+- Adds 222 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -34,7 +34,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Swamp (38 locations)</summary>
+  <summary>Swamp (40 locations)</summary>
 
   ![Swamp Pack 1](https://i.imgur.com/l62Do90.png)
 
@@ -362,6 +362,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_ForestTower4       | Ashenius    |
 | MWL_ForestTower5       | Ashenius    |
 | MWL_GuckPit1 | SmittySurvival               |
+| MWL_IronmouthCrypt1 | |
+| MWL_WraithCrossing1 | |
 | MWL_SwampAltar1 | SmittySurvival               |
 | MWL_SwampAltar2 | SmittySurvival               |
 | MWL_SwampAltar3 | SmittySurvival                |

@@ -960,3 +960,9 @@ asset locations:
 - asset ID: c9dec447c9dec447c9dec447c9dec447
   bundle: mwl_swampchurch1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampChurch1.prefab
+- asset ID: 950cf305950cf305950cf305950cf305
+  bundle: mwl_ironmouthcrypt1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_IronmouthCrypt1.prefab
+- asset ID: 0be6fe070be6fe070be6fe070be6fe07
+  bundle: mwl_wraithcrossing1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_WraithCrossing1.prefab

@@ -312,6 +312,14 @@ public static class LocationDefinitions
         new() { Name = "MWL_GuckPit1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
+        new() { Name = "MWL_IronmouthCrypt1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_IronmouthCrypt1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "MWL_IronmouthCrypt1", Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 15, InteriorRadius = 26, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
+        new() { Name = "MWL_WraithCrossing1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_WraithCrossing1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "MWL_WraithCrossing1", Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 15, InteriorRadius = 26, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_SwampAltar1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
