@@ -6,6 +6,13 @@
 version: 1
 
 Meadows:
+  MWL_Well1: 18
+  MWL_HomesteadRuins1: 14
+  MWL_TrailShelter1: 18
+  MWL_TrailShelter3: 18
+  MWL_TrailShelter6: 18
+  MWL_TimberHouse1: 12
+  MWL_TimberHouseRuins1: 15
   MWL_StoneShrine2: 15
   MWL_StoreHouseStone1: 15
   MWL_DeerShrine1: 10
@@ -37,6 +44,8 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
+  MWL_TrailShelter4: 25
+  MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
   MWL_CoastTower1: 15
   MWL_OctagonRuins1: 15
@@ -82,6 +91,8 @@ BlackForest:
   MWL_WoodTower3: 10
 
 Swamp:
+  MWL_TrailShelter2: 15
+  MWL_TrailShelter5: 15
   MWL_StoneBeacon1: 15
   MWL_AbandonedHouse1: 15
   MWL_Belmont1: 5
@@ -125,6 +136,7 @@ Mountains:
   MWL_MountainsHogan1: 10
   MWL_MountainsPagota1: 10
   MWL_MountainsTower1: 10
+  MWL_CrownTower1: 10
   MWL_MountainShrine1: 20
   MWL_RuinsChurch2: 15
   MWL_StoneAltar1: 15

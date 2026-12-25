@@ -1,6 +1,7 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 5.4.0     | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
+| 5.4.0     | - Added 12 locations by Sykares. They include a well, six trail shelters, a timber house, three ruins and a Mountain tower. |
+|           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port9` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Fixed 13 rare locations that could fail to appear in new worlds. Nine Swamp locations now default to 3 copies each. |
@@ -11,7 +12,7 @@
 |           | - Added `MWL_LastFerry1` in the Mountains with a default spawn quantity of 5. |
 |           | - Added `MWL_EggThievesPerch1` in the Mountains with a default spawn quantity of 4 and a minimum altitude of 150 m. The Perch uses wood supports and the vanilla drake nest. |
 |           | - Added `MWL_CrystalCave2` in the Mountains with a default spawn quantity of 5. Its interior is an ice cave with a Fenring shrine. |
-|           | - Fixed shipping ports that faced inland or stood beside shallow pools. New ports check for dry land and a route to open water. |
+|           | - New shipping ports check for dry land and face a route to open water. |
 |           | - Fixed 4 invisible dirt walls in one Crypts & Caverns room (`MCRoom27`). |
 |           | - Fixed open passages behind the altar and at hallway ends in new Forbidden Catacombs. Dungeons already saved in a world keep their old layout. |
 |           | - Removed the stone platform that covered the skeleton spring in one Crypts & Caverns room (`MCRoom22`). |
@@ -19,8 +20,8 @@
 |           | - Added `MWL_CharredCloister1` in Ashlands with a default spawn quantity of 5. |
 |           | - Chests in six Meadows locations can now hold the axe heads from Call to Arms: `MWL_SmallHouse1`, `MWL_MeadowsBarn1`, `MWL_MeadowsTower1` and `MWL_Ruins3` (`AxeHead1`), `MWL_RuinsArena1` and `MWL_Ruins7` (`AxeHead2`). This applies to newly generated locations. |
 |           | - Fixed the chest of `MWL_MeadowsTower1`, which appeared 300 m away from the tower. |
-|           | - Ports already in your world keep working. |
-|           | - To add the new locations to an existing world, install Upgrade World and run `locations_add MWL_Port7,MWL_Port8,MWL_Port9,MWL_StoneTowerRuins2,MWL_GatehouseRuins1,MWL_OctagonRuins1,MWL_StonebackWatch1,MWL_CrystalCave2,MWL_LastFerry1,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1 start` |
+|           | - Existing ports keep their positions and names. |
+|           | - To add the new locations to an existing world, install Upgrade World and run `locations_add MWL_Well1,MWL_HomesteadRuins1,MWL_TrailShelter1,MWL_TrailShelter3,MWL_TrailShelter6,MWL_TimberHouse1,MWL_TimberHouseRuins1,MWL_TrailShelter4,MWL_TimberHouseRuins2,MWL_OctagonRuins1,MWL_GatehouseRuins1,MWL_StoneTowerRuins2,MWL_StonebackWatch1,MWL_TrailShelter2,MWL_TrailShelter5,MWL_CrownTower1,MWL_LastFerry1,MWL_CrystalCave2,MWL_EggThievesPerch1,MWL_AshlandsShrine1,MWL_CharredCloister1,MWL_Port7,MWL_Port8,MWL_Port9 start` |
 |           | - Update both server and clients to 5.4.0. |
 | 5.3.1     | - Fixed loot and bones that floated in one of the Crypts & Caverns rooms (`MCRoom12`). The stone shelves in its niches were invisible. Update both server and clients to 5.3.1. |
 | 5.3.0     | - Added the Crypts & Caverns dungeon in the Black Forest. Its entrance is the Great Barrow (`MC_Exterior1`), with a default spawn quantity of 30. Inside are 22 room types with their own loot and creatures. |

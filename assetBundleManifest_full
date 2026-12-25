@@ -909,3 +909,54 @@ asset locations:
 - asset ID: 1e5648a31e5648a31e5648a31e5648a3
   bundle: mwl_port9
   path in bundle: Assets/WarpProjects/More World Locations/Ports/MWL_Port9.prefab
+- asset ID: 00ffa83700ffa83700ffa83700ffa837
+  bundle: mwl_timberhouse1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TimberHouse1.prefab
+- asset ID: 327478ba327478ba327478ba327478ba
+  bundle: mwl_timberhouseruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TimberHouseRuins1.prefab
+- asset ID: 8795df2b8795df2b8795df2b8795df2b
+  bundle: mwl_trailshelter3
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter3.prefab
+- asset ID: 3ff4d8923ff4d8923ff4d8923ff4d892
+  bundle: mwl_well1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_Well1.prefab
+- asset ID: 21f5cc3b21f5cc3b21f5cc3b21f5cc3b
+  bundle: mwl_trailshelter5
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter5.prefab
+- asset ID: 7143bfa17143bfa17143bfa17143bfa1
+  bundle: mwl_trailshelter1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter1.prefab
+- asset ID: 855a8633855a8633855a8633855a8633
+  bundle: mwl_timberhouseruins2
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_TimberHouseRuins2.prefab
+- asset ID: 666b4c2b666b4c2b666b4c2b666b4c2b
+  bundle: mwl_crowntower1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_CrownTower1.prefab
+- asset ID: c49f7f96c49f7f96c49f7f96c49f7f96
+  bundle: mwl_trailshelter4
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_TrailShelter4.prefab
+- asset ID: cff0381ccff0381ccff0381ccff0381c
+  bundle: mwl_trailshelter6
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter6.prefab
+- asset ID: 85e125ca85e125ca85e125ca85e125ca
+  bundle: mwl_trailshelter2
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter2.prefab
+- asset ID: f7f67e61f7f67e61f7f67e61f7f67e61
+  bundle: mwl_homesteadruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_HomesteadRuins1.prefab
+- asset ID: 8c0664018c0664018c0664018c066401
+  bundle: cd_divider1
+  path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Divider1.prefab
+- asset ID: 9b21b1ef9b21b1ef9b21b1ef9b21b1ef
+  bundle: cd_stairwell1
+  path in bundle: Assets/WarpProjects/Dungeons/ForbiddenCatacombs/Rooms/CD_Stairwell1.prefab
+- asset ID: ac38bc80ac38bc80ac38bc80ac38bc80
+  bundle: mwl_meadowstomb1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsTomb1.prefab
+- asset ID: d41e3cf6d41e3cf6d41e3cf6d41e3cf6
+  bundle: mwl_swampcastle1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCastle1.prefab
+- asset ID: c9dec447c9dec447c9dec447c9dec447
+  bundle: mwl_swampchurch1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampChurch1.prefab

@@ -140,6 +140,7 @@ namespace More_World_Locations_AIO
             SizedPieces.Register();
             Prefabs.AddAllPrefabs();
             DungeonPackDB.RegisterAll();
+            LocationCustomPrefabs.AddGreylingSpawnerPrefab();
             LocationCustomPrefabs.AddMarbleJail1Prefabs();
             LocationCustomPrefabs.AddMarbleCliffAltar1Prefabs();
             LocationCustomPrefabs.AddPortRunestonePrefabs();
