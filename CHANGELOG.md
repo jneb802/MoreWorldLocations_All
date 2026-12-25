@@ -3,7 +3,6 @@
 | 5.4.0     | - Added 12 locations by Sykares. They include a well, six trail shelters, a timber house, three ruins and a Mountain tower. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
-|           | - Resized pieces in newly generated locations and dungeons keep their size after a server restart. |
 |           | - Fixed ports that could fail to find their shipping chests. |
 |           | - Fixed loose pieces in Crystal Cave and falling banners in Minddrip Hallow. |
 |           | - Fixed 13 rare locations that could fail to appear in new worlds. Nine Swamp locations now default to 3 copies each. |

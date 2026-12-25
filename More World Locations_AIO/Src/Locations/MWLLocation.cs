@@ -15,6 +15,13 @@ public class MWLLocation
         Config.Quantity = LocationQuantityManager.GetQuantity(Name);
         ProtectedLocationPeacefulArea.RegisterPrefabPatch(Name, Config);
 
-        Common.LocationManager.AddLocation(Name, Config, DungeonTheme, InteriorPrefabName);
+        if (!string.IsNullOrEmpty(DungeonTheme) || !string.IsNullOrEmpty(InteriorPrefabName))
+        {
+            Common.LocationManager.AddLocation(Name, Config, DungeonTheme, InteriorPrefabName);
+        }
+        else
+        {
+            Common.LocationManager.AddLocation(Name, Config);
+        }
     }
 }

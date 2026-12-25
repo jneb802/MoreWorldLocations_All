@@ -5,7 +5,6 @@ using Jotunn;
 using Jotunn.Configs;
 using Jotunn.Entities;
 using Jotunn.Managers;
-using More_World_Locations_AIO;
 using More_World_Locations_AIO.Utils;
 using SoftReferenceableAssets;
 using UnityEngine;
@@ -23,19 +22,37 @@ public class LocationManager
     public static LocationManager instance;
     public static LocationManager Instance => instance ??= new LocationManager();
     
-    private static void RegisterEmbedded(GameObject root, LocationConfig config)
-    {
-        // ZoneManager fixes embedded references before raising this event.
-        void AfterRegistration()
-        {
-            ZoneManager.OnLocationsRegistered -= AfterRegistration;
-            SizedPieces.Apply(root);
-        }
-
-        ZoneManager.OnLocationsRegistered += AfterRegistration;
-        ZoneManager.Instance.AddCustomLocation(new CustomLocation(root, true, config));
-    }
-
+    // Original method used by most mods
+    // Added check for new loot list version
+    // public static void AddLocation(AssetBundle assetBundle, string locationName, string creatureYAMLContent, string creatureListName, int creatureCount, string lootYAMLContent, string lootListName, LocationConfig locationConfig)
+    // {
+    //     var locationGameObject = assetBundle.LoadAsset<GameObject>(locationName);
+    //     GameObject jotunnLocationContainer = ZoneManager.Instance.CreateLocationContainer(locationGameObject);
+    //     
+    //     CreatureManager.SetupCreatures(LocationPosition.Exterior,creatureListName,jotunnLocationContainer,creatureCount,creatureYAMLContent);
+    //     
+    //     if (LootManager.isLootListVersion2(lootYAMLContent))
+    //     {
+    //         List<DropTable.DropData> dropDataList = LootManager.ParseContainerYaml_v2(lootListName, lootYAMLContent);
+    //         List<Container> locationChestContainers = LootManager.GetLocationsContainers(jotunnLocationContainer);
+    //         LootManager.SetupChestLoot(locationChestContainers,dropDataList);
+    //     }
+    //     else
+    //     {
+    //         List<string> lootList = LootManager.CreateLootList(lootListName, lootYAMLContent);
+    //         List<Container> locationChestContainers = LootManager.GetLocationsContainers(jotunnLocationContainer);
+    //         LootManager.SetupChestLoot(locationChestContainers,lootList);   
+    //         var locationDropOnDestroyedLoot = LootManager.GetLocationsDropOnDestroyeds(jotunnLocationContainer,LocationPosition.Exterior);
+    //         if (locationDropOnDestroyedLoot != null)
+    //         {
+    //             LootManager.SetupDropOnDestroyedLoot(locationDropOnDestroyedLoot,lootList);
+    //         }
+    //     }
+    //     CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+    //     
+    //     ZoneManager.Instance.AddCustomLocation(customLocation);
+    // }
+    
     // Alternate method that doesn't use creatureCount
     // Alternate method to check for new loot list version
     public static void AddLocation(AssetBundle assetBundle, string locationName, string creatureYAMLContent, string creatureListName, string lootYAMLContent, string lootListName, LocationConfig locationConfig)
@@ -57,7 +74,9 @@ public class LocationManager
             List<Container> locationChestContainers = LootManager.GetLocationsContainers(jotunnLocationContainer);
             LootManager.SetupChestLoot(locationChestContainers,lootList);   
         }
-        RegisterEmbedded(jotunnLocationContainer, locationConfig);
+        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+        
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
     
     // No creature count
@@ -83,7 +102,9 @@ public class LocationManager
             LootManager.SetupChestLoot(locationChestContainers,lootList);   
         }
         
-        RegisterEmbedded(jotunnLocationContainer, locationConfig);
+        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+        
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
     
     // Simplified method to just accept location without loot or creature modifications
@@ -91,7 +112,8 @@ public class LocationManager
     {
         var locationGameObject = assetBundle.LoadAsset<GameObject>(locationName);
         GameObject jotunnLocationContainer = ZoneManager.Instance.CreateLocationContainer(locationGameObject);
-        RegisterEmbedded(jotunnLocationContainer, locationConfig);
+        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
     
     // Simplified method to just accept location: Loot: Yes, Creature: No
@@ -113,7 +135,9 @@ public class LocationManager
             LootManager.SetupChestLoot(locationChestContainers,lootList);   
         }
         
-        RegisterEmbedded(jotunnLocationContainer, locationConfig);
+        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+        
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
     
     // Modified to accept a location gameObject instead of asset bundle
@@ -121,7 +145,9 @@ public class LocationManager
     {
         GameObject jotunnLocationContainer = ZoneManager.Instance.CreateLocationContainer(locationGameObject);
         
-        RegisterEmbedded(jotunnLocationContainer, locationConfig);
+        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+        
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
     
     public static void AddEventLocation(AssetBundle assetBundle, string locationName, string creatureYAMLContent, string creatureListName, string lootYAMLContent, string lootListName, LocationConfig locationConfig)
@@ -152,21 +178,64 @@ public class LocationManager
         
         eventStone.GetComponent<EffectArea>().m_statusEffect = "GoblinShaman_shield";
         
-        RegisterEmbedded(jotunnLocationContainer, locationConfig);
+        CustomLocation customLocation = new CustomLocation(jotunnLocationContainer, fixReference: true, locationConfig);
+        
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
 
     
     
     
+    // New Soft Reference method
     public static void AddLocation(string locationName, LocationConfiguration locationConfiguration, LocationConfig locationConfig, YAMLManager yamlManager)
     {
-        SoftReference<GameObject> prefab = AssetManager.Instance.GetSoftReference<GameObject>(locationName);
-        AssetManager.Instance.ResolveMocksOnLoad<GameObject>(prefab, null, root =>
-        {
-            CreatureDB.SetupCreatures(LocationCreatureMapping.GetCreatureListForLocation(locationName), root);
-            LootDB.SetupLoot(locationConfig.Biome, root);
-        });
-        RegisterSoft(prefab, locationConfig);
+        SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
+        
+        Jotunn.Managers.AssetManager.Instance.ResolveMocksOnLoad(
+            softReferencePrefab.m_assetID,
+            null,
+            resolvedObj =>
+            {
+                CreatureDB.SetupCreatures(
+                    LocationCreatureMapping.GetCreatureListForLocation(locationName),
+                    resolvedObj as GameObject);
+            });
+        
+        Jotunn.Managers.AssetManager.Instance.ResolveMocksOnLoad(
+            softReferencePrefab.m_assetID,
+            null,
+            resolvedObj => 
+            {
+                LootDB.SetupLoot(
+                    locationConfig.Biome,
+                    resolvedObj as GameObject);
+            });
+    
+        CustomLocation customLocation = new 
+            CustomLocation(
+                softReferencePrefab,
+                true,
+                locationConfig);
+        
+        ZoneManager.Instance.AddCustomLocation(customLocation);
+    }
+    
+    public static void AddLocation(string locationName, LocationConfig locationConfig)
+    {
+        SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
+
+        Jotunn.Managers.AssetManager.Instance.ResolveMocksOnLoad(
+            softReferencePrefab.m_assetID,
+            null,
+            null);
+
+        CustomLocation customLocation = new
+            CustomLocation(
+                softReferencePrefab,
+                true,
+                locationConfig);
+
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
 
     // Soft Reference method for locations with an interior.
@@ -183,7 +252,8 @@ public class LocationManager
             null,
             resolvedObj =>
             {
-                if (resolvedObj is not GameObject prefab)
+                GameObject prefab = resolvedObj as GameObject;
+                if (prefab == null)
                 {
                     WarpLogger.Logger.LogError($"Location {locationName} resolved to null GameObject");
                     return;
@@ -216,16 +286,13 @@ public class LocationManager
                 }
             });
 
-        RegisterSoft(softReferencePrefab, locationConfig);
-    }
+        CustomLocation customLocation = new
+            CustomLocation(
+                softReferencePrefab,
+                true,
+                locationConfig);
 
-    private static void RegisterSoft(SoftReference<GameObject> prefab, LocationConfig config)
-    {
-        // CustomLocation registers OnLocationResolve first. It activates the root
-        // and prepares RandomSpawn before we rename the same child objects.
-        CustomLocation location = new CustomLocation(prefab, true, config);
-        AssetManager.Instance.ResolveMocksOnLoad<GameObject>(prefab, null, SizedPieces.Apply);
-        ZoneManager.Instance.AddCustomLocation(location);
+        ZoneManager.Instance.AddCustomLocation(customLocation);
     }
 
     

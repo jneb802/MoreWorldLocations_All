@@ -137,7 +137,6 @@ namespace More_World_Locations_AIO
             LootDB.InitializeLootTables();
             CreatureDB.InitializeCreatureLists();
             
-            SizedPieces.Register();
             Prefabs.AddAllPrefabs();
             DungeonPackDB.RegisterAll();
             LocationCustomPrefabs.AddGreylingSpawnerPrefab();
