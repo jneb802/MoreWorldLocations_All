@@ -966,3 +966,9 @@ asset locations:
 - asset ID: 0be6fe070be6fe070be6fe070be6fe07
   bundle: mwl_wraithcrossing1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_WraithCrossing1.prefab
+- asset ID: 1f0bf3901f0bf3901f0bf3901f0bf390
+  bundle: mwl_stagspring1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_StagSpring1.prefab
+- asset ID: 70ce594370ce594370ce594370ce5943
+  bundle: mwl_corechamber1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_CoreChamber1.prefab

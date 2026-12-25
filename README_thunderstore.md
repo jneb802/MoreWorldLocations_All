@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 225 locations across all biomes. These include 222 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 227 locations across all biomes. These include 224 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 222 custom locations across all biomes.
+- Adds 224 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -22,13 +22,13 @@ More World Locations adds 225 locations across all biomes. These include 222 cus
 The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has three ports.
 
 <details>
-  <summary>Meadows (38 locations)</summary>
+  <summary>Meadows (39 locations)</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Black Forest (50 locations)</summary>
+  <summary>Black Forest (51 locations)</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
@@ -322,6 +322,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_RuinsArena3 | Raaka           |
 | MWL_RuinsChurch1 | H1lli           |
 | MWL_RuinsWell1 | Jiroc           |
+| MWL_StagSpring1 | |
 | MWL_DeerShrine1         | Ashenius             |
 | MWL_DeerShrine2         | Ashenius             |
 | MWL_MeadowsBarn1        | Aldhari              |
@@ -345,6 +346,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_ForestForge1       | Aldhari     |
 | MWL_ForestForge2       | Aldhari     |
 | MWL_ForestGreatHouse2  | Aldhari     |
+| MWL_CoreChamber1 | |
 | MWL_ForestHouse2       | Aldhari     |
 | MWL_ForestRuin1        | Aldhari     |
 | MWL_ForestTower2       | Aldhari     |

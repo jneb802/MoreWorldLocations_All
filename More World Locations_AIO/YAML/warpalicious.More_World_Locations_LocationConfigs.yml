@@ -6,6 +6,7 @@
 version: 1
 
 Meadows:
+  MWL_StagSpring1: 5
   MWL_Well1: 18
   MWL_HomesteadRuins1: 14
   MWL_TrailShelter1: 18
@@ -44,6 +45,7 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
+  MWL_CoreChamber1: 5
   MWL_TrailShelter4: 25
   MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
