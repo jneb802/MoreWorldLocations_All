@@ -108,6 +108,21 @@ public class LocationCustomPrefabs
         
     }
 
+    public static void AddStagSpringRunestonePrefab()
+    {
+        GameObject runestone = Prefabs.AddRuneStonePrefab("MWL_StagSpring1_Runestone1", "RuneStone_Meadows");
+        if (runestone == null) return;
+
+        // StaticPhysics would move the stone down to the terrain below the interior.
+        if (runestone.TryGetComponent(out StaticPhysics physics))
+            Object.DestroyImmediate(physics);
+
+        RuneStone rs = runestone.GetComponent<RuneStone>();
+        rs.m_pinName = "";
+        rs.m_pinType = Minimap.PinType.None;
+        rs.m_locationName = "";
+    }
+
     public static void AddPortRunestonePrefabs()
     {
         AddRunestone("MWL_Port1_Runestone1", "$mwl_port1_runestone", "$mwl_port1_runestone_text");
