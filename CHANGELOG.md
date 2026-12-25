@@ -4,14 +4,14 @@
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Fixed ports that could fail to find their shipping chests. |
-|           | - Fixed loose pieces in Crystal Cave and falling banners in Minddrip Hallow. |
+|           | - Fixed falling banners in Minddrip Hallow. |
 |           | - Fixed 13 rare locations that could fail to appear in new worlds. Nine Swamp locations now default to 3 copies each. |
 |           | - Added `MWL_StoneTowerRuins2` in the Black Forest with a default spawn quantity of 20. |
 |           | - Added `MWL_GatehouseRuins1` in the Black Forest with a default spawn quantity of 15. |
 |           | - Added `MWL_OctagonRuins1` in the Black Forest with a default spawn quantity of 15. |
 |           | - Added `MWL_StonebackWatch1` in the Black Forest with a default spawn quantity of 10. |
 |           | - Added `MWL_LastFerry1` in the Mountains with a default spawn quantity of 5. |
-|           | - Added `MWL_CrystalCave2` in the Mountains with a default spawn quantity of 5. Its interior is an ice cave with a Fenring shrine. |
+|           | - Added Crystal Cave (`MWL_CrystalCave2`) with a Fenring shrine in the Mountains. By default, each world gets up to 5 caves. |
 |           | - New shipping ports check for dry land and face a route to open water. |
 |           | - Fixed 4 invisible dirt walls in one Crypts & Caverns room (`MCRoom27`). |
 |           | - Fixed open passages behind the altar and at hallway ends in new Forbidden Catacombs. Dungeons already saved in a world keep their old layout. |
