@@ -228,7 +228,6 @@ Ports:
   MWL_Port6: 10
   MWL_Port7: 10
   MWL_Port8: 10
-  MWL_Port9: 10
 
 Traders:
   MWL_BlackForestBlacksmith1: 5

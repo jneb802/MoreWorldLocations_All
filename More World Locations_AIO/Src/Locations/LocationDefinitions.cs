@@ -712,10 +712,6 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_Port8", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port8.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
-
-        // Port9 competes for the remaining shore after Ports 7 and 8. Keep the shared group for shipping.
-        new() { Name = "MWL_Port9", AssetPath = "Assets/WarpProjects/More World Locations/Ports/MWL_Port9.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 384, MaxTerrainDelta = 6f, MinAltitude = -1f, MaxAltitude = 2, SnapToWater = true, SlopeRotation = false, Group = "MWL_Ports", IconPlaced = true } },
     };
 
     // ── Traders ──────────────────────────────────────────────────────────

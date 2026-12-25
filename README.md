@@ -1,7 +1,7 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 223 locations across all biomes. These include 220 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 222 locations across all biomes. These include 219 custom locations and 3 procedurally generated dungeons.
 
 ## Table of Contents
 - [Features](#features)
@@ -31,7 +31,7 @@ More World Locations adds 223 locations across all biomes. These include 220 cus
 - [Credit & Thanks](#credit--thanks)
 
 ## Features
-- Adds 220 custom locations across all biomes.
+- Adds 219 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -46,7 +46,7 @@ More World Locations adds 223 locations across all biomes. These include 220 cus
 
 ## Location Previews
 
-The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has three ports.
+The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports.
 
 <details>
   <summary>Meadows (38 locations)</summary>
@@ -92,7 +92,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 </details>
 
 ## Shipping Ports
-Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Nine port locations spawn along the coasts of the Meadows, Black Forest, Swamp, Plains, Mistlands, Ashlands and Deep North.
+Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Eight port locations spawn along the coasts of the Meadows, Black Forest, Swamp, Plains, Mistlands, Ashlands and Deep North.
 
 **Discovering Ports:** Each port is staffed by an NPC dockmaster. You must interact with the NPC to discover the port and add it to your network. Only discovered ports can be used as shipping destinations.
 
@@ -464,7 +464,6 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_Port6 | |
 | MWL_Port7 | Astreya |
 | MWL_Port8 | Astreya |
-| MWL_Port9 | Deepmont |
 | MWL_StoneTowerRuins2 | be1 |
 | MWL_GatehouseRuins1 | God |
 | MWL_OctagonRuins1 | God |
