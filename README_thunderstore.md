@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-This mod massively enhances the world exploration component of Valheim by adding 216 new POI locations across all biomes, including 213 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 223 locations across all biomes. These include 220 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 213 custom locations across all biomes.
+- Adds 220 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -18,44 +18,47 @@ This mod massively enhances the world exploration component of Valheim by adding
 - Anonymous analytics to help improve the mod (opt-out available in config).
 
 ## Location Previews
+
+The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has three ports.
+
 <details>
-  <summary>Adds 38 locations to the Meadows.</summary>
+  <summary>Meadows (38 locations)</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Adds 43 locations to the Blackforest.</summary>
+  <summary>Black Forest (50 locations)</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
 </details>
 <details>
-  <summary>Adds 39 locations to the Swamp.</summary>
+  <summary>Swamp (38 locations)</summary>
 
   ![Swamp Pack 1](https://i.imgur.com/l62Do90.png)
 
 </details>
 <details>
-  <summary>Adds 23 locations to the Mountain.</summary>
+  <summary>Mountains (26 locations)</summary>
 
   ![Mountains Pack 1](https://i.imgur.com/BvdATdc.png)
 
 </details>
 <details>
-  <summary>Adds 24 locations to the Plains.</summary>
+  <summary>Plains (31 locations)</summary>
 
   ![Plains Pack 1](https://i.imgur.com/APTsEfG.png)
 
 </details>
 <details>
-  <summary>Adds 24 locations to the Mistlands.</summary>
+  <summary>Mistlands (25 locations)</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
 </details>
 <details>
-  <summary>Adds 11 locations to the Ashlands.</summary>
+  <summary>Ashlands (11 locations)</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 
