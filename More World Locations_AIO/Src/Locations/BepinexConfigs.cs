@@ -10,6 +10,9 @@ public class BepinexConfigs
     public static ConfigEntry<PortInit.Toggle> EnableShrines = null!;
     public static ConfigEntry<PortInit.Toggle> EnableWaystones = null!;
     public static ConfigEntry<PortInit.Toggle> EnableTraders = null!;
+    public static ConfigEntry<PortInit.Toggle> EnableGambler = null!;
+    public static ConfigEntry<int> DailyPurse = null!;
+    public static ConfigEntry<string> Bets = null!;
     public static ConfigEntry<PortInit.Toggle> EnableTrainers = null!;
     public static ConfigEntry<PortInit.Toggle> UseCustomTraderConfigs = null!;
     public static ConfigEntry<PortInit.Toggle> UseCustomLocationYAML = null!;
@@ -17,6 +20,12 @@ public class BepinexConfigs
 
     public static void BindFeatureConfigs()
     {
+        EnableGambler = PortInit.plugin.Config.BindConfig("0 - Features", "Enable Gambler", PortInit.Toggle.On,
+            "Allow new dice games at Razk's home.", synced: true);
+        DailyPurse = PortInit.plugin.Config.BindConfig("Gambler", "Purse per day", 500,
+            "Coins shared by all players at the start of each day.", synced: true);
+        Bets = PortInit.plugin.Config.BindConfig("Gambler", "Bets", "10,20,50,100",
+            "Comma-separated positive even coin amounts. The double payout must fit in a signed integer.", synced: true);
         EnableShrines = PortInit.plugin.Config.BindConfig("0 - Features", "Enable Shrines", PortInit.Toggle.On,
             "If Off, shrine ward objects will be destroyed on load", synced: true);
         EnableWaystones = PortInit.plugin.Config.BindConfig("0 - Features", "Enable Waystones", PortInit.Toggle.On,

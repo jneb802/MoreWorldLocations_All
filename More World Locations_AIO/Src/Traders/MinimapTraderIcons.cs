@@ -199,6 +199,8 @@ public class MinimapTraderIcons
             if (__instance.GetLocationIcon(plainsCamp1Icon.m_name) == null)
             {
                 __instance.m_locationIcons.Add(plainsCamp1Icon);
+            if (Gambler.Enabled && __instance.GetLocationIcon(Gambler.LocationName) == null)
+                __instance.m_locationIcons.Add(new Minimap.LocationSpriteData { m_name = Gambler.LocationName, m_icon = coinSprite });
             }
             if (__instance.GetLocationIcon(meadowsTrainer1Icon.m_name) == null)
             {

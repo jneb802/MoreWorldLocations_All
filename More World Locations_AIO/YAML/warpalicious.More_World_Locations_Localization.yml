@@ -1,4 +1,36 @@
 # Trader / Trainer names
+razk_name: Razk
+razk_play: Play dice
+razk_bet: Bet
+razk_side: Low or high
+razk_close: Close
+razk_greet: "Come closer. Try your luck!"
+razk_prompt: "Low or high? You say, I roll."
+razk_bye: "Bring more coins next time!"
+razk_low: "Low   2 to 6"
+razk_high: "High   8 to 12"
+razk_saylow: "You say low. Good. Now pay."
+razk_sayhigh: "You say high. Good. Now pay."
+razk_listen: "Listen to the bones!"
+razk_purse: "Razk's purse   {0}"
+razk_payout: "Right   {0}      A 7   {1}      Wrong   0"
+razk_choose: Choose low or high
+razk_roll: "Roll for {0} {1}"
+razk_rolling: "Rolling..."
+razk_again: "Roll again for {0}"
+razk_less: Bet less
+razk_few: Too few coins
+razk_empty: Purse is empty
+razk_morning: "You took it all! Come back in the morning."
+razk_flat: "Your pouch is flat. The smallest bet is {0} {1}."
+razk_short: "You do not have {0} {1}. Bet less."
+razk_small: "My purse is too small for that. Bet less."
+razk_right: "{0} and {1} is {2}. Hrm! {3} {4} for you."
+razk_seven: "{0} and {1} is 7. You get {3} back."
+razk_wrong: "{0} and {1} is {2}. Your {5} {4} are mine!"
+razk_refund: "No roll. You get {3} {4} back."
+razk_retry: "Close and talk to Razk again."
+razk_off: "No bets today."
 mwl_plainstavern1_trader: Torvin
 mwl_plainscamp1_trader: Ragnir
 mwl_blackforestblacksmith1_trader: Volund
