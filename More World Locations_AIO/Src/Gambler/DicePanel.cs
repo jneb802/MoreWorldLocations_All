@@ -10,7 +10,7 @@ internal sealed partial class DiceWindow
 {
     private GameObject panel = null!;
     private Button roll = null!;
-    private TMP_Text message = null!, purse = null!, wallet = null!, caption = null!;
+    private TMP_Text message = null!, wallet = null!, caption = null!;
     private Image cup = null!, left = null!, right = null!;
     private readonly TMP_Text[] payouts = new TMP_Text[3];
     private GameObject[] selected = null!;
@@ -94,7 +94,7 @@ internal sealed partial class DiceWindow
         StoreGui store = StoreGui.instance;
         panel = Instantiate(store.m_rootPanel, store.m_rootPanel.transform.parent);
         panel.SetActive(false);
-        Place(panel.transform, 0, 0, 320, 586);
+        Place(panel.transform, 0, 0, 320, 554);
         foreach (Transform child in panel.transform)
         {
             if (child.name is "bkg" or "border (1)" or "topic" or "BuyButton" or "coins") continue;
@@ -103,36 +103,35 @@ internal sealed partial class DiceWindow
         }
         panel.transform.Find("bkg").gameObject.SetActive(true);
         Transform title = panel.transform.Find("topic");
-        Place(title, 0, 260, 290, 42);
+        Place(title, 0, 244, 290, 42);
         Style(title.GetComponentInChildren<TMP_Text>(true), 32).text = Text("name");
         if (ZInput.IsGamepadActive())
         {
-            TMP_Text hints = Label(-317, 36, 17);
+            TMP_Text hints = Label(-301, 36, 17);
             hints.text = Localization.instance.Localize(ControllerHints.Glyphs(
                 ControllerHints.DPadUp, ControllerHints.DPadDown, "$razk_side",
                 ControllerHints.DPadLeft, ControllerHints.DPadRight, "$razk_bet", ControllerHints.ButtonB, "$razk_close"));
         }
         Transform coins = panel.transform.Find("coins");
-        Place(coins, 0, -172, 160, 30);
+        Place(coins, 0, -188, 160, 30);
         Place(coins.Find("coin icon"), -52, 0, 30, 30);
         wallet = Style(coins.GetComponentInChildren<TMP_Text>(true), 20);
         Place(wallet.transform, 16, 0, 112, 28);
         roll = panel.transform.Find("BuyButton").GetComponent<Button>();
-        Place(roll.transform, 0, -246, 280, 48);
+        Place(roll.transform, 0, -230, 280, 48);
         Bind(roll, Roll);
         roll.transform.Find("gamepad_hint").gameObject.SetActive(false);
         caption = Style(roll.GetComponentInChildren<TMP_Text>(true), 20);
 
-        cup = Picture(0, 197, 76, ObjectDB.instance.GetItemPrefab("Tankard").GetComponent<ItemDrop>().m_itemData.GetIcon());
-        left = Picture(-37, 197, 60, Face(1));
-        right = Picture(37, 197, 60, Face(1));
-        message = Label(125, 60);
+        cup = Picture(0, 181, 76, ObjectDB.instance.GetItemPrefab("Tankard").GetComponent<ItemDrop>().m_itemData.GetIcon());
+        left = Picture(-37, 181, 60, Face(1));
+        right = Picture(37, 181, 60, Face(1));
+        message = Label(109, 60);
         for (int i = 0; i < payouts.Length; i++)
         {
-            payouts[i] = Label(-106, 50);
-            Place(payouts[i].transform, 98 * (i - 1), -106, 94, 50);
+            payouts[i] = Label(-122, 50);
+            Place(payouts[i].transform, 98 * (i - 1), -122, 94, 50);
         }
-        purse = Label(-204, 28);
         selected = new GameObject[bets.Length + 2];
         choices = new Button[selected.Length];
         for (int i = 0; i < choices.Length; i++)
@@ -144,7 +143,7 @@ internal sealed partial class DiceWindow
             row.transform.Find("bkg").GetComponent<Image>().raycastTarget = true;
             float width = i < 2 ? 292 : 292f / bets.Length;
             float x = i < 2 ? 0 : -146 + width * (i - 1.5f);
-            Place(row.transform, x, i < 2 ? 70 - 48 * i : -49, width - 4, 44);
+            Place(row.transform, x, i < 2 ? 54 - 48 * i : -65, width - 4, 44);
             Transform nameLabel = row.transform.Find("name");
             Place(nameLabel, 0, 0, width - 10, 38);
             Style(nameLabel.GetComponent<TMP_Text>(), 20).text =
@@ -164,7 +163,6 @@ internal sealed partial class DiceWindow
     {
         lastCoins = Coins;
         wallet.text = lastCoins.ToString();
-        purse.text = Text("purse", Math.Max(0, free));
         payouts[0].text = Text("payright", Bet * 2);
         payouts[1].text = Text("payseven", Bet / 2);
         payouts[2].text = Text("paywrong", 0);
@@ -178,11 +176,11 @@ internal sealed partial class DiceWindow
         for (int i = 0; i < choices.Length; i++)
         {
             selected[i].SetActive(i < 2 ? side == i + 1 : index == i - 2);
-            choices[i].interactable = !Busy && !failed && (i < 2 || bets[i - 2] <= Math.Min(lastCoins, free));
+            choices[i].interactable = !Busy && !failed && (i < 2 || bets[i - 2] <= lastCoins);
         }
         string state = failed ? "retry" : Busy ? "rolling" : !Gambler.Enabled || bets.Length == 0 ? "off" :
-            free < bets[0] ? "empty" : lastCoins < bets[0] ? "few" :
-            lastCoins < Bet || free < Bet ? "less" : side == 0 ? "choose" : over ? "again" : "roll";
+            lastCoins < bets[0] ? "few" :
+            lastCoins < Bet ? "less" : side == 0 ? "choose" : over ? "again" : "roll";
         roll.interactable = state is "roll" or "again";
         caption.text = (ZInput.IsGamepadActive() ? Localization.instance.Localize(ControllerHints.ButtonA) + " " : "") +
                        Text(state, Bet, currency);
@@ -200,9 +198,8 @@ internal sealed partial class DiceWindow
         }
         else if (Paid) message.text = Text("listen");
         else if (Busy) message.text = Text("prompt");
-        else if (state == "empty") message.text = Text("morning");
         else if (state == "few") message.text = Text("flat", bets[0], currency);
-        else if (state == "less") message.text = Text(lastCoins < Bet ? "short" : "small", Bet, currency);
+        else if (state == "less") message.text = Text("short", Bet, currency);
         else message.text = Text(side == 0 ? "prompt" : side == 1 ? "saylow" : "sayhigh");
     }
 }

@@ -27,29 +27,28 @@ foreach (int side in new[] { 1, 2 })
 
 const long now = 12345;
 DiceGame game = new();
-game.StartDay(1, 500, now);
 DiceRound? Ask(long player, long time = now, string receipt = "") =>
     game.Ask(player, receipt, 100, 1, bets, time);
 static int NoRoll() => throw new Exception("Unexpected roll");
 
 Check(game.Ask(1, "", 11, 1, bets, now) == null && game.Ask(1, "", 10, 3, bets, now) == null, "reject invalid bet and side");
-DiceRound[] holds = Enumerable.Range(1, 5).Select(i => Ask(i)!).ToArray();
-Check(game.Free(now) == 0 && Ask(6) == null, "five shared reservations, sixth refused");
-Check(game.Paid(1, holds[1].Id, now, NoRoll) == null && game.Paid(6, "unknown", now, NoRoll) == null, "foreign and unknown IDs");
-Check(Ask(1, now + 29) == null && game.Free(now + 30) == 500, "quit before save frees the hold at 30 seconds");
-Check(Ask(1, now + 30) != null && game.Paid(1, holds[0].Id, now + 30, NoRoll) == null, "reject stale ID");
+DiceRound first = Ask(1)!;
+DiceRound second = Ask(2)!;
+Check(game.Paid(1, second.Id, NoRoll) == null && game.Paid(6, "unknown", NoRoll) == null, "foreign and unknown IDs");
+Check(Ask(1, now + 29) == null && Ask(1, now + 30) != null, "unpaid request expires after 30 seconds");
+Check(game.Paid(1, first.Id, NoRoll) == null, "reject stale ID");
 game = JsonConvert.DeserializeObject<DiceGame>(JsonConvert.SerializeObject(game))!;
-DiceRound win = game.Paid(2, holds[1].Id, now + 31, () => 1)!;
-Check(win.Payout == 200 && game.Purse == 400 && game.Free(now + 31) == 300, "recover after paid save and expiry");
+DiceRound win = game.Recover(2, DiceGame.Payment(second), () => 1)!;
+Check(win.Payout == 200, "recover after paid save");
 game = JsonConvert.DeserializeObject<DiceGame>(JsonConvert.SerializeObject(game))!;
-DiceRound replay = game.Paid(2, win.Id, now + 32, NoRoll)!;
-Check(replay.First == 1 && replay.Second == 1 && replay.Payout == 200 && game.Purse == 400, "server stopped after roll");
+DiceRound replay = game.Paid(2, win.Id, NoRoll)!;
+Check(replay.First == 1 && replay.Second == 1 && replay.Payout == 200, "server stopped after roll");
 string paid = DiceGame.Payment(win);
 Check(Ask(2, now + 32, paid) == null && Ask(2, now + 32, "older") != null, "paid blocks betting but older backup can bet");
-DiceRound missing = new DiceGame().Recover(2, paid, now, NoRoll)!;
+DiceRound missing = new DiceGame().Recover(2, paid, NoRoll)!;
 Check(missing.Id == win.Id && missing.Payout == win.Bet && missing.First == 0 &&
     !DiceGame.CanCollect(missing.Id, missing, false, true, 0), "missing ledger refunds only the saved stake once");
-Check(game.Recover(1, "paid:bad:2", now, NoRoll) == null, "malformed payment cannot request refund");
+Check(game.Recover(1, "paid:bad:2", NoRoll) == null, "malformed payment cannot request refund");
 
 Dictionary<string, string> data = new() { ["world"] = paid };
 int balance = 0;
@@ -91,36 +90,18 @@ dropped = 0;
 DiceGame.Deliver(200, 999, amount => amount, left => dropped += left);
 Check(dropped == 200, "full inventory drops all");
 
-game = new DiceGame();
-game.StartDay(1, 100, now);
-DiceRound late = Ask(1)!;
-Check(Ask(2) == null && Ask(1) == null, "only one player can reserve last bet");
-DiceRound other = Ask(2, now + 30)!;
-DiceRound refund = game.Paid(1, late.Id, now + 31, NoRoll)!;
-Check(refund.Payout == 100 && refund.First == 0 && game.Free(now + 31) == 0, "expired paid round gets full refund");
-game.Paid(2, other.Id, now + 32, () => 2);
-Check(game.Purse == 0 && Ask(3, now + 32) == null, "empty purse refuses new bets");
-game.StartDay(0, 100, now + 32);
-game.StartDay(1, 100, now + 32);
-Check(game.Purse == 0 && game.Day == 1, "clock rollback and return do not refill purse");
-game.StartDay(2, 100, now + 33);
-DiceRound loss = Ask(3, now + 33)!;
-game.Paid(3, loss.Id, now + 34, () => 6);
-Check(game.Purse == 200, "lost bet increases purse");
-game.StartDay(3, 100, now + 35);
-Check(game.Purse == 100, "daily reset discards surplus");
+int[] large = DiceGame.Bets("1073741822,1073741824");
+Check(large.SequenceEqual(new[] { 1073741822 }) && DiceGame.Pay(large[0], 1, 2) == 2147483644,
+    "largest safe even bet doubles without overflow");
 
-Random random = new(240);
-for (int i = 0; i < 50000; i++)
+game = new DiceGame();
+int received = 0;
+for (int i = 1; i <= 10000; i++)
 {
-    long time = now + 36 + i;
-    game.StartDay(4 + i / 500, random.Next(10, 501), time);
-    long player = random.Next(30);
-    game.Rounds.TryGetValue(player, out DiceRound? previous);
-    if (previous != null && !previous.Settled && random.Next(3) != 0)
-        game.Paid(player, previous.Id, time, () => random.Next(1, 7));
-    else
-        game.Ask(player, previous?.Id ?? "", bets[random.Next(4)], random.Next(1, 3), bets, time);
-    if (game.Purse < 0 || game.Free(time) < 0) throw new Exception("Negative purse");
+    DiceRound request = Ask(1) ?? throw new Exception($"Win {i} refused");
+    DiceRound result = game.Recover(1, DiceGame.Payment(request), () => 1)!;
+    DiceGame.Deliver(result.Payout, 999, amount => { received += amount; return 0; },
+        _ => throw new Exception("Unexpected drop"));
+    if (received != i * 200) throw new Exception($"Incorrect payment for win {i}");
 }
-Check(true, "50,000 mixed requests across 100 days");
+Check(received == 2000000, "10,000 consecutive wins pay exactly 200 coins each");

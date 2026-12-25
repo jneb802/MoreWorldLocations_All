@@ -16,16 +16,16 @@ internal static class DiceServer
     private static void Postfix()
     {
         ZRoutedRpc.instance.Register<string, string, int, int>(Request, Receive);
-        ZRoutedRpc.instance.Register<string, long, string>(Reply, Answer);
+        ZRoutedRpc.instance.Register<string, string>(Reply, Answer);
     }
 
-    private static void Answer(long sender, string token, long free, string json)
+    private static void Answer(long sender, string token, string json)
     {
         if (sender != ZRoutedRpc.instance.GetServerPeerID()) return;
-        DiceWindow.Answer(token, free, JsonConvert.DeserializeObject<DiceRound>(json));
+        DiceWindow.Answer(token, JsonConvert.DeserializeObject<DiceRound>(json));
     }
 
-    // A zero bet reads the balance or recovers a payment.
+    // A zero bet recovers a payment.
     private static void Receive(long sender, string token, string marker, int bet, int side)
     {
         if (!ZNet.instance.IsServer() || sender == 0 || token.Length != 32 || marker.Length > 48) return;
@@ -33,7 +33,6 @@ internal static class DiceServer
             ? Player.m_localPlayer.GetPlayerID() : ShipmentManager.GetSenderPlayerID(sender);
         if (player == 0) return;
 
-        long free = -1;
         DiceRound? result = null;
         try
         {
@@ -41,29 +40,25 @@ internal static class DiceServer
             DiceGame game;
             try { game = JsonConvert.DeserializeObject<DiceGame>(File.ReadAllText(path)) ?? throw new InvalidDataException(path); }
             catch (FileNotFoundException) { game = new DiceGame(); }
-            long now = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
-            int day = EnvMan.instance.GetDay();
-            bool changed = day > game.Day;
-            game.StartDay(day, BepinexConfigs.DailyPurse.Value, now);
-            if (bet == 0 && marker.StartsWith("paid:", StringComparison.Ordinal))
-                result = game.Recover(player, marker, now, () => UnityEngine.Random.Range(1, 7));
+            if (bet == 0)
+                result = game.Recover(player, marker, () => UnityEngine.Random.Range(1, 7));
             else if (bet > 0 && Gambler.Enabled)
-                result = game.Ask(player, marker, bet, side, DiceGame.Bets(BepinexConfigs.Bets.Value), now);
+                result = game.Ask(player, marker, bet, side, DiceGame.Bets(BepinexConfigs.Bets.Value),
+                    DateTimeOffset.UtcNow.ToUnixTimeSeconds());
 
-            if (changed || result != null)
+            if (result != null)
             {
                 string temp = path + ".tmp";
                 File.WriteAllText(temp, JsonConvert.SerializeObject(game));
                 if (File.Exists(path)) File.Replace(temp, path, null);
                 else File.Move(temp, path);
             }
-            free = game.Free(now);
         }
         catch (Exception error)
         {
             Debug.LogError($"MWL Razk could not process round: {error}");
             result = null;
         }
-        ZRoutedRpc.instance.InvokeRoutedRPC(sender, Reply, token, free, JsonConvert.SerializeObject(result));
+        ZRoutedRpc.instance.InvokeRoutedRPC(sender, Reply, token, JsonConvert.SerializeObject(result));
     }
 }

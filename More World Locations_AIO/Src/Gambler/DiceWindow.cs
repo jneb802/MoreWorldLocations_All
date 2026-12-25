@@ -15,7 +15,6 @@ internal sealed partial class DiceWindow : MonoBehaviour
     private int[] bets = Array.Empty<int>();
     private int index;
     private int side;
-    private long free;
     private DiceRound? result;
     private float reveal;
     private bool failed;
@@ -44,10 +43,11 @@ internal sealed partial class DiceWindow : MonoBehaviour
         side = 0;
         failed = false;
         result = null;
-        free = 0;
+        token = "";
         Build();
         panel.SetActive(true);
-        Send(0);
+        if (Paid) Send(0);
+        else Refresh();
     }
 
     private void Send(int bet)
@@ -59,19 +59,18 @@ internal sealed partial class DiceWindow : MonoBehaviour
         ZRoutedRpc.instance.InvokeRoutedRPC(DiceServer.Request, token, Marker, bet, side);
     }
 
-    internal static void Answer(string request, long balance, DiceRound? round)
+    internal static void Answer(string request, DiceRound? round)
     {
         if (!current || current!.token != request || !current.player || current.player != Player.m_localPlayer) return;
-        current.Receive(balance, round);
+        current.Receive(round);
     }
 
-    private void Receive(long balance, DiceRound? round)
+    private void Receive(DiceRound? round)
     {
         token = "";
-        free = balance;
         if (round == null)
         {
-            failed = balance < 0 || Paid || (side != 0 && balance >= Bet);
+            failed = true;
             if (Visible) Refresh();
             return;
         }

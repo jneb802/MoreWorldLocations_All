@@ -18,8 +18,6 @@ internal sealed class DiceRound
 
 internal sealed class DiceGame
 {
-    public int Day = -1;
-    public long Purse;
     public Dictionary<long, DiceRound> Rounds = new();
 
     public static int[] Bets(string list) => list.Split(',')
@@ -30,22 +28,9 @@ internal sealed class DiceGame
     public static int Pay(int bet, int side, int total) =>
         total == 7 ? bet / 2 : (total < 7 ? 1 : 2) == side ? 2 * bet : 0;
 
-    public long Free(long now) => Purse - Rounds.Values
-        .Where(r => !r.Settled && r.Expires > now).Sum(r => (long)r.Bet);
-
-    public void StartDay(int day, int daily, long now)
-    {
-        if (day <= Day) return;
-        Day = day;
-        Purse = Math.Max(0, daily);
-        // A smaller daily limit cannot cover yesterday's holds. Keep the IDs for recovery.
-        if (Free(now) < 0)
-            foreach (DiceRound round in Rounds.Values) round.Expires = 0;
-    }
-
     public DiceRound? Ask(long player, string receipt, int bet, int side, int[] bets, long now)
     {
-        if (side is not (1 or 2) || !bets.Contains(bet) || Free(now) < bet) return null;
+        if (side is not (1 or 2) || !bets.Contains(bet)) return null;
         if (receipt.StartsWith("paid:", StringComparison.Ordinal) ||
             Rounds.TryGetValue(player, out DiceRound? old) && !old.Settled && old.Expires > now) return null;
 
@@ -54,33 +39,27 @@ internal sealed class DiceGame
         return round;
     }
 
-    public DiceRound? Paid(long player, string id, long now, Func<int> die)
+    public DiceRound? Paid(long player, string id, Func<int> die)
     {
         if (!Rounds.TryGetValue(player, out DiceRound? round) || round.Id != id) return null;
         if (round.Settled) return round;
 
-        if (round.Expires <= now && Free(now) < round.Bet)
-            round.Payout = round.Bet;
-        else
-        {
-            round.First = die();
-            round.Second = die();
-            round.Payout = Pay(round.Bet, round.Side, round.First + round.Second);
-        }
-        Purse += round.Bet - round.Payout;
+        round.First = die();
+        round.Second = die();
+        round.Payout = Pay(round.Bet, round.Side, round.First + round.Second);
         round.Settled = true;
         return round;
     }
 
     public static string Payment(DiceRound round) => $"paid:{round.Id}:{round.Bet}";
 
-    public DiceRound? Recover(long player, string marker, long now, Func<int> die)
+    public DiceRound? Recover(long player, string marker, Func<int> die)
     {
         string[] fields = marker.Split(':');
         if (fields.Length != 3 || fields[0] != "paid" || !Guid.TryParseExact(fields[1], "N", out _) ||
             !int.TryParse(fields[2], out int bet) || bet <= 0 || bet % 2 != 0 || bet > int.MaxValue / 2) return null;
-        DiceRound? known = Paid(player, fields[1], now, die);
-        // Only a successful ledger read can produce a refund. Never charge the purse.
+        DiceRound? known = Paid(player, fields[1], die);
+        // Only a successful ledger read can produce a refund.
         return known ?? new DiceRound { Id = fields[1], Bet = bet, Payout = bet, Settled = true };
     }
 
