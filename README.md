@@ -94,6 +94,8 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 ## Shipping Ports
 Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Eight port locations spawn along the coasts of the Meadows, Black Forest, Swamp, Plains, Mistlands, Ashlands and Deep North.
 
+The protection bubble extends 19 m from the center of Port 7 and about 20 m from the center of Port 8.
+
 **Discovering Ports:** Each port is staffed by an NPC dockmaster. You must interact with the NPC to discover the port and add it to your network. Only discovered ports can be used as shipping destinations.
 
 **Sending Shipments:**

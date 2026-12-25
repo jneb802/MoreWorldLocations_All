@@ -1,6 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 5.4.0     | - Added 7 locations by Sykares. They include five trail shelters, a ruined timber house and a Mountain tower. |
+| 5.4.0     | - Added 7 locations by Sykares, including five trail shelters, a ruined timber house and Crown Tower. Players can dismantle the tower supports. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Fixed ports that could fail to find their shipping chests. |
@@ -12,7 +12,7 @@
 |           | - Added `MWL_StonebackWatch1` in the Black Forest with a default spawn quantity of 10. |
 |           | - Added `MWL_LastFerry1` in the Mountains with a default spawn quantity of 5. |
 |           | - Added Crystal Cave (`MWL_CrystalCave2`) with a Fenring shrine in the Mountains. By default, each world gets up to 5 caves. |
-|           | - New shipping ports check for dry land and face a route to open water. |
+|           | - New shipping ports check for dry land and face open water. The two Deep North ports have smaller protection bubbles. |
 |           | - Fixed 4 invisible dirt walls in one Crypts & Caverns room (`MCRoom27`). |
 |           | - Fixed open passages behind the altar and at hallway ends in new Forbidden Catacombs. Dungeons already saved in a world keep their old layout. |
 |           | - Removed the stone platform that covered the skeleton spring in one Crypts & Caverns room (`MCRoom22`). |
