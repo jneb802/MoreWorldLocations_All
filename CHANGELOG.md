@@ -1,5 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Unreleased | - Added 12 locations by Sykares. These include `MWL_CrownTower1` (a stone tower with loot and creatures in the Mountains), six trail shelters (two of them in the Swamp), a well, a timber house and three ruins. Eight of them have loot and six have creatures. |
 | 5.4.0     | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port9` in the Deep North with a default spawn quantity of 10 and altitude limits of -1 to 2 m. |

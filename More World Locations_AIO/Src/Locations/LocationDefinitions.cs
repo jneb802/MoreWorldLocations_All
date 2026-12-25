@@ -32,6 +32,27 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Meadows =
     {
+        new() { Name = "MWL_Well1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_Well1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, RandomRotation = true, ExteriorRadius = 8, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 45, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_HomesteadRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_HomesteadRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, RandomRotation = true, ExteriorRadius = 12, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 55, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TrailShelter1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
+                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 2, MaxAltitude = 35, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TrailShelter3", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter3.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
+                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 55, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TrailShelter6", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TrailShelter6.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true,
+                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 3, MaxAltitude = 45, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TimberHouse1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TimberHouse1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TimberHouses", Priotized = true, RandomRotation = true, ExteriorRadius = 14, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 50, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TimberHouseRuins1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_TimberHouseRuins1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Group = "TimberHouses", Priotized = true, RandomRotation = true, ExteriorRadius = 14, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 4, MaxAltitude = 50, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_Ruins1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_Ruins1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, ExteriorRadius = 8, ClearArea = true, RandomRotation = false, Group = "Ruins_small", MinDistanceFromSimilar = 256, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring1.MinDistance, MaxDistance = LocationRings.Ring1.MaxDistance, InForest = false } },
 
@@ -141,6 +162,12 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] BlackForest =
     {
+        new() { Name = "MWL_TrailShelter4", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_TrailShelter4.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true,
+                MinDistanceFromSimilar = 384, MaxTerrainDelta = 2f, MinAltitude = 5, MaxAltitude = 60, MinDistance = LocationRings.Ring2.MinDistance } },
+        new() { Name = "MWL_TimberHouseRuins2", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_TimberHouseRuins2.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "TimberHouses", Priotized = true, RandomRotation = true, ExteriorRadius = 15, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 6, MaxAltitude = 65, MinDistance = LocationRings.Ring2.MinDistance } },
         new() { Name = "MWL_RuinsArena2", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_RuinsArena2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Ruins_large", MinDistanceFromSimilar = 1024, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring4.MinDistance, MaxDistance = LocationRings.Ring4.MaxDistance, InForest = false } },
 
@@ -276,6 +303,12 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Swamp =
     {
+        new() { Name = "MWL_TrailShelter2", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter2.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+
+        new() { Name = "MWL_TrailShelter5", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter5.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_GuckPit1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
@@ -412,6 +445,9 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_MountainsTower1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsTower1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Medium", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 10f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
+
+        new() { Name = "MWL_CrownTower1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CrownTower1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Priotized = true, RandomRotation = true, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 10f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_MountainsPagota1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_MountainsPagota1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Medium", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 10f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
