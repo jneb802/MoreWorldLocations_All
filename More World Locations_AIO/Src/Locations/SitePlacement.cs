@@ -12,14 +12,12 @@ internal static class SitePlacement
     // Vanilla checks separation after biome, altitude and terrain delta.
     // Reject here so the generator retries without counting a skipped location.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
-    private static void CheckSite(SoftReferenceableAssets.AssetID assetID, string group, Vector3 p, bool maxGroup, ref bool __result)
+    private static void CheckSite(SoftReferenceableAssets.AssetID assetID, Vector3 p, bool maxGroup, ref bool __result)
     {
         if (__result || maxGroup) return;
-        if (group == "MWL_Ports")
-            group = SoftReferenceableAssets.Runtime.GetAssetName(assetID);
-
-        if (UsesRule(group))
-            __result = !FindHeading(group, p, out _);
+        string name = SoftReferenceableAssets.Runtime.GetAssetName(assetID);
+        if (name != null && UsesRule(name))
+            __result = !FindHeading(name, p, out _);
     }
 
     // The proxy carries this rotation to clients. Never rotate it again.
