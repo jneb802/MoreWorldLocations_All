@@ -6,6 +6,8 @@
 version: 1
 
 Meadows:
+  MWL_TrailShelter1: 18
+  MWL_TrailShelter3: 18
   MWL_StoneShrine2: 15
   MWL_StoreHouseStone1: 15
   MWL_DeerShrine1: 10
@@ -37,8 +39,12 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
+  MWL_TrailShelter4: 25
+  MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
   MWL_CoastTower1: 15
+  MWL_OctagonRuins1: 15
+  MWL_GatehouseRuins1: 15
   MWL_CrookedHut1: 20
   MWL_ForestCamp1: 20
   MWL_ForestForge1: 20
@@ -71,13 +77,17 @@ BlackForest:
   MWL_RuinsTower8: 10
   MWL_StoneFormation1: 15
   MWL_StoneTowerRuins1: 20
+  MWL_StoneTowerRuins2: 20
   MWL_Tavern1: 15
   MWL_SupplyBarn1: 10
+  MWL_StonebackWatch1: 10
   MWL_WoodTower1: 10
   MWL_WoodTower2: 10
   MWL_WoodTower3: 10
 
 Swamp:
+  MWL_TrailShelter2: 15
+  MWL_TrailShelter5: 15
   MWL_StoneBeacon1: 15
   MWL_AbandonedHouse1: 15
   MWL_Belmont1: 5
@@ -85,24 +95,24 @@ Swamp:
   MWL_FortBakkarhalt1: 5
   MWL_GuckPit1: 15
   MWL_Shipyard1: 20
-  MWL_StoneCircle1: 10
+  MWL_StoneCircle1: 3
   MWL_SwampAltar1: 15
   MWL_SwampAltar2: 10
   MWL_SwampAltar3: 10
   MWL_SwampAltar4: 10
-  MWL_SwampBrokenTower1: 15
-  MWL_SwampBrokenTower3: 10
+  MWL_SwampBrokenTower1: 3
+  MWL_SwampBrokenTower3: 3
   MWL_SwampCastle2: 10
-  MWL_SwampCourtyard1: 5
+  MWL_SwampCourtyard1: 3
   MWL_SwampGrave1: 25
   MWL_SwampHouse1: 20
-  MWL_SwampRuin1: 25
+  MWL_SwampRuin1: 3
   MWL_SwampStakeFort1: 10
-  MWL_SwampTemple1: 10
-  MWL_SwampTempleSmall1: 10
-  MWL_SwampTemple2: 10
+  MWL_SwampTemple1: 3
+  MWL_SwampTempleSmall1: 3
+  MWL_SwampTemple2: 3
   MWL_SwampShrine1: 10
-  MWL_SwampSanctuary1: 10
+  MWL_SwampSanctuary1: 3
   MWL_SwampComplex1: 10
   MWL_SwampTreeHut1: 20
   MWL_SwampTower1: 20
@@ -121,9 +131,12 @@ Mountains:
   MWL_MountainsHogan1: 10
   MWL_MountainsPagota1: 10
   MWL_MountainsTower1: 10
+  MWL_CrownTower1: 10
   MWL_MountainShrine1: 20
   MWL_RuinsChurch2: 15
   MWL_StoneAltar1: 15
+  MWL_LastFerry1: 5
+  MWL_CrystalCave2: 5
   MWL_StoneCastle1: 5
   MWL_StoneFort1: 10
   MWL_StoneHall1: 10
@@ -191,6 +204,8 @@ Mistlands:
 Ashlands:
   MWL_SunkenTower1: 5
   MWL_CharredTower1: 5
+  MWL_AshlandsShrine1: 5
+  MWL_CharredCloister1: 5
   MWL_AshWallPost1: 5
   MWL_AshlandsFort4: 5
   MWL_AshTower1: 5
@@ -205,6 +220,8 @@ Ports:
   MWL_Port4: 10
   MWL_Port5: 3
   MWL_Port6: 10
+  MWL_Port7: 2
+  MWL_Port8: 2
 
 Traders:
   MWL_BlackForestBlacksmith1: 5

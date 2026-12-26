@@ -1,7 +1,7 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-This mod massively enhances the world exploration component of Valheim by adding 195 new POI locations across all biomes, including 192 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 216 locations across all biomes. These include 213 custom locations and 3 procedurally generated dungeons.
 
 ## Table of Contents
 - [Features](#features)
@@ -31,7 +31,7 @@ This mod massively enhances the world exploration component of Valheim by adding
 - [Credit & Thanks](#credit--thanks)
 
 ## Features
-- Adds 192 custom locations across all biomes. Each spawns up to 20 times.
+- Adds 213 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -45,51 +45,56 @@ This mod massively enhances the world exploration component of Valheim by adding
 - Anonymous analytics to help improve the mod (opt-out available in config).
 
 ## Location Previews
+
+The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports.
+
 <details>
-  <summary>Adds 31 locations to the Meadows.</summary>
+  <summary>Meadows (33 locations)</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Adds 41 locations to the Blackforest.</summary>
+  <summary>Black Forest (50 locations)</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
 </details>
 <details>
-  <summary>Adds 37 locations to the Swamp.</summary>
+  <summary>Swamp (38 locations)</summary>
 
   ![Swamp Pack 1](https://i.imgur.com/l62Do90.png)
 
 </details>
 <details>
-  <summary>Adds 22 locations to the Mountain.</summary>
+  <summary>Mountains (25 locations)</summary>
 
   ![Mountains Pack 1](https://i.imgur.com/BvdATdc.png)
 
 </details>
 <details>
-  <summary>Adds 24 locations to the Plains.</summary>
+  <summary>Plains (31 locations)</summary>
 
   ![Plains Pack 1](https://i.imgur.com/APTsEfG.png)
 
 </details>
 <details>
-  <summary>Adds 24 locations to the Mistlands.</summary>
+  <summary>Mistlands (25 locations)</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
 </details>
 <details>
-  <summary>Adds 9 locations to the Ashlands.</summary>
+  <summary>Ashlands (11 locations)</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 
 </details>
 
 ## Shipping Ports
-Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Six port locations spawn along coastlines in the Meadows, Black Forest, Swamp, Plains, Mistlands, and Ashlands biomes.
+Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Eight port locations spawn along the coasts of the Meadows, Black Forest, Swamp, Plains, Mistlands, Ashlands and Deep North.
+
+The protection bubble extends 19 m from the center of Port 7 and about 20 m from the center of Port 8.
 
 **Discovering Ports:** Each port is staffed by an NPC dockmaster. You must interact with the NPC to discover the port and add it to your network. Only discovered ports can be used as shipping destinations.
 
@@ -269,6 +274,7 @@ Several aspects of the mod can be customized via YAML files in your BepInEx conf
 - Add Plains locations: `mwl_plains`
 - Add Mistlands locations: `mwl_mistlands`
 - Add Ashlands locations: `mwl_ashlands`
+- Add Deep North locations: `mwl_deepnorth`
 - Add Ports locations: `mwl_ports`
 - Add Trader locations: `mwl_traders`
 
@@ -321,6 +327,13 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 
 | Location               | Creator     |
 |------------------------|-------------|
+| MWL_CrownTower1 | Sykares |
+| MWL_TrailShelter1 | Sykares |
+| MWL_TrailShelter2 | Sykares |
+| MWL_TrailShelter3 | Sykares |
+| MWL_TrailShelter4 | Sykares |
+| MWL_TrailShelter5 | Sykares |
+| MWL_TimberHouseRuins2 | Sykares |
 | MWL_Ruins1 | H1lli               |
 | MWL_Ruins2 | H1lli               |
 | MWL_Ruins3 | H1lli               |
@@ -428,6 +441,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_DvergrKnowledgeExtractor1 | MaxFoxGaming           |
 | MWL_AshlandsFort1 | Insanity               |
 | MWL_CharredTower1 | |
+| MWL_AshlandsShrine1 | |
+| MWL_CharredCloister1 | |
 | MWL_SunkenTower1 | |
 | MWL_AshlandsFort2 | Insanity               |
 | MWL_AshlandsFort3 | Insanity               |
@@ -444,6 +459,14 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_Port4 | iNavite |
 | MWL_Port5 | |
 | MWL_Port6 | |
+| MWL_Port7 | Astreya |
+| MWL_Port8 | Astreya |
+| MWL_StoneTowerRuins2 | be1 |
+| MWL_GatehouseRuins1 | God |
+| MWL_OctagonRuins1 | God |
+| MWL_StonebackWatch1 | |
+| MWL_LastFerry1 | |
+| MWL_CrystalCave2 | |
 | MWL_DvergrHouseWood1 | Hilli |
 | MWL_DvergrRockHut1 | |
 | MWL_DvergrHouseWood2 | Hilli |

@@ -7,6 +7,21 @@ namespace More_World_Locations_AIO.Utils;
 
 public class LocationCustomPrefabs
 {
+    // The game has no spawner for a Greyling. The Meadows locations use this copy of the Greydwarf spawner.
+    public static void AddGreylingSpawnerPrefab()
+    {
+        GameObject greyling = PrefabManager.Instance.GetPrefab("Greyling");
+        GameObject spawner = PrefabManager.Instance.CreateClonedPrefab("MWL_Spawner_Greyling", "Spawner_Greydwarf");
+        if (greyling == null || spawner == null)
+        {
+            Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_Spawner_Greyling");
+            return;
+        }
+
+        spawner.GetComponent<CreatureSpawner>().m_creaturePrefab = greyling;
+        PrefabManager.Instance.AddPrefab(new CustomPrefab(spawner, false));
+    }
+
     public static void AddMarbleJail1Prefabs()
     {
         // Create a custom key cloned from CryptKey.

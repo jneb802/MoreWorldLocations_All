@@ -24,7 +24,7 @@ namespace More_World_Locations_AIO
     public class More_World_Locations_AIOPlugin : BaseUnityPlugin
     {
         internal const string ModName = "More_World_Locations_AIO";
-        internal const string ModVersion = "5.3.1";
+        internal const string ModVersion = "5.4.0";
         internal const string Author = "warpalicious";
         private const string ModGUID = Author + "." + ModName;
         private static string ConfigFileName = ModGUID + ".cfg";
@@ -139,6 +139,7 @@ namespace More_World_Locations_AIO
             
             Prefabs.AddAllPrefabs();
             DungeonPackDB.RegisterAll();
+            LocationCustomPrefabs.AddGreylingSpawnerPrefab();
             LocationCustomPrefabs.AddMarbleJail1Prefabs();
             LocationCustomPrefabs.AddMarbleCliffAltar1Prefabs();
             LocationCustomPrefabs.AddPortRunestonePrefabs();
