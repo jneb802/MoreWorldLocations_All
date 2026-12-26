@@ -26,7 +26,7 @@ for(int i=0;i<all.Length;i++)for(int j=i+1;j<all.Length;j++)if(all[i].name==all[
 log.WriteLine("pieces "+all.Length+" live "+all.Count(t=>t.GetComponent("ZNetView"))+" lights "+root.GetComponentsInChildren<Light>().Length+" terrain modifiers "+root.GetComponentsInChildren<TerrainModifier>().Length);
 foreach(var g in grounds){Ground(g.Item2,g.Item3,g.Item4);log.WriteLine("---- ground: "+g.Item1);Support();Trench();Natural();}
 Ground(grounds[0].Item2);Sword();InitWalk();Scan("pit",.12f);
-Transform[] wood=Pieces().Where(t=>t.name.Contains("wood_")||t.name.Contains("dvergr_pole")||t.name.Contains("groundtorch")).ToArray();
+Transform[] wood=Pieces().Where(OnWalkway).ToArray();
 foreach(Transform t in wood)t.gameObject.SetActive(false);
 Scan("stone-only",.12f);
 foreach(Transform t in wood)t.gameObject.SetActive(true);
