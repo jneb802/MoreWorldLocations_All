@@ -108,6 +108,29 @@ public class LocationCustomPrefabs
         
     }
 
+    // Vanilla objects that StaticPhysics would move out of an interior: it looks for the terrain, and an interior has none.
+    // Each name gets a copy "MWL_<name>" that stays in place. A location uses the mock JVLmock_MWL_<name>.
+    private static readonly string[] InteriorCopies = { "Pickable_Flint", "Pickable_Mushroom", "Pickable_Dandelion", "Beech_Stub",
+        "MineRock_Tin", "Pickable_Tin", "Pickable_Thistle" };
+
+    public static void AddInteriorCopies()
+    {
+        foreach (string vanillaName in InteriorCopies)
+        {
+            GameObject copy = PrefabManager.Instance.CreateClonedPrefab("MWL_" + vanillaName, vanillaName);
+            if (copy == null)
+            {
+                Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_" + vanillaName);
+                continue;
+            }
+
+            StaticPhysics physics = copy.GetComponent<StaticPhysics>();
+            physics.m_fall = false;
+            physics.m_pushUp = false;
+            PrefabManager.Instance.AddPrefab(new CustomPrefab(copy, false));
+        }
+    }
+
     public static void AddPortRunestonePrefabs()
     {
         AddRunestone("MWL_Port1_Runestone1", "$mwl_port1_runestone", "$mwl_port1_runestone_text");

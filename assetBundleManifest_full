@@ -939,3 +939,15 @@ asset locations:
 - asset ID: c9dec447c9dec447c9dec447c9dec447
   bundle: mwl_swampchurch1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampChurch1.prefab
+- asset ID: c64ded18c64ded18c64ded18c64ded18
+  bundle: mwl_flinthollow1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_FlintHollow1.prefab
+- asset ID: 67f6f4ce67f6f4ce67f6f4ce67f6f4ce
+  bundle: mwl_coppercave1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_CopperCave1.prefab
+- asset ID: a429e8b4a429e8b4a429e8b4a429e8b4
+  bundle: mwl_tingrotto1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_TinGrotto1.prefab
+- asset ID: d3c740d2d3c740d2d3c740d2d3c740d2
+  bundle: mwl_silverfork1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_SilverFork1.prefab

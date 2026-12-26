@@ -6,6 +6,7 @@
 version: 1
 
 Meadows:
+  MWL_FlintHollow1: 5
   MWL_TrailShelter1: 18
   MWL_TrailShelter3: 18
   MWL_StoneShrine2: 15
@@ -39,6 +40,8 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
+  MWL_TinGrotto1: 5
+  MWL_CopperCave1: 5
   MWL_TrailShelter4: 25
   MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
@@ -123,6 +126,7 @@ Swamp:
   MWL_TreeTowers1: 20
 
 Mountains:
+  MWL_SilverFork1: 5
   MWL_MountainsAedicule1: 15
   MWL_MountainCultShrine1: 15
   MWL_MountainDvergrShrine1: 15
