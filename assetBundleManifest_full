@@ -378,6 +378,9 @@ asset locations:
 - asset ID: 67650689676506896765068967650689
   bundle: mwl_misthut1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut1.prefab
+- asset ID: 7decb40d7decb40d7decb40d7decb40d
+  bundle: mwl_sapcleft1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_SapCleft1.prefab
 - asset ID: 690c4c13690c4c13690c4c13690c4c13
   bundle: mwl_coasttower1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_CoastTower1.prefab
