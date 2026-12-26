@@ -32,7 +32,7 @@ public class MinimapTraderIcons
     public static Minimap.LocationSpriteData port4Icon;
     public static Minimap.LocationSpriteData port5Icon;
     public static Minimap.LocationSpriteData port6Icon;
-    public static readonly string[] deepNorthPortNames = { "MWL_Port7", "MWL_Port8", "MWL_Port9" };
+    public static readonly string[] deepNorthPortNames = { "MWL_Port7", "MWL_Port8" };
     public static Minimap.LocationSpriteData[] deepNorthPortIcons = new Minimap.LocationSpriteData[0];
     
     public static void LoadIcons()

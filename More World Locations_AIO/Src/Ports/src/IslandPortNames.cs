@@ -16,7 +16,7 @@ internal static class IslandPortNames
     private const string PraetorisClientGuid = "warpalicious.PraetorisClient";
     private const string ApiTypeName = "PraetorisClient.Islands.IslandApi";
 
-    /// <summary>Island name lookup distance. Port 9 uses a shorter placement distance.</summary>
+    /// <summary>Island name lookup distance.</summary>
     internal const float PortSpacing = 1024f;
 
     private static bool s_resolved;

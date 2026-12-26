@@ -2,6 +2,7 @@ using System.Reflection;
 using Jotunn.Entities;
 using Jotunn.Managers;
 using Jotunn.Utils;
+using More_World_Locations_AIO.Dungeons.Packs;
 using More_World_Locations_AIO.Shrines;
 using More_World_Locations_AIO.Waystones;
 using UnityEngine;
@@ -104,6 +105,19 @@ public class Prefabs
         Object.DestroyImmediate(wideStoneCloned.GetComponent<Destructible>());
         CustomPrefab customPrefab = new CustomPrefab(wideStoneCloned, fixReference: false);
         PrefabManager.Instance.AddPrefab(customPrefab);
+
+        // Minddrip Hallow hangs its 16 banners 0.55 m above the pole collider. A live goblin_banner
+        // fails the support check there and breaks. This copy is fixed scenery: no Piece, WearNTear or ZNetView.
+        GameObject bannerCloned = PrefabManager.Instance.CreateClonedPrefab("MD_Kit_goblin_banner", "goblin_banner");
+        if (bannerCloned == null)
+        {
+            Debug.LogWarning("Prefabs: Could not create MD_Kit_goblin_banner");
+            return;
+        }
+
+        Object.DestroyImmediate(bannerCloned.GetComponent<DropOnDestroyed>());
+        KitStripper.Strip(bannerCloned, StripFlags.PieceWNTZNV);
+        PrefabManager.Instance.AddPrefab(new CustomPrefab(bannerCloned, fixReference: false));
     }
 
     public static GameObject AddDoorPrefab(string doorName, string vanillaDoorName)

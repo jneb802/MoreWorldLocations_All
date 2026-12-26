@@ -1,5 +1,4 @@
-using System;
-using More_World_Locations_AIO.Shipments;
+using More_World_Locations_AIO.Managers;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,68 +6,29 @@ namespace More_World_Locations_AIO.Utils;
 
 public static class WorldUtils
 {
-    public static Port GetPortInRange(Vector3 center, float distance)
+    /// <summary>
+    /// Returns the nearest loaded location that has a child with the given name.
+    /// Other locations can stand close to it, so the first location in range is not always the right one.
+    /// </summary>
+    public static LocationProxy? GetNearestLocationWithChild(Vector3 center, float distance, string childName)
     {
-        var list = SceneManager.GetActiveScene().GetRootGameObjects();
+        LocationProxy? nearest = null;
+        float nearestDistance = distance;
 
-        for (int lcv = 0; lcv < list.Length; lcv++)
+        foreach (GameObject obj in SceneManager.GetActiveScene().GetRootGameObjects())
         {
-            var obj = list[lcv];
-            Port port = obj.GetComponent<Port>();
-
-            if (port != null && InBounds(center, obj.transform.position, distance))
-            {
-                return port;
-            }
-        }
-
-        return null;
-    } 
-    
-    public static LocationProxy GetLocationInRange(Vector3 center, float distance)
-    {
-        var list = SceneManager.GetActiveScene().GetRootGameObjects();
-    
-        for (int lcv = 0; lcv < list.Length; lcv++)
-        {
-            var obj = list[lcv];
             LocationProxy location = obj.GetComponent<LocationProxy>();
-    
-            if (location != null && InBounds(center, obj.transform.position, distance))
-            {
-                // Debug.Log($"GetLocationInRange: Found locationProxy with name {location.name}");
-                return location;
-            }
+            if (location == null) continue;
+
+            Vector3 position = obj.transform.position;
+            float locationDistance = Vector2.Distance(new Vector2(center.x, center.z), new Vector2(position.x, position.z));
+            if (locationDistance > nearestDistance) continue;
+            if (obj.transform.FindAllRecursive(childName).Count == 0) continue;
+
+            nearest = location;
+            nearestDistance = locationDistance;
         }
-    
-        return null;
-    } 
-    
-    public static bool InBounds(Vector3 center, Vector3 position, float distance)
-    {
-        var delta = center - position;
-        var mag = GetMaximumDistance(delta.x, delta.z);
-        return mag <= distance;
+
+        return nearest;
     }
-    
-    public static float GetMaximumDistance(float x, float z)
-    {
-        return (float)Math.Sqrt(Math.Pow(x, 2) + Math.Pow(z, 2));
-    }
-    
-    // public static Location GetLocationInRange(Vector3 position, float range)
-    // {
-    //     Collider[] hits = Physics.OverlapBox(position, Vector3.one * range, Quaternion.identity);
-    //
-    //     foreach (var hit in hits)
-    //     {
-    //         var location = hit.transform.root.gameObject.GetComponentInChildren<Location>();
-    //         if (location != null)
-    //         {
-    //             return location;
-    //         }
-    //     }
-    //
-    //     return null;
-    // }
 }

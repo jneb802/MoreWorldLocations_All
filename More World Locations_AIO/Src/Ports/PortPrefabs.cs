@@ -33,7 +33,7 @@ public static class PortPrefabs
         }
     }
 
-    // Ports 1-9 reference JVLmock_PortTrader, which Jotunn resolves to this prefab.
+    // Ports 1-8 reference JVLmock_PortTrader, which Jotunn resolves to this prefab.
     private static void AddPortTrader()
     {
         GameObject haldor = JotunnPrefabManager.Instance.GetPrefab("Haldor");
