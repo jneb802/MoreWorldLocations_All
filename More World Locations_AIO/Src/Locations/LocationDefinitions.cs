@@ -229,6 +229,10 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "MWL_CoreChamber1", Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 14, InteriorRadius = 29, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
 
+        new() { Name = "MWL_CopperCave1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_CopperCave1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "MWL_CopperCave1", Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 14, InteriorRadius = 23, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_ForestHouse2", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestHouse2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Group = "House_small", Priotized = true, RandomRotation = false, ExteriorRadius = 10, ClearArea = true, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 2f, MinAltitude = 10, MinDistance = LocationRings.Ring4.MinDistance, MaxDistance = LocationRings.Ring5.MaxDistance } },
 
