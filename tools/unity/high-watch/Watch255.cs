@@ -130,30 +130,15 @@ public static partial class Watch255
         g.transform.rotation = Quaternion.Euler(0, 0, -lean) * Quaternion.Euler(0, yaw, 0);
         g.transform.localScale = V(width, height, depth);
     }
-    // Place the top against the underside of the route. Test the vertices in world space.
-    static void Shelf(float x, float z, float w, float h, float d, float lean, float cap, float yaw = 0)
+    static void Cliff(int kind, float x, float y, float z, float width, float height, float depth, float lean,
+                      float yaw, float pitch = 0)
     {
-        GameObject g = P("rock_mistlands1", x, 0, z);
+        GameObject g = P("cliff_mistlands" + kind, x, y, z);
         if (!Sync(g))
-            throw new Exception();
-        g.transform.localScale = V(w, h, d);
-        g.transform.rotation = Quaternion.Euler(0, 0, -lean) * Quaternion.Euler(0, yaw, 0);
-        MeshCollider c = g.GetComponentInChildren<MeshCollider>();
-        float y = cap + 20;
-        foreach (Vector3 vertex in c.sharedMesh.vertices)
-        {
-            Vector3 v = c.transform.TransformPoint(vertex);
-            float ceiling = cap;
-            if (v.z < -5.72f)
-                ceiling = Mathf.Min(ceiling, Mathf.Clamp((v.x + 14) * .5f, 0, 12) - .45f);
-            if (v.z < -1.72f)
-                ceiling = Mathf.Min(ceiling, Mathf.Clamp(17 - v.x * .5f, 12, 17) - .45f);
-            if (v.x < 8)
-                ceiling = Mathf.Min(ceiling, Mathf.Max(17, 17 + v.x * .5f) - .35f);
-            y = Mathf.Min(y, ceiling - v.y);
-        }
-        g.transform.position += Vector3.up * y;
-        log.WriteLine("shelf " + g.transform.position + " top " + B(g).max.y);
+            throw new Exception("cliff scale");
+        g.transform.rotation =
+            Quaternion.Euler(pitch, 0, 0) * Quaternion.Euler(0, 0, -lean) * Quaternion.Euler(0, yaw, 0);
+        g.transform.localScale = V(width, height, depth);
     }
     static void Mass(int version)
     {
@@ -166,50 +151,15 @@ public static partial class Watch255
         }
         if (version == 4)
         {
-            // A deep, continuous foot, with smaller blades on the exposed face.
-            GameObject core = P("cliff_mistlands2", 9, 10.7f, 5, 0, 0, -13);
-            if (!Sync(core))
-                throw new Exception();
-            core.transform.localScale = V(.62f, .91f, .44f);
-            Shelf(13, 1, 2.8f, 5, 1.1f, 12, 20.65f, 180);
-            Shelf(14, -.65f, 2.38f, 3, .67f, 9, 20.5f, 180);
-            // A stone lip above the switchback. Its underside must clear the landing.
-            GameObject lip = P("rock_mistlands1", 14, 19.1f, -.86f, 180, 0, -6);
-            if (!Sync(lip))
-                throw new Exception();
-            lip.transform.localScale = V(2.28f, 1.34f, .89f);
-            Shelf(11, -.57f, 1.6f, 2.5f, .68f, 8, 20.55f);
-            Shelf(-2.6f, -2, 1.14f, 2, .72f, 7, 16.6f);
-            Shelf(13, -4, 1.8f, 3.5f, .85f, 8, 11.8f, 180);
-            Rock(11, 1, -4, 3.5f, 4, 2.6f, 19);
-            Shelf(13, 4, 2.9f, 4, 1, 8, 20.45f);
-            Shelf(-2, -1, 1.45f, 4, .91f, 10, 16.85f, 180);
-            Shelf(-2, 0, 1.6f, 4, .91f, 10, 16.88f);
-            Shelf(4, 1, 1.8f, 4, .8f, 22, 19.6f);
-            Shelf(10, -5, 2.5f, 4, .95f, 18, 11.8f);
-            Shelf(4, -5.6f, 2.3f, 3, .88f, 22, 9);
-            Shelf(-3, -5, 2.2f, 2.6f, .9f, 23, 6);
-            Shelf(-9, -5, 1.7f, 2, .74f, 22, 3);
-            Rock(7, 3, 3, 6, 6.55f, 5, 22);
-            Rock(10, 3, 2, 5, 6.45f, 4, 15, 180);
-            Rock(-3, 2, 2, 5, 5.45f, 4.5f, 14);
-            Rock(-6, 0, 0, 4, 4, 5, 29);
-            // Close the cavities below the return stair without lifting its tread.
-            Rock(3.7f, 7.55f, -2.14f, 7, 3.6f, 3.56f, 180);
-            // No crawl space beneath the platform, or between the return and the upper ledge.
-            Rock(11.5f, 8.3f, -4.12f, 4.6f, 2.84f, 2.12f, 180);
-            Rock(12.25f, 8.25f, -5.95f, 3.1f, 2.72f, 2.05f, 180);
-            Rock(6.2f, 7.95f, -4.48f, 2.9f, 2.99f, 1.64f, 180);
-            Rock(1.56f, 13.18f, -.39f, 2.7f, 2.86f, 1.7f, 180);
-            Rock(11.4f, 13, -.31f, 3.9f, 5.2f, 1.74f, 180);
-            Rock(7.2f, 9.26f, -3.04f, 2.47f, 2.47f, 1.84f, 180);
-            Rock(4.5f, 12.4f, 1.7f, 6.5f, 3.5f, 3.35f, 180);
-            Rock(4.2f, 11, -1.05f, 5.2f, 2.5f, 1.45f, 180);
-            Rock(-9, -1, -2, 3, 2.2f, 3.8f, 33);
-            Rock(-4, 1, -2, 3, 3.4f, 3.8f, 29);
-            Rock(8, 0, -3, 3.6f, 3.85f, 2.9f, 21);
-            Rock(1.5f, 3, 3, 3.55f, 5.15f, 3.5f, 14);
-            Rock(-2, 3, 0, 3, 5, 3, 4, 180);
+            // Two shoulders carry the summit. Three blades follow the climb. Two smaller rocks close
+            // the recess under the return stair and carry the edge of the tree ledge.
+            Cliff(2, 13.56f, 12.26f, 6.72f, .66f, .96f, .96f, 16, 180, -13);
+            Cliff(2, 11.7f, 13.11f, 4.12f, .68f, .92f, .92f, 16, 0);
+            Cliff(2, -6.91f, 9.03f, -.49f, .425f, .72f, .72f, 17, 180, -20);
+            Cliff(2, 6.6f, 4.95f, -1.10f, .66f, .43f, .43f, 24, 180);
+            Cliff(1, -2.8f, -6.25f, -.86f, .84f, .55f, .55f, 19, 180);
+            Rock(-7.38f, 13.63f, .22f, 1.41f, 1.06f, 1.96f, 180);
+            Rock(-2.85f, 10.94f, -1.63f, 1.66f, 1.92f, 2.38f, 180);
         }
         if (version == 3)
         {
@@ -231,18 +181,18 @@ public static partial class Watch255
         m.m_smoothPower = 2;
         for (int x = -21; x < -14; x += 2)
             P("wood_floor", x, 0, -7);
-        for (int i = 0; i < 12; i++)
+        for (int i = 0; i < 10; i++)
             Stair("wood_stair", -13 + i * 2, i, -7, 90);
         for (int z = -7; z <= -3; z += 2)
-            foreach (int x in new[] { 11, 13 })
-                P("wood_floor", x, 12, z);
+            foreach (int x in new[] { 7, 9 })
+                P("wood_floor", x, 10, z);
         for (int i = 0; i < 5; i++)
-            Stair("wood_stair", 9 - i * 2, 12 + i, -3, 270);
+            Stair("wood_stair", 5 - i * 2, 10 + i, -3, 270);
         for (int z = -3; z <= 1; z += 2)
-            foreach (int x in new[] { -1, -3 })
-                P("blackmarble_floor", x, 16.5f, z);
-        for (int i = 0; i < 4; i++)
-            Stair("blackmarble_stair", 1 + i * 2, 17 + i, 1, 90);
+            foreach (int x in new[] { -5, -7 })
+                P("blackmarble_floor", x, 14.5f, z);
+        for (int i = 0; i < 6; i++)
+            Stair("blackmarble_stair", -3 + i * 2, 15 + i, 1, 90);
     }
     static void Tower()
     {
@@ -308,37 +258,33 @@ public static partial class Watch255
                                                         QueryTriggerInteraction.Ignore))
                 if (h.collider.GetComponentInParent<Destructible>())
                     foot = Mathf.Max(foot, h.point.y - .15f);
-            for (float top = y; top > foot; top -= 4)
-                P("wood_pole_log_4", x, top - 2, z);
+            for (float top = y; top > foot; top -= 2)
+                P("wood_pole2", x, top - 1, z);
         }
         void Bent(float x, float y, float z)
         {
             P("wood_beam", x, y - .2f, z, 90);
             Post(x, y - .3f, z);
         }
-        for (int i = 2; i <= 12; i += 2)
+        for (int i = 2; i <= 10; i += 2)
             Bent(-14 + 2 * i, i, -7);
-        foreach (int z in new[] { -7, -3 })
+        Bent(9, 10, -5);
+        Bent(9, 10, -3);
+        P("wood_beam", 9, 9.78f, -7, 90);
+        foreach (int x in new[] { 7, 9 })
         {
-            Bent(13, 12, z);
-            if (z == -7)
-            {
-                // The outside brace joins the front beam to the rock below the lantern.
-                P("wood_beam", 13, 11.78f, -7.82f);
-                P("wood_beam_45", 13, 10.78f, -7.82f);
-            }
-            else
-                P("wood_beam_45", 12, 10.74f, z, 180);
+            P("wood_beam_45", x, 8.78f, -6.82f, 90);
+            P("wood_beam_45", x, 6.78f, -4.82f, 90);
         }
-        foreach (int x in new[] { -6, -2, 2, 6 })
+        foreach (int x in new[] { -6, -2, 2 })
             P("wood_beam_45", x + 1, (x + 14) / 2f - .38f, -7);
-        foreach (int x in new[] { 2, 6, 10 })
-            Bent(x, 12 + (10 - x) / 2, -3);
-        for (int i = 0; i < 4; i++)
+        foreach (int x in new[] { -2, 2, 6 })
+            Bent(x, 10 + (6 - x) / 2, -3);
+        for (int i = 0; i < 6; i++)
         {
-            float x = 1 + 2 * i;
-            P("blackmarble_floor", x, 16.5f + i, 1);
-            for (float y = 15 + i; y >= 14; y -= 2)
+            float x = -3 + 2 * i;
+            P("blackmarble_floor", x, 14.5f + i, 1);
+            for (float y = 13 + i; y >= 10; y -= 2)
                 P("blackmarble_2x2x2", x, y, 1);
         }
         for (int i = 0; i < 8; i++)
@@ -357,44 +303,66 @@ public static partial class Watch255
             P("wood_pole", x, y + 2.5f, z);
             P("dvergrprops_lantern", x, y + 2.6f, z, x < 0 ? 90 : 0);
         }
-        Lamp(13.6f, 12, -7.55f);
-        Lamp(-3.55f, 17, -1.28f);
-        P("dvergrprops_lantern", -14, 2.68f, -6.03f);
-        P("YggaShoot_small1", -3.24f, 17, .82f, 62, 0, -9, 1.54f);
+        Lamp(9.45f, 10, -7.55f);
+        Lamp(-6.54f, 15, -2.36f);
+        P("dvergrprops_lantern", -14, 2.17f, -5.78f);
+        P("vines", -7.52f, 14.98f, -.54f, 0, 90);
+        P("vines", -7.52f, 14.98f, 1.28f, 0, 90);
+        P("vines", -8.02f, 14.64f, .8f, 90);
+        P("YggaShoot1", -7.48f, 15, .96f, 123, 0, 8, .237f);
         foreach (int s in new[] { -1, 1 })
         {
-            P("blackmarble_2x2x2", -2 + s, 15, -3);
-            P("blackmarble_2x2x2", -2 + s, 13, -3);
+
+            P("vines", -6 + s, 14.38f, -4.05f);
             P("piece_banner02", 8.84f, 24.85f, 1 + s * 3.21f, 45 * s);
         }
+    }
+    static Quaternion Facing => Quaternion.Euler(0, -24, 0);
+    static Vector3 TowerPoint(Vector3 p)
+    {
+        Vector3 hinge = V(8, 21, 1);
+        return hinge + Facing * (p - hinge);
     }
     static void Garrison()
     {
         // Use one room and leave a clear lane through the centre.
-        P("dverger_guardstone", 15.35f, 21, 2.65f);
+        P("dverger_guardstone", 15.24f, 20.82f, 2.8f);
         P("dvergrprops_crate", 16.05f, 21, -.15f, 6);
         P("dvergrprops_crate", 15.95f, 21, -1.31f, -5);
         P("Spawner_DvergerRandom", 10.7f, 21.05f, 2.55f, -90);
         P("Spawner_DvergerRandom", 12.5f, 21.05f, -1.3f, -90);
         P("Spawner_DvergerMage", 13.25f, 21.05f, 3.15f, -90);
+        foreach (Transform t in bp)
+        {
+            Vector3 v = t.position;
+            if (v.x < 7.8f || v.y < 19 || t.name.Contains("mistlands") || t.name.EndsWith("_stair"))
+                continue;
+            t.position = TowerPoint(v);
+            t.rotation = Facing * t.rotation;
+        }
+
+        P("blackmarble_1x1", 8.39f, 20.49f, .57f);
         // Open shelter on the north edge of the walk.
         foreach (int x in new[] { -17, -15 })
         {
             P("wood_floor", x, 0, -5);
-            P("wood_floor", x, 3, -5);
-            P("dvergrprops_barrel", x, .095f, -5, 15 * x);
+            P("wood_floor", x, 2.35f, -5);
+            if (x == -17)
+                P("barrell", x, .69f, -5);
+            else
+                P("dvergrprops_crate", x, .1f, -5);
         }
         foreach (int x in new[] { -18, -14 })
         {
             foreach (float z in new[] { -5.85f, -4f })
             {
                 P("wood_pole2", x, 1, z);
-                P("wood_pole", x, 2.5f, z);
+                P("wood_pole", x, 1.84f, z);
             }
-            P("wood_beam", x, 2.85f, -5, 90);
+            P("wood_beam", x, 2.22f, -5, 90);
         }
         foreach (int x in new[] { -17, -15 })
-            P("wood_beam", x, 2.85f, -6);
+            P("wood_beam", x, 2.22f, -6);
     }
     static void CheckObjects()
     {
@@ -407,7 +375,7 @@ public static partial class Watch255
                 float r = new SerializedObject(t.GetComponent("StaticPhysics"))
                               .FindProperty("m_fallCheckRadius")
                               .floatValue;
-                Vector3 high = t.position + Vector3.up * 40;
+                Vector3 high = t.position + Vector3.up * .6f;
                 RaycastHit[] hits = r > 0 ? Physics.SphereCastAll(high, r, Vector3.down, 80, solidMask, ignore)
                                           : Physics.RaycastAll(high, Vector3.down, 80, solidMask, ignore);
                 RaycastHit below =

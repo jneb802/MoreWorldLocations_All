@@ -7,9 +7,9 @@ public static partial class Watch255
     // Sample a swept player in both directions on the intended line, independently of the grid search.
     static void Line(float offset)
     {
-        Vector3[] points = { V(-23, 0, -7), V(-14, 0, -7), V(10, 12, -7), V(11, 12, -7),
-                             V(11, 12, -3), V(10, 12, -3), V(0, 17, -3),  V(-1, 17, -3),
-                             V(-1, 17, 1),  V(0, 17, 1),   V(8, 21, 1),   V(14, 21, 1) };
+        Vector3[] points = { V(-23, 0, -7), V(-14, 0, -7), V(6, 10, -7),  V(7, 10, -7),
+                             V(7, 10, -3),  V(6, 10, -3),  V(-4, 15, -3), V(-5, 15, -3),
+                             V(-5, 15, 1),  V(-4, 15, 1),  V(8, 21, 1),   TowerPoint(V(13, 21, 1)) };
         // Offset straight runs laterally. Keep each toe and crest at the measured x.
         for (int i = 0; i < points.Length; i++)
             points[i] += V(i == 3 || i == 4 || i == 7 || i == 8 ? offset : 0, 0, offset);
@@ -83,15 +83,16 @@ public static partial class Watch255
                     }
                 }
                 Transform[] pieces = Pieces();
-                foreach (Transform t in pieces.Where(t => t.name.EndsWith("wood_pole_log_4")))
+                foreach (Transform t in pieces.Where(t => t.name.EndsWith("wood_pole2") && t.position.y < 14 &&
+                                                          t.position.x >= -11 && t.position.x < 9.2f))
                 {
                     Vector3 p = t.position;
-                    if (pieces.Any(u => u.name == t.name && (u.position - p + Vector3.up * 4).sqrMagnitude < .001f))
+                    if (pieces.Any(u => u.name == t.name && (u.position - p + Vector3.up * 2).sqrMagnitude < .001f))
                         continue;
                     posts++;
-                    if (p.y - 2 > Gy(p.x, p.z) + .01f &&
+                    if (p.y - 1 > Gy(p.x, p.z) + .01f &&
                         !stone.Any(c =>
-                                       c.Raycast(new Ray(p + Vector3.up * 2, Vector3.down), out RaycastHit h, 4.01f)))
+                                       c.Raycast(new Ray(p + Vector3.up * 2, Vector3.down), out RaycastHit h, 3.01f)))
                     {
                         gaps++;
                         log.WriteLine($"post gap {p}");

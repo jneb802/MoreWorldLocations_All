@@ -95,7 +95,7 @@ public static partial class Watch255
         heightPx = 1400;
         cam.targetTexture =
             new RenderTexture(width, heightPx, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-        Shot(label, V(-60, 7.4f, -42), V(-3.4f, 12.6f, -2), 27);
+        Shot(label, V(-61, 5, -44), V(-3.05f, 11.95f, -2.6f), 26.5f);
         scene.Find("preview player").gameObject.SetActive(false);
         width = 1280;
         heightPx = 720;
@@ -105,7 +105,7 @@ public static partial class Watch255
         Shot(label + "-side", V(0, 14, -46), V(0, 14, 0), 44);
         Shot(label + "-above", V(0, 50, 0), Vector3.zero, 60, 15);
         Shot(label + "-down", V(8, 22.7f, 1), V(1, 13, -3), 75);
-        Shot(label + "-room", V(9, 22.7f, 1), V(16, 23, 1), 80);
+        Shot(label + "-room", TowerPoint(V(9, 22.7f, 1)), TowerPoint(V(16, 23, 1)), 80);
         U.DestroyImmediate(scene.gameObject);
         U.DestroyImmediate(cam.gameObject);
         U.DestroyImmediate(sun.gameObject);

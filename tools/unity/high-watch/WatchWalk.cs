@@ -253,8 +253,8 @@ public static partial class Watch255
 
         log.WriteLine(
             $"CHECK {label} exit {exit.p-origin} grid {cell} total {all.Count} inside {all.Count(f=>f.inside)} strict {all.Count(f=>f.strict)} bad {bad.Count}");
-        foreach (Vector3 target in new[] { V(-14, 0, -7), V(11, 12, -7), V(11, 12, -3), V(-1, 17, -3), V(-1, 17, 1),
-                                           V(8, 21, 1), V(13, 21, 1) })
+        foreach (Vector3 target in new[] { V(-14, 0, -7), V(7, 10, -7), V(7, 10, -3), V(-5, 15, -3), V(-5, 15, 1),
+                                           V(8, 21, 1), TowerPoint(V(13, 21, 1)) })
         {
             Foot at = all.OrderBy(t => (t.p - target).sqrMagnitude).First();
             float step = 0;
