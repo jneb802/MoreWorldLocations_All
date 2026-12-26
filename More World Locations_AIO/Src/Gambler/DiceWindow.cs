@@ -271,6 +271,17 @@ internal sealed partial class DiceWindow : MonoBehaviour
     }
 }
 
+[HarmonyPatch(typeof(KeyHints), nameof(KeyHints.UpdateHints))]
+internal static class DiceKeyHints
+{
+    private static bool Prefix(KeyHints __instance)
+    {
+        if (!DiceWindow.Visible) return true;
+        __instance.DisableAll();
+        return false;
+    }
+}
+
 [HarmonyPatch(typeof(PlayerController), "TakeInput")]
 internal static class DiceControls
 {
