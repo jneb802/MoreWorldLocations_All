@@ -607,6 +607,11 @@ public static class LocationDefinitions
         new() { Name = "MWL_DvergrRockHut1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrRockHut1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Mist4", MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Everything } },
 
+        new() { Name = "MWL_HighWatch1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_HighWatch1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 28, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 10f, MinAltitude = 8f,
+                MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_MistFort2", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistFort2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 8, ClearArea = true, RandomRotation = false, Group = "Mist3", MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 15f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Everything } },
 
