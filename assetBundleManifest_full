@@ -972,3 +972,6 @@ asset locations:
 - asset ID: 70ce594370ce594370ce594370ce5943
   bundle: mwl_corechamber1
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_CoreChamber1.prefab
+- asset ID: c64ded18c64ded18c64ded18c64ded18
+  bundle: mwl_flinthollow1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_FlintHollow1.prefab

@@ -139,6 +139,25 @@ public class LocationCustomPrefabs
         rs.m_locationName = "";
     }
 
+    // Copies without StaticPhysics. In an interior there is no terrain, so StaticPhysics would let these objects fall down to the ground of the world.
+    // Everything else stays vanilla: they can be picked or chopped, and the plants and the flint grow back.
+    public static void AddFlintHollowPrefabs()
+    {
+        foreach (string vanillaName in new[] { "Pickable_Flint", "Pickable_Mushroom", "Pickable_Dandelion", "Beech_Stub" })
+        {
+            GameObject copy = PrefabManager.Instance.CreateClonedPrefab("MWL_" + vanillaName, vanillaName);
+            if (copy == null)
+            {
+                Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_" + vanillaName);
+                continue;
+            }
+
+            if (copy.TryGetComponent(out StaticPhysics physics))
+                Object.DestroyImmediate(physics);
+            PrefabManager.Instance.AddPrefab(new CustomPrefab(copy, false));
+        }
+    }
+
     public static void AddPortRunestonePrefabs()
     {
         AddRunestone("MWL_Port1_Runestone1", "$mwl_port1_runestone", "$mwl_port1_runestone_text");
