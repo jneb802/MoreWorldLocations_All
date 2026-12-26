@@ -115,6 +115,19 @@ public class LocationCustomPrefabs
 
     public static void AddInteriorCopies()
     {
+        // Use the standing brazier's warmth radius. Its PlayerBase area would block the cave spawners.
+        GameObject brazier = PrefabManager.Instance.CreateClonedPrefab("MWL_MountainKit_brazier", "MountainKit_brazier");
+        SphereCollider? warmth = brazier?.transform.Find("_enabled_high/FireWarmth")?.GetComponent<SphereCollider>();
+        if (warmth != null && warmth.isTrigger && warmth.GetComponent<EffectArea>() != null)
+        {
+            warmth.radius = 5f;
+            PrefabManager.Instance.AddPrefab(new CustomPrefab(brazier, false));
+        }
+        else
+        {
+            Debug.LogWarning("LocationCustomPrefabs: Missing heat trigger on MWL_MountainKit_brazier");
+        }
+
         foreach (string vanillaName in InteriorCopies)
         {
             GameObject copy = PrefabManager.Instance.CreateClonedPrefab("MWL_" + vanillaName, vanillaName);
