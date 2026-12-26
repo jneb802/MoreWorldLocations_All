@@ -729,6 +729,9 @@ asset locations:
 - asset ID: d06f01a0d06f01a0d06f01a0d06f01a0
   bundle: mwl_mistfort2
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistFort2.prefab
+- asset ID: 70f65cf870f65cf870f65cf870f65cf8
+  bundle: mwl_highwatch1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_HighWatch1.prefab
 - asset ID: d2c0291fd2c0291fd2c0291fd2c0291f
   bundle: mwl_guckpit1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab
