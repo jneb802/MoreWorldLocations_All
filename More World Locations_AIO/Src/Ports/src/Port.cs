@@ -302,7 +302,8 @@ public class Port : MonoBehaviour, Interactable, Hoverable
     public bool SendShipment(PortInfo selectedPort)
     {
         if (!CanModifyContainers()) return false;
-        if (!m_containers.HasItems())
+        TempContainer[] cargo = m_containers.Placements.Where(temp => temp.HasItems).ToArray();
+        if (cargo.Length == 0)
         {
             if (m_currentHumanoid != null) m_currentHumanoid.Message(MessageHud.MessageType.Center, LocalKeys.FailedToSend);
             return false;
@@ -310,12 +311,11 @@ public class Port : MonoBehaviour, Interactable, Hoverable
         // construct a new shipment
         float distance = global::Utils.DistanceXZ(transform.position, selectedPort.position);
         Shipment shipment = new Shipment(m_portID, selectedPort.portID, distance);
-        Container[] containers = m_containers.GetSpawnedContainers();
-        // add items from containers
-        shipment.Items.Add(containers);
+        // Only items carry chest IDs. Keep empty chests at the origin.
+        foreach (TempContainer temp in cargo) shipment.Items.Add(temp.SpawnedContainer!);
         // send shipment to server to manage
         shipment.SendToServer();
-        DestroyContainers();
+        foreach (TempContainer temp in cargo) temp.Destroy();
         m_tempItems.Clear();
         m_view.GetZDO().Set(PortVars.Items, ""); // make sure to tell ZDO that there are no items
         SetHasOpenDelivery(false);
@@ -399,26 +399,9 @@ public class Port : MonoBehaviour, Interactable, Hoverable
             return containers.ToArray();
         }
 
-        public bool HasItems()
-        {
-            foreach (var container in GetSpawnedContainers())
-            {
-                if (container.GetInventory().HasItems()) return true;
-            }
+        public bool HasItems() => Placements.Any(temp => temp.HasItems);
 
-            return false;
-        }
-
-        public int GetCost()
-        {
-            List<Manifest> manifests = new();
-            foreach (var temp in Placements)
-            {
-                if (temp.manifest == null) continue;
-                manifests.Add(temp.manifest);
-            }
-            return manifests.Sum(i => i.CostToShip);
-        }
+        public int GetCost() => Placements.Where(temp => temp.HasItems).Sum(temp => temp.manifest?.CostToShip ?? 0);
 
         public List<Manifest> GetManifests()
         {
@@ -443,6 +426,7 @@ public class Port : MonoBehaviour, Interactable, Hoverable
         public Manifest? manifest;
         public bool IsSpawned => !string.IsNullOrEmpty(port.m_view.GetZDO().GetString(slotKey));
         public Container? SpawnedContainer;
+        public bool HasItems => SpawnedContainer != null && SpawnedContainer.GetInventory().HasItems();
 
         public TempContainer(Port port, Transform transform, int slot)
         {
