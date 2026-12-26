@@ -12,6 +12,15 @@ internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
     internal static void Attach(Location location)
     {
         Transform room = location.m_interiorTransform;
+        Transform gold = room.Find("RazkGold");
+        if (gold)
+        {
+            // Warm the hoard without changing Valheim's shared coin materials.
+            MaterialPropertyBlock tint = new MaterialPropertyBlock();
+            tint.SetColor("_Color", new Color(1f, 0.69f, 0.21f));
+            foreach (MeshRenderer pile in gold.GetComponentsInChildren<MeshRenderer>())
+                pile.SetPropertyBlock(tint);
+        }
         ProtectedLocationPeacefulArea.AddPeacefulArea(room.gameObject,
             new LocationConfig { ExteriorRadius = location.m_interiorRadius });
         Transform model = room.Find("MWL_Razk");
