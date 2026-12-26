@@ -84,6 +84,10 @@ foreach(float x in new[]{0f,2f,6f,8f})P("blackmarble_2x1x1",x,-6,8.5f);
 foreach(float x in new[]{-1f,1f,6f,8f}){P("blackmarble_floor",x,-6,10);P("blackmarble_floor",x,-6,12);}
 foreach(float x in new[]{2.5f,9.5f}){P("blackmarble_2x1x1",x,-6,10,90);P("blackmarble_2x1x1",x,-6,12,90);}
 Stair("blackmarble_stair",1,-6.5f,7,0);Stair("blackmarble_stair",7,-6.5f,7,0);}
+// The west lamp stands on marble and survives loss of the wooden walkway.
+static bool OnWalkway(Transform t) =>
+    t.name.Contains("wood_") || t.name.Contains("dvergr_pole") ||
+    (t.name == "JVLmock_dverger_demister" && t.localPosition.x > OX);
 static void Walkway(){P("dvergrprops_wood_floor",9,-.13f,7);foreach(float z in new[]{1f,3f,5f}){
  float y=-3+(z-1)/2;
  Stair("dvergrprops_wood_stair",9,y,z,0);
@@ -94,7 +98,11 @@ static void Walkway(){P("dvergrprops_wood_floor",9,-.13f,7);foreach(float z in n
 for(float z=-7;z<=-1;z+=2){P("dvergrprops_wood_floor",9,-3.13f,z);P("wood_beam",8.15f,-3.42f,z,90);}
 foreach(float z in new[]{-7.6f,-4f}){P("piece_dvergr_pole",8.15f,-3.2f,z);P("piece_dvergr_pole",8.15f,-5.2f,z);}
 for(int c=0;c<3;c++)P("piece_dvergr_pole",8.15f,-.25f-2*c,6.1f);P("wood_beam",8.15f,-.42f,7,90);
-S("piece_groundtorch_mist",8.3f,-.02f,6.5f);S("piece_groundtorch_mist",8.35f,-3.02f,-3.4f);}
+// Excavation lamps clear mist without the player torch's spawn exclusion.
+S("dverger_demister",8.3f,-.02f,6.5f);
+S("dverger_demister",8.35f,-3.02f,-3.4f);
+// The two east lamps cannot reach the west terrace.
+S("dverger_demister",-9,-4.02f,-1);}
 static void Dress(){
 P("giant_sword1",-4.15f,FLOOR+3.2f*.7f,2.1f,8,22,14,.7f);
 S("TreasureChest_dvergrtown",.4f,-5.5f,11.2f,180);S("dvergrprops_barrel",2.2f,-5.5f,11.1f,180);S("dvergrprops_crate",-1.4f,-5.5f,11.3f,8);S("dvergrprops_crate",-1.45f,-4.48f,11.32f,-14);

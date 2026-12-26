@@ -23,7 +23,7 @@ public static partial class Rust254
             Transform[] pieces = Pieces();
             foreach (Transform t in pieces.Where(t => t.name == "JVLmock_giant_sword1"))
                 t.gameObject.SetActive(false);
-            Transform[] wood = pieces.Where(t => t.name.Contains("wood_") || t.name.Contains("dvergr_pole") || t.name.Contains("groundtorch")).ToArray();
+            Transform[] wood = pieces.Where(OnWalkway).ToArray();
             foreach (Transform t in wood) t.gameObject.SetActive(false);
             Scan("mined-stone-only", .12f);
             foreach (Transform t in wood) t.gameObject.SetActive(true);
