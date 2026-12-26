@@ -635,6 +635,11 @@ public static class LocationDefinitions
                 ExteriorRadius = 22, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
                 MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
 
+        new() { Name = "MWL_SapCleft1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_SapCleft1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 30, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 10f, MinAltitude = 12f,
+                MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_MistHut1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 15, ClearArea = true, RandomRotation = false, Group = "Mist3", MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 15f, MinAltitude = 5f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Everything } },
 
