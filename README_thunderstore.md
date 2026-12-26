@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 222 locations across all biomes. These include 219 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 216 locations across all biomes. These include 213 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 219 custom locations across all biomes.
+- Adds 213 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -22,7 +22,7 @@ More World Locations adds 222 locations across all biomes. These include 219 cus
 The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports.
 
 <details>
-  <summary>Meadows (38 locations)</summary>
+  <summary>Meadows (33 locations)</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
@@ -40,7 +40,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Mountains (26 locations)</summary>
+  <summary>Mountains (25 locations)</summary>
 
   ![Mountains Pack 1](https://i.imgur.com/BvdATdc.png)
 
@@ -66,6 +66,8 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 ## Shipping Ports
 Shipping Ports are special coastal locations that introduce an item logistics system to Valheim. Eight port locations spawn along the coasts of the Meadows, Black Forest, Swamp, Plains, Mistlands, Ashlands and Deep North.
+
+The protection bubble extends 19 m from the center of Port 7 and about 20 m from the center of Port 8.
 
 **Discovering Ports:** Each port is staffed by an NPC dockmaster. You must interact with the NPC to discover the port and add it to your network. Only discovered ports can be used as shipping destinations.
 
@@ -300,17 +302,12 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 
 | Location               | Creator     |
 |------------------------|-------------|
-| MWL_Well1 | Sykares |
-| MWL_HomesteadRuins1 | Sykares |
 | MWL_CrownTower1 | Sykares |
 | MWL_TrailShelter1 | Sykares |
 | MWL_TrailShelter2 | Sykares |
 | MWL_TrailShelter3 | Sykares |
 | MWL_TrailShelter4 | Sykares |
 | MWL_TrailShelter5 | Sykares |
-| MWL_TrailShelter6 | Sykares |
-| MWL_TimberHouse1 | Sykares |
-| MWL_TimberHouseRuins1 | Sykares |
 | MWL_TimberHouseRuins2 | Sykares |
 | MWL_Ruins1 | H1lli               |
 | MWL_Ruins2 | H1lli               |
@@ -445,7 +442,6 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_StonebackWatch1 | |
 | MWL_LastFerry1 | |
 | MWL_CrystalCave2 | |
-| MWL_EggThievesPerch1 | |
 | MWL_DvergrHouseWood1 | Hilli |
 | MWL_DvergrRockHut1 | |
 | MWL_DvergrHouseWood2 | Hilli |
