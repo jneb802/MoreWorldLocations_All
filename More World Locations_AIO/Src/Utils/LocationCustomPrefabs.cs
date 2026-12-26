@@ -111,7 +111,7 @@ public class LocationCustomPrefabs
     // Vanilla objects that StaticPhysics would move out of an interior: it looks for the terrain, and an interior has none.
     // Each name gets a copy "MWL_<name>" that stays in place. A location uses the mock JVLmock_MWL_<name>.
     private static readonly string[] InteriorCopies = { "Pickable_Flint", "Pickable_Mushroom", "Pickable_Dandelion", "Beech_Stub",
-        "MineRock_Tin", "Pickable_Tin", "Pickable_Thistle" };
+        "MineRock_Tin", "Pickable_Tin", "Pickable_Thistle", "Pickable_Mushroom_Magecap" };
 
     public static void AddInteriorCopies()
     {

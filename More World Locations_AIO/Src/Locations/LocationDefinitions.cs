@@ -584,6 +584,10 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Mistlands =
     {
+        new() { Name = "MWL_SkullDig1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_SkullDig1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Group = "MWL_SkullDig1", Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 16, InteriorRadius = 27, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_DvergrRockHut1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_DvergrRockHut1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Mist4", MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Everything } },
 
