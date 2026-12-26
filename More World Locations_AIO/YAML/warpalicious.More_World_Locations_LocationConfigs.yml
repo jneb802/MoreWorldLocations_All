@@ -7,6 +7,7 @@ version: 1
 
 Meadows:
   MWL_StagSpring1: 5
+  MWL_FlintHollow1: 5
   MWL_TrailShelter1: 18
   MWL_TrailShelter3: 18
   MWL_StoneShrine2: 15
@@ -41,6 +42,8 @@ Meadows:
 
 BlackForest:
   MWL_CoreChamber1: 5
+  MWL_TinGrotto1: 5
+  MWL_CopperCave1: 5
   MWL_TrailShelter4: 25
   MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
@@ -90,6 +93,7 @@ BlackForest:
 Swamp:
   MWL_IronmouthCrypt1: 5
   MWL_WraithCrossing1: 5
+  MWL_ScrapRuin1: 5
   MWL_TrailShelter2: 15
   MWL_TrailShelter5: 15
   MWL_StoneBeacon1: 15
@@ -127,6 +131,7 @@ Swamp:
   MWL_TreeTowers1: 20
 
 Mountains:
+  MWL_SilverFork1: 5
   MWL_MountainsAedicule1: 15
   MWL_MountainCultShrine1: 15
   MWL_MountainDvergrShrine1: 15
@@ -182,6 +187,7 @@ Plains:
   MWL_RockGarden1: 15
 
 Mistlands:
+  MWL_SkullDig1: 5
   MWL_DvergrRockHut1: 10
   MWL_AncientShrine1: 15
   MWL_DvergrEitrSingularity1: 25
