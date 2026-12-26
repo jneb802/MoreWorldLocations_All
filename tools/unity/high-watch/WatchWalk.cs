@@ -228,7 +228,7 @@ public static partial class Watch255
                         if (rise > run * .78129f || f.floor - g.floor > .3001f && rise > .01f ||
                             (!f.stable && rise > .005f))
                             continue;
-                        if (mode == 0 && (rise < -.30f || g.floor - f.floor > .3001f))
+                        if (mode == 0 && (rise < -.30f || Mathf.Abs(g.floor - f.floor) > .3001f))
                             continue;
                         if (f.p.y < g.p.y ? Pass(f.p, g.p) : Pass(g.p, f.p))
                         {

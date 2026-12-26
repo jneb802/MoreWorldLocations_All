@@ -68,6 +68,9 @@ public static partial class Watch255
             {
                 Vector3 tilt = Quaternion.Euler(0, k * 45, 0) * Vector3.forward * Mathf.Tan(slope * Mathf.Deg2Rad);
                 Ground((x, z) => x * tilt.x + z * tilt.z, k % 2 * .47f, k % 3 * .41f - .41f);
+                Transform birch = Pieces().Single(t => t.name.EndsWith("Birch2_aut"));
+                Vector3 tree = birch.position;
+                log.WriteLine($"ROOT slope {slope} bearing {45*k} gap {tree.y-Gy(tree.x,tree.z):F3}");
                 int gaps = 0, open = 0, posts = 0;
                 // Scan through the centre of the foot from outside the rock at boot and eye height.
                 for (int i = 0; i < 128; i++)

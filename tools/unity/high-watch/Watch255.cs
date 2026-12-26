@@ -151,14 +151,18 @@ public static partial class Watch255
         }
         if (version == 4)
         {
-            // Two shoulders carry the summit. Three blades follow the climb. Two smaller rocks close
-            // the recess under the return stair and carry the edge of the tree ledge.
-            Cliff(2, 13.56f, 12.26f, 6.72f, .66f, .96f, .96f, 16, 180, -13);
+            // Two shoulders carry the summit. Three blades follow the climb. The inclined rock replaces
+            // the marble wall beneath the stair. The other stones fill seams and support the ledges.
+            Cliff(2, 14.23f, 12.12f, 6.45f, .72f, .96f, .96f, 20, 180, -21);
             Cliff(2, 11.7f, 13.11f, 4.12f, .68f, .92f, .92f, 16, 0);
-            Cliff(2, -6.91f, 9.03f, -.49f, .425f, .72f, .72f, 17, 180, -20);
-            Cliff(2, 6.6f, 4.95f, -1.10f, .66f, .43f, .43f, 24, 180);
+            Cliff(2, -7.03f, 10.01f, -.52f, .395f, .60f, .60f, 23, 180, -13);
+            Cliff(2, 6.3f, 4.95f, -1.16f, .63f, .43f, .43f, 29, 180);
             Cliff(1, -2.8f, -6.25f, -.86f, .84f, .55f, .55f, 19, 180);
-            Rock(-7.38f, 13.63f, .22f, 1.41f, 1.06f, 1.96f, 180);
+            Rock(2.3f, 15.26f, 1.15f, 7.95f, 2.17f, 1.68f, 153.435f);
+            Rock(1, 10.65f, 1.12f, 3.72f, 4.25f, 2.12f, 203);
+            Rock(13.56f, 15.84f, -.18f, 3.45f, 3.32f, 3.32f, 196);
+            Rock(-3.97f, 10.62f, 1.72f, 1.98f, 2.52f, 1.84f, 197);
+            Rock(-8.53f, 13.55f, -.1f, 2.03f, 1.22f, 2.47f, 191);
             Rock(-2.85f, 10.94f, -1.63f, 1.66f, 1.92f, 2.38f, 180);
         }
         if (version == 3)
@@ -179,6 +183,17 @@ public static partial class Watch255
         m.m_smooth = true;
         m.m_smoothRadius = 13;
         m.m_smoothPower = 2;
+        void Ledge(int x, float y, int z, float r, int order)
+        {
+            TerrainModifier patch = T(x, y, z, order);
+            patch.m_square = false;
+            patch.m_level = true;
+            patch.m_levelRadius = r;
+        }
+        Ledge(-8, 15.08f, 0, 1.46f, 1);
+        Ledge(-14, 2.55f, -2, 1.1f, 2);
+        Ledge(-13, 2.6f, -3, 1.1f, 3);
+        Ledge(-15, 2.52f, -2, 1.45f, 4);
         for (int x = -21; x < -14; x += 2)
             P("wood_floor", x, 0, -7);
         for (int i = 0; i < 10; i++)
@@ -284,8 +299,6 @@ public static partial class Watch255
         {
             float x = -3 + 2 * i;
             P("blackmarble_floor", x, 14.5f + i, 1);
-            for (float y = 13 + i; y >= 10; y -= 2)
-                P("blackmarble_2x2x2", x, y, 1);
         }
         for (int i = 0; i < 8; i++)
         {
@@ -309,7 +322,7 @@ public static partial class Watch255
         P("vines", -7.52f, 14.98f, -.54f, 0, 90);
         P("vines", -7.52f, 14.98f, 1.28f, 0, 90);
         P("vines", -8.02f, 14.64f, .8f, 90);
-        P("YggaShoot1", -7.48f, 15, .96f, 123, 0, 8, .237f);
+        P("Birch2_aut", -8, 15.08f, 0, 25, 0, 20, .286f);
         foreach (int s in new[] { -1, 1 })
         {
 
@@ -421,7 +434,7 @@ public static partial class Watch255
                 PrefabUtility.GetCorrespondingObjectFromOriginalSource(t.gameObject) != source)
                 log.WriteLine("reference mismatch " + t.name);
             if (t.localScale != source.transform.localScale &&
-                (!Sync(source) || !(t.name.Contains("mistlands") || t.name.Contains("Ygga"))))
+                (!Sync(source) || !(t.name.Contains("mistlands") || t.name.Contains("Birch"))))
                 throw new Exception("scale " + t.name);
             if (!t.GetComponent<ZNetView>())
                 log.WriteLine("no ZNetView " + t.name);
@@ -447,6 +460,7 @@ public static partial class Watch255
             Ground((x, z) => 0);
             Support();
             InitWalk();
+            CheckObjects();
             foreach (float d in new[] { 0, .3f, -.3f })
                 Line(d);
             Scan("flat", .12f);

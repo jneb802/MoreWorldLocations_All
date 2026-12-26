@@ -42,6 +42,44 @@ public static partial class Watch255
             U.DestroyImmediate(c);
     }
     static int width = 1280, heightPx = 720;
+    static void Grass(Transform scene)
+    {
+        GameObject a = AssetDatabase.LoadAssetAtPath<GameObject>(
+            "Assets/world/Props/ground_clutter/instanced_mistlands_grass_short.prefab");
+        SerializedObject so = new SerializedObject(a.GetComponent("InstanceRenderer"));
+        Mesh me = (Mesh)so.FindProperty("m_mesh").objectReferenceValue;
+        Material mat = (Material)so.FindProperty("m_material").objectReferenceValue;
+        List<CombineInstance> ci = new List<CombineInstance>();
+        System.Random r = new System.Random(4);
+        MeshCollider gc = ground.GetComponent<MeshCollider>();
+        for (int i = 0; i < 23500; i++)
+        {
+            float x = (float)r.NextDouble() * 68 - 34, z = (float)r.NextDouble() * 70 - 28;
+            if (z > 32)
+                z += (z - 32) * (float)r.NextDouble() * 3;
+            RaycastHit h;
+            if (!gc.Raycast(new Ray(V(x, 60, z), Vector3.down), out h, 200) || h.normal.y < .82f)
+                continue;
+            if (x >= -22 && x <= -14 && z >= -8 && z <= -4)
+                continue;
+            ci.Add(new CombineInstance {
+                mesh = me, transform = Matrix4x4.TRS(
+                               h.point,
+                               Quaternion.FromToRotation(Vector3.up, h.normal) *
+                                   Quaternion.Euler(0, 360 * (float)r.NextDouble(), 0),
+                               Vector3.one * (Mathf.PerlinNoise(x * .2f + 9, z * .2f) > .52f ? 1.32f : .83f))
+            });
+        }
+        Mesh c = new Mesh { indexFormat = IndexFormat.UInt32 };
+        c.CombineMeshes(ci.ToArray(), true, true);
+        GameObject g = new GameObject("preview grass");
+        g.transform.SetParent(scene, false);
+        g.AddComponent<MeshFilter>().sharedMesh = c;
+        MeshRenderer mr = g.AddComponent<MeshRenderer>();
+        mr.sharedMaterial = mat;
+        mr.shadowCastingMode = ShadowCastingMode.Off;
+        log.WriteLine("grass tufts " + ci.Count + " shader " + mat.shader.name);
+    }
     static void Pictures(string label)
     {
         if (!Ore47Game.On)
@@ -49,8 +87,9 @@ public static partial class Watch255
         Transform scene = new GameObject("preview").transform;
         ground.transform.SetParent(scene);
         ground.GetComponent<MeshRenderer>().sharedMaterial =
-            new Material(Shader.Find("Standard")) { color = new Color(.19f, .18f, .12f) };
+            new Material(Shader.Find("Standard")) { color = new Color(.16f, .18f, .09f) };
         ground.GetComponent<MeshRenderer>().sharedMaterial.SetFloat("_Glossiness", .03f);
+        Grass(scene);
         Man(scene, -21.6f, .1f, -7, 90);
         foreach ((float, float, float, float)s in new[] { (-45f, 95f, .75f, 20f), (-22f, 120f, .9f, 100f),
                                                           (18f, 88f, .8f, 60f), (34f, 110f, 1.05f, 150f),
