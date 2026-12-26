@@ -441,6 +441,10 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = SitePlacement.Cave, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, InteriorRadius = 32, ClearArea = true,
                 MinDistanceFromSimilar = 1024, MinTerrainDelta = 4f, MaxTerrainDelta = 25f, MinAltitude = 70, MinDistance = LocationRings.Ring2.MinDistance } },
 
+        new() { Name = "MWL_SilverFork1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_SilverFork1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "MWL_SilverFork1", Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 14, InteriorRadius = 23, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 80f, MinDistance = LocationRings.Ring2.MinDistance } },
+
         new() { Name = "MWL_StoneCastle1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_StoneCastle1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Group = "Mountain_Stone_Large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, SlopeRotation = true, MinTerrainDelta = 10f, MaxTerrainDelta = 15f, MinAltitude = 80, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
