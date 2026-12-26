@@ -8,32 +8,55 @@ public static partial class Sap256
                      light = "dvergrprops_lantern_standing";
         // The two spurs carry the stair landings. Keep their tops below the stair.
         Stone(peak, -11, 0, -8, 3, 3.3f, 4, 30);
-        Stone(peak, 12, 0, -8, 3.3f, 3.25f, 4, 90);
         Stone(peak, -10, 1, 1, 3, 4, 4, 140);
-        Stone(peak, 10, 1, .35f, 3, 4, 4, 60);
-        Stone(peak, 16, 1, 3, 3, 4, 4, 10);
         Stone(peak, -16.7f, 1, -5, 3.3f, 4.9f, 4, 25, 8);
         Stone(peak, -12, 0, 6, 3, 3.7f, 3, 100);
-        Stone(ridge, 11.5f, 8.45f, 1.4f, 2.25f, 4.6f, 1.35f, 180);
         Stone(ridge, -12, 8, 1, 2, 5, 1.5f);
         Stone(peak, -9, 0, -8, 2, 3.25f, 3, 0);
-        Stone(peak, 10.5f, 0, -8, 2.5f, 3.25f, 3, 75);
         Stone(peak, -9, 0, -1, 2.2f, 4.45f, 3, 60);
-        Stone(peak, 16, 0, -1, 2.35f, 4.35f, 3, 35);
-        // Seat the arch pier on a summit that crosses the bottom of its floor.
-        GameObject toe = P(peak, 15, 0, 5, 140);
-        if (!Sync(toe))
-            throw new Exception("rock scale");
-        toe.transform.localScale = V(2.4f, 4.5f, 2.6f);
-        MeshCollider mesh = toe.GetComponentInChildren<MeshCollider>();
-        Vector3 summit = Vector3.down * 100;
-        foreach (Vector3 vertex in mesh.sharedMesh.vertices)
+        // Upright facets at the corners. Seat each summit in the floor.
+        void Buttress(float x, float z, float yaw, float w, float d, float top)
         {
-            Vector3 p = mesh.transform.TransformPoint(vertex);
-            if (p.y > summit.y)
-                summit = p;
+            GameObject g = P("cliff_mistlands2", x, 0, z, yaw);
+            if (!Sync(g))
+                throw new Exception("cliff scale");
+            g.transform.localScale = V(w, .52f, d);
+            MeshCollider mesh = g.GetComponentInChildren<MeshCollider>();
+            Vector3 summit = Vector3.down * 100;
+            foreach (Vector3 v in mesh.sharedMesh.vertices)
+            {
+                Vector3 p = mesh.transform.TransformPoint(v);
+                if (p.y > summit.y)
+                    summit = p;
+            }
+            g.transform.position += V(x, top, z) - summit;
         }
-        toe.transform.position += V(15, 11.55f, 5) - summit;
+        Buttress(8.6f, -1.4f, 130, .22f, .23f, 11.7f);
+        Buttress(15.4f, -1.4f, 40, .22f, .23f, 11.7f);
+        Buttress(8.6f, 5.4f, 225, .22f, .23f, 11.7f);
+        Buttress(15.4f, 5.4f, 310, .22f, .23f, 11.7f);
+        Buttress(11.6f, -1.15f, 0, .32f, .16f, 11.73f);
+        Buttress(12.25f, 5.3f, 180, .32f, .17f, 11.8f);
+        Buttress(8.55f, 2, 90, .26f, .17f, 11.78f);
+        Buttress(15.55f, 2, 270, .26f, .17f, 11.8f);
+        Buttress(12, -5, 90, .32f, .17f, 8.85f);
+        // Upright faces hide the exposed soil below the grass.
+        Buttress(-7.45f, -.75f, 180, .23f, .26f, 11.8f);
+        Buttress(17.35f, -.7f, 35, .25f, .30f, 11.8f);
+        // Grass is generated on exposed, level terrain. Birch checks terrain only.
+        void Ledge(float x, float y, float z, float radius, int order)
+        {
+            TerrainModifier m = T(x, y, z, order);
+            m.m_square = false;
+            m.m_level = true;
+            m.m_levelRadius = radius;
+        }
+        Ledge(12, 11.25f, 2, 4, 3);
+        Ledge(-12, 11.6f, 1, 2.25f, 4);
+        Ledge(-10, 11.6f, 1, 2.3f, 4);
+        Ledge(-8, 11.91f, 0, 1.65f, 5);
+        Ledge(8, 11.91f, 0, 1.65f, 6);
+        Ledge(17, 11.9f, 0, 1.7f, 7);
         void Post(float x, float y, float z)
         {
             Physics.SyncTransforms();
@@ -76,10 +99,20 @@ public static partial class Sap256
             P("wood_beam_45", x + dir * 7, 7.8f, -9, dir > 0 ? 0 : 180);
             P("wood_pole2", x + dir * 6, 7.8f, -9);
             P("wood_pole_log_4", x + dir * 5, 8.58f, -9, 0, 0, 90);
+            P(light, x + dir * 2, 9.1f, -9.6f);
+            if (x > 0)
+            {
+                foreach (float px in new[] { 11f, 13f })
+                {
+                    P("wood_pole_log_4", px, 7.3f, -7.6f, 0, -45);
+                    P("wood_pole_log_4", px, 4.472f, -4.772f, 0, -45);
+                    P("wood_pole_log_4", px, 8.65f, -7, 0, 90);
+                }
+                continue;
+            }
             Post(x, 8.7f, -9);
             Post(x + dir * 2, 8.7f, -9);
             Post(x, 10.8f, -4);
-            P(light, x + dir * 2, 9.1f, -9.6f);
         }
         P(light, -8.5f, 12.1f, -1.5f);
         P("dvergrprops_crate", -13, 12.1f, -1);
@@ -104,7 +137,15 @@ public static partial class Sap256
         foreach (float x in new[] { 8.5f, 15.5f })
             P(unit, x, 12.5f, -1.5f);
         P(unit, 9.5f, 12.5f, -1.5f);
-        P("TreasureChest_dvergrtower", 11.4f, 12, 3.45f, 165);
+        for (int j = 0; j < 3; j++)
+            P(pair, 15.5f, 12.5f + j, 4, 90);
+        P(pair, 15.5f, 12.5f, 2, 90);
+        P(unit, 15.5f, 13.5f, 2.5f);
+        P(unit, 15.5f, 12.5f, .5f);
+        P(unit, 8.5f, 14.5f, 4.5f);
+        P(unit, 9.5f, 13.5f, -1.5f);
+        P(unit, 10.5f, 12.5f, -1.5f);
+        P("TreasureChest_dvergrtower", 10, 12, 4.48f, 180);
         Physics.SyncTransforms();
         void Tree(float x, float z, float yaw, float size)
         {
@@ -115,7 +156,7 @@ public static partial class Sap256
                 P("YggaShoot2", x, h.point.y, z, yaw, 0, -16, size);
             }
         }
-        Tree(16.6f, -1, 125, .21f);
+        P("Birch2_aut", 16.85f, 11.9f, -.2f, 25, 0, -18, .275f);
         Tree(-14.2f, 1.6f, 190, .16f);
         P("Spawner_Seeker", 10, 12.2f, 1);
         P("Spawner_Seeker", 10.6f, 15.2f, 5.5f);

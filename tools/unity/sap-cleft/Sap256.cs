@@ -9,7 +9,7 @@ using System.Collections.Generic;
 using U = UnityEngine.Object;
 // The Sap Cleft (#256). Run in the linear preview clone with Ore47Game.cs.
 // Set SAP_OUT to a directory ending in /. Blocks renders the comparison.
-// Run exports one outside prefab, reloads it for validation and makes five views.
+// Run exports one outside prefab, reloads it for validation and renders both terrain cases.
 public static partial class Sap256
 {
     const string Id = "MWL_SapCleft1", Dir = "Assets/WarpProjects/More World Locations/Mistlands";
@@ -219,14 +219,14 @@ public static partial class Sap256
         else
         {
             Stone(ridge, -12, 8.2f, 1, 2.1f, 5, 1.6f, 180);
-            Stone(peak, -15.6f, 3, -1, 3.6f, 7, 3.6f, 35, -4);
+            Stone(peak, -15.6f, 3, -1.5f, 3.6f, 7, 3.6f, 35, -4);
             Stone(peak, -13, 1, -4, 3, 3.5f, 3, 80);
             if (version == 2)
                 Stone(peak, 13, 1, 2, 6, 4, 6, 20, -9);
             else
             {
-                Stone(ridge, 12, 8, 2, 2.25f, 5.3f, 1.45f, 0, -5);
-                Stone(peak, 14, 0, -1, 3, 3.45f, 2.4f, 55, -5);
+                Stone(cliff, 11.5f, 7.55f, 2, .52f, .48f, .58f);
+                Stone(cliff, 12.5f, 7.55f, 2, .52f, .48f, .58f, 180);
             }
         }
         for (int x = -13; x <= -9; x += 2)
