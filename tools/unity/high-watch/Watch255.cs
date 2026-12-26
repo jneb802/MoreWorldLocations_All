@@ -304,7 +304,7 @@ public static partial class Watch255
         {
             Quaternion q = Quaternion.Euler(0, i * 45, 0);
             Vector3 p = V(13, 21, 1) + q * V(-4.35f, 4.28f, -.55f);
-            P("piece_groundtorch_mist", p.x, p.y, p.z);
+            P("dverger_demister", p.x, p.y, p.z);
             p = V(13, 21, 1) + q * V(-4, 7.35f, 1.65f);
             P("blackmarble_1x1", p.x, p.y, p.z, 45 * i);
         }
@@ -501,7 +501,7 @@ public static partial class Watch255
             log.AutoFlush = true;
             foreach (string n in new[] { "cliff_mistlands1", "cliff_mistlands2", "rock_mistlands1", "rock_mistlands2",
                                          "piece_banner02", "wood_stair", "blackmarble_stair", "YggaShoot1",
-                                         "dvergrprops_lantern", "piece_groundtorch_mist" })
+                                         "dvergrprops_lantern", "dverger_demister" })
             {
                 GameObject g = U.Instantiate(Asset(n), Vector3.zero, Quaternion.identity);
                 Physics.SyncTransforms();
