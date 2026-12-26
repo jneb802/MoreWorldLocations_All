@@ -1,0 +1,227 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UI;
+
+namespace More_World_Locations_AIO;
+
+internal sealed partial class DiceWindow
+{
+    private GameObject panel = null!;
+    private GameObject info = null!, dice = null!;
+    private RectTransform bar = null!, banner = null!;
+    private Button low = null!, high = null!, minus = null!, plus = null!;
+    private TMP_Text message = null!, wallet = null!, stake = null!, half = null!, sum = null!;
+    private TMP_Text lowText = null!, highText = null!, help = null!, exit = null!, betTitle = null!, dismiss = null!;
+    private Image left = null!, right = null!;
+    private static readonly Color Gold = new Color32(255, 208, 112, 255);
+    private static readonly Sprite[] Faces = new Sprite[6];
+
+    private static Sprite Face(int value)
+    {
+        if (Faces[value - 1]) return Faces[value - 1];
+        Texture2D texture = new(64, 64, TextureFormat.RGBA32, false);
+        for (int y = 0; y < 64; y++)
+        for (int x = 0; x < 64; x++)
+        {
+            int dx = x - 32, dy = y - 32;
+            int u = Math.Abs(dx), v = Math.Abs(dy);
+            bool Dot(int a, int b) => a * a + b * b <= 25;
+            bool pip = value % 2 == 1 && Dot(u, v) ||
+                       value >= 2 && (value >= 4 || dx * dy > 0) && Dot(u - 17, v - 17) ||
+                       value == 6 && Dot(u - 17, v);
+            bool corner = !Dot(Math.Max(0, u - 25), Math.Max(0, v - 25));
+            texture.SetPixel(x, y, corner ? Color.clear : pip ? new Color32(53, 34, 23, 255) :
+                new Color32(247, 222, 175, 255));
+        }
+        texture.Apply(false, true);
+        return Faces[value - 1] = Sprite.Create(texture, new Rect(0, 0, 64, 64), new Vector2(.5f, .5f));
+    }
+
+    private static void Place(Transform item, float x, float y, float width, float height)
+    {
+        RectTransform rect = (RectTransform)item;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
+        rect.sizeDelta = new Vector2(width, height);
+        rect.anchoredPosition = new Vector2(x, y);
+    }
+
+    private static RectTransform Box(Transform parent, string name, float width, float height, bool wood = false)
+    {
+        RectTransform box = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+        box.SetParent(parent, false);
+        Place(box, 0, 0, width, height);
+        if (wood)
+        {
+            Transform store = StoreGui.instance.m_rootPanel.transform;
+            foreach (string part in new[] { "bkg", "border (1)" })
+            {
+                Transform source = store.Find(part);
+                if (!source) continue;
+                RectTransform layer = (RectTransform)Instantiate(source, box, false);
+                layer.anchorMin = Vector2.zero;
+                layer.anchorMax = Vector2.one;
+                layer.offsetMin = layer.offsetMax = Vector2.zero;
+                layer.gameObject.SetActive(true);
+            }
+        }
+        return box;
+    }
+
+    private static TMP_Text Label(Transform parent, float x, float y, float width, float height, float size, string text = "")
+    {
+        TMP_Text label = ControllerHints.CreateText(parent, "Label", size, TextAlignmentOptions.Center, true);
+        Place(label.transform, x, y, width, height);
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 15;
+        label.fontSizeMax = size;
+        label.text = text;
+        return label;
+    }
+
+    private static Image Picture(Transform parent, float x, float y, float size, Sprite sprite)
+    {
+        Image image = Box(parent, "Icon", size, size).gameObject.AddComponent<Image>();
+        Place(image.transform, x, y, size, size);
+        image.sprite = sprite;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    private static Button ActionButton(Transform parent, float x, float y, float width, float height,
+        UnityAction action, out TMP_Text caption, float size = 30)
+    {
+        Button button = Instantiate(StoreGui.instance.m_buyButton, parent, false);
+        Place(button.transform, x, y, width, height);
+        button.transform.Find("gamepad_hint")?.gameObject.SetActive(false);
+        foreach (TMP_Text original in button.GetComponentsInChildren<TMP_Text>(true))
+            original.gameObject.SetActive(false);
+        caption = Label(button.transform, 0, 0, width - 16, height - 10, size);
+        caption.color = Gold;
+        button.onClick = new Button.ButtonClickedEvent();
+        button.onClick.AddListener(action);
+        button.navigation = new Navigation { mode = Navigation.Mode.None };
+        foreach (MonoBehaviour script in button.GetComponents<MonoBehaviour>())
+        {
+            if (script == button || script is Graphic) continue;
+            script.enabled = false;
+            Destroy(script);
+        }
+        button.interactable = true;
+        button.gameObject.SetActive(true);
+        return button;
+    }
+
+    private void Build()
+    {
+        Transform parent = StoreGui.instance.m_rootPanel.transform.parent;
+        RectTransform root = Box(parent, "Razk", 0, 0);
+        panel = root.gameObject;
+        panel.SetActive(false);
+        root.anchorMin = Vector2.zero;
+        root.anchorMax = Vector2.one;
+        bar = Box(root, "Bet", 1180, 200, true);
+        low = ActionButton(bar, -345, 17, 370, 116, () => Roll(1), out lowText, 36);
+        high = ActionButton(bar, 345, 17, 370, 116, () => Roll(2), out highText, 36);
+        minus = ActionButton(bar, -112, 13, 56, 56, () => Step(-1), out TMP_Text down);
+        plus = ActionButton(bar, 112, 13, 56, 56, () => Step(1), out TMP_Text up);
+        down.text = "-";
+        up.text = "+";
+        betTitle = Label(bar, 0, 58, 280, 36, 25);
+        Picture(bar, -57, 13, 34, Coin.m_itemData.GetIcon());
+        stake = Label(bar, 19, 13, 119, 46, 34);
+        wallet = Label(bar, 0, -31, 295, 33, 23);
+        wallet.color = Gold;
+        half = Label(bar, 0, -70, 900, 34, 23);
+        ActionButton(bar, -527, 134, 126, 56, ToggleInfo, out help);
+        ActionButton(bar, 500, 134, 180, 56, () => Close(), out exit, 23);
+
+        banner = Box(root, "Result", 800, 82);
+        banner.gameObject.AddComponent<Image>().color = new Color(0.09f, .05f, .02f, .9f);
+        message = Label(banner, 0, 0, 768, 74, 36);
+        message.color = Gold;
+        dice = Box(bar, "Dice", 310, 90).gameObject;
+        Place(dice.transform, 0, 161, 310, 90);
+        left = Picture(dice.transform, -98, 0, 82, Face(1));
+        right = Picture(dice.transform, 0, 0, 82, Face(1));
+        sum = Label(dice.transform, 107, 0, 112, 80, 48);
+        BuildInfo(root);
+        Fit();
+    }
+
+    private void BuildInfo(Transform root)
+    {
+        RectTransform rules = Box(root, "Rules", 1040, 540, true);
+        info = rules.gameObject;
+        Label(rules, 0, 212, 920, 58, 43, Text("info")).color = Gold;
+        Label(rules, 0, 149, 958, 70, 28, Text("rules"));
+        Label(rules, 0, 82, 955, 60, 29, Text("double"));
+        Label(rules, 0, 28, 950, 48, 27, Text("half"));
+        Label(rules, 0, -24, 940, 45, 27, Text("example", 20)).color = Gold;
+        Example(-315, 2, 3, "low");
+        Example(0, 3, 4, "seven");
+        Example(315, 5, 6, "high");
+        ActionButton(rules, 0, -213, 300, 58, ToggleInfo, out dismiss, 26);
+
+        void Example(int x, int a, int b, string key)
+        {
+            Picture(rules, x - 82, -85, 62, Face(a));
+            Picture(rules, x - 10, -85, 62, Face(b));
+            Label(rules, x + 73, -85, 96, 60, 36, "= " + (a + b));
+            Label(rules, x, -147, 308, 56, 24, (key == "seven" ? "7" : Text(key)) +
+                "\n" + Text("get", DiceGame.Pay(20, 1, a + b))).color = Gold;
+        }
+    }
+
+    private void Fit()
+    {
+        Rect area = ((RectTransform)panel.transform).rect;
+        float scale = Mathf.Min(1f, Mathf.Min(area.width / 1240, area.height / 1000));
+        bar.localScale = banner.localScale = info.transform.localScale = Vector3.one * scale;
+        bar.anchoredPosition = Vector2.up * (126 * scale - area.height / 2);
+        banner.anchoredPosition = Vector2.up * (area.height / 2 - 74 * scale);
+        ((RectTransform)info.transform).anchoredPosition = Vector2.up * (113 * scale);
+    }
+
+    private static string Text(string key, params object[] values) =>
+        string.Format(Localization.instance.Localize("$razk_" + key), values);
+
+    private void Refresh()
+    {
+        lastCoins = Coins;
+        pad = ZInput.IsGamepadActive();
+        string Hint(string glyph, string key) => pad ? Localization.instance.Localize(glyph) : key;
+        wallet.text = Text("wallet", lastCoins);
+        stake.text = Bet.ToString();
+        half.text = Text("payseven", Bet / 2);
+        betTitle.text = Hint(ControllerHints.DPadLeft, "←") + "  " + Text("bet") + "  " + Hint(ControllerHints.DPadRight, "→");
+        help.text = Hint(ControllerHints.ButtonY, "F1") + "  ?";
+        exit.text = Hint(ControllerHints.ButtonB, "Esc") + "  " + Text("close");
+        dismiss.text = Hint(ControllerHints.ButtonY, "Enter") + "  " + Text("close");
+        string pay = "\n<size=65%><color=white>" + Text("payright", Bet * 2) + "</color></size>";
+        lowText.text = Hint(ControllerHints.LeftBumper, "1") + "   " + Text("low") + pay;
+        highText.text = Hint(ControllerHints.RightBumper, "2") + "   " + Text("high") + pay;
+        low.interactable = high.interactable = CanBet;
+        minus.interactable = !Busy && !failed && index > 0;
+        plus.interactable = !Busy && !failed && index + 1 < bets.Length && bets[index + 1] <= lastCoins;
+        bool over = result != null && !Paid && !failed;
+        dice.SetActive(over && result!.First != 0);
+        string currency = Localization.instance.Localize(Currency);
+        if (over)
+        {
+            DiceRound r = result!;
+            if (dice.activeSelf)
+            {
+                left.sprite = Face(r.First);
+                right.sprite = Face(r.Second);
+                sum.text = "= " + (r.First + r.Second);
+            }
+            message.text = Text(!dice.activeSelf ? "refund" : r.Payout == 0 ? "wrong" :
+                r.First + r.Second == 7 ? "seven" : "right", r.Payout == 0 ? r.Bet : r.Payout, currency);
+        }
+        else message.text = failed ? Text("retry") : Busy ? Text("listen") :
+            !Gambler.Enabled || bets.Length == 0 ? Text("off") : lastCoins < bets[0] ? Text("flat", bets[0], currency) :
+            lastCoins < Bet ? Text("short", Bet, currency) : Text("prompt");
+    }
+}
