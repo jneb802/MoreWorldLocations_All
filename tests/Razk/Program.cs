@@ -9,6 +9,13 @@ static void Check(bool ok, string test)
 
 int[] bets = DiceGame.Bets("10, 20,50,100,100,-4,3,0,junk,2147483646");
 Check(bets.SequenceEqual(new[] { 10, 20, 50, 100 }), "valid even bets only");
+Dictionary<string, string> character = new() { ["MWL_Razk_42"] = "paid:test" };
+Check(DiceGame.FirstVisit(character) && !DiceGame.FirstVisit(new(character)) &&
+    character["MWL_Razk_42"] == "paid:test" && DiceGame.FirstVisit(new()), "rules once per character, independent of payment");
+Check(DiceGame.LimitBet(bets, -1, 100) == 0 && DiceGame.LimitBet(bets, 4, 100) == 3 &&
+    DiceGame.LimitBet(bets, 2, 49) == 1 && DiceGame.LimitBet(bets, 2, 50) == 2 &&
+    DiceGame.LimitBet(bets, 1, 0) == 0 && DiceGame.LimitBet(Array.Empty<int>(), 1, 100) == 0,
+    "bet steps stop at the first and last affordable bets, including empty lists");
 foreach (int bet in bets)
 foreach (int side in new[] { 1, 2 })
 {

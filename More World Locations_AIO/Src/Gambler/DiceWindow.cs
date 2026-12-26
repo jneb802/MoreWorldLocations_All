@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using HarmonyLib;
 
 namespace More_World_Locations_AIO;
 
@@ -19,6 +20,10 @@ internal sealed partial class DiceWindow : MonoBehaviour
     private float reveal;
     private bool failed;
     private int lastCoins;
+    private int opened;
+    private bool walking;
+    private bool pad;
+    private bool CanBet => !Busy && !failed && Gambler.Enabled && bets.Length > 0 && lastCoins >= Bet;
     private bool Busy => token.Length > 0 || Paid;
     private int Bet => bets.Length == 0 ? 0 : bets[index];
     private string Marker => player.m_customData.TryGetValue(key, out string value) ? value : "";
@@ -29,6 +34,7 @@ internal sealed partial class DiceWindow : MonoBehaviour
 
     internal static void Open(Gambler npc)
     {
+        if (!GameCamera.instance || GameCamera.InFreeFly()) return;
         if (!current) current = StoreGui.instance.gameObject.AddComponent<DiceWindow>();
         current!.Show(npc);
     }
@@ -39,13 +45,21 @@ internal sealed partial class DiceWindow : MonoBehaviour
         player = Player.m_localPlayer;
         key = "MWL_Razk_" + ZNet.instance.GetWorldUID();
         bets = DiceGame.Bets(BepinexConfigs.Bets.Value);
-        index = Math.Max(0, Array.IndexOf(bets, 20));
+        index = DiceGame.LimitBet(bets, Array.IndexOf(bets, 20), Coins);
         side = 0;
         failed = false;
         result = null;
         token = "";
-        Build();
-        panel.SetActive(true);
+        if (!panel) Build();
+        panel!.SetActive(true);
+        if (Chat.instance) Chat.instance.ClearNpcText(host.gameObject);
+        info.SetActive(DiceGame.FirstVisit(player.m_customData));
+        opened = Time.frameCount;
+        walking = Moving();
+        player.m_autoRun = false;
+        player.m_moveDir = Vector3.zero;
+        player.m_onDamaged += Damaged;
+        BeginView();
         if (Paid) Send(0);
         else Refresh();
     }
@@ -95,7 +109,7 @@ internal sealed partial class DiceWindow : MonoBehaviour
 
     private void Collect()
     {
-        if (failed || result == null || !DiceGame.CanCollect(Marker, result, player.IsDead(), Visible, reveal - Time.unscaledTime)) return;
+        if (failed || result == null || !DiceGame.CanCollect(Marker, result, player.IsDead() || player.GetHealth() <= 0, Visible, reveal - Time.unscaledTime)) return;
         ItemDrop.ItemData stack = Coin.m_itemData.Clone();
         stack.m_dropPrefab = Coin.gameObject;
         stack.m_worldLevel = Game.m_worldLevel;
@@ -154,69 +168,114 @@ internal sealed partial class DiceWindow : MonoBehaviour
         }
     }
 
-    private void Close()
+    private void Damaged(float amount, Character attacker)
     {
+        if (amount > 0) Close(true);
+    }
+
+    private void OnDisable() => Close(true);
+
+    private void Close(bool immediate = false)
+    {
+        if (immediate) EndView();
+        if (player) player.m_onDamaged -= Damaged;
+        if (!panel || !panel.activeSelf) return;
         panel.SetActive(false);
         if (player && player == Player.m_localPlayer) Collect();
     }
 
+    private static bool Moving() => ZInput.GetButton("Forward") || ZInput.GetButton("Backward") ||
+        ZInput.GetButton("Left") || ZInput.GetButton("Right") || ZInput.GetJoyLeftStick().sqrMagnitude > .16f;
+
+    private bool Interrupted() => !npc || !npc.isActiveAndEnabled || !player || player != Player.m_localPlayer ||
+        player.IsDead() || player.IsTeleporting() || player.InCutscene() || Menu.IsActive() ||
+        Console.IsVisible() || (Chat.instance && Chat.instance.HasFocus()) || Minimap.IsOpen() ||
+        !GameCamera.instance || GameCamera.InFreeFly() ||
+        Vector3.Distance(player.transform.position, npc.transform.position) > 5f;
+
     private void LateUpdate()
     {
-        if (!Visible) return;
-        if (!npc || !player || player != Player.m_localPlayer || player.IsDead() ||
-            Vector3.Distance(player.transform.position, npc.transform.position) > 5f || ZInput.GetKeyDown(KeyCode.Escape))
+        if (!viewing) return;
+        if (Interrupted() || !panel || (panel.activeSelf && !Visible))
         {
-            Close();
+            Close(true);
             return;
         }
+        if (Visible)
+        {
+            bool moving = Moving();
+            if (Time.frameCount != opened && (ZInput.GetKeyDown(KeyCode.Escape) || moving && !walking ||
+                ZInput.GetButtonDown("Use") || ZInput.GetButtonDown("JoyUse") || ZInput.GetButtonDown("JoyMenu")))
+                Close();
+            walking = moving;
+        }
+        BlendView();
+        if (!Visible) return;
+        // Hud.UpdateCrosshair sets both values again on the next game update.
+        if (Hud.instance)
+        {
+            Hud.instance.m_hoverName.text = "";
+            Hud.instance.m_crosshair.color = Color.clear;
+        }
+        Fit();
         if (token.Length > 0 && Time.unscaledTime >= deadline)
         {
             token = "";
             failed = true;
             Refresh();
         }
-        if (Paid && result != null)
-        {
-            cup.transform.localRotation = Quaternion.Euler(0, 0, 16 * Mathf.Sin(Time.unscaledTime * 23));
-            Collect();
-        }
-        if (Coins != lastCoins) Refresh();
+        if (result != null && Paid) Collect();
+        if (Coins != lastCoins || pad != ZInput.IsGamepadActive() || low.interactable != CanBet) Refresh();
     }
 
-    private void Roll()
+    private void Roll(int choice)
     {
-        if (!Visible || Busy || !roll.interactable) return;
+        if (!Visible || info.activeSelf || Interrupted() || !CanBet || Coins < Bet) return;
+        side = choice;
         result = null;
         Send(Bet);
     }
 
-    private void Choose(int choice, int selection)
+    private void Step(int delta)
     {
-        if (Busy || failed || bets.Length == 0) return;
-        side = choice;
-        index = selection;
+        if (info.activeSelf || Busy || failed) return;
+        int next = DiceGame.LimitBet(bets, index + delta, Coins);
+        if (next == index) return;
+        index = next;
         result = null;
         Refresh();
     }
 
+    private void ToggleInfo() => info.SetActive(!info.activeSelf);
+
     internal static void HandleInput()
     {
-        if (!Visible) return;
+        if (!Visible || current!.opened == Time.frameCount || current.Interrupted()) return;
         ZInput.ResetButtonStatus("Inventory");
-        ZInput.ResetButtonStatus("JoyButtonY");
-        if (ZInput.GetButtonDown("JoyButtonB"))
+        bool Press(string button)
         {
-            ControllerHints.Consume("JoyButtonB");
-            current!.Close();
+            if (!ZInput.GetButtonDown(button)) return false;
+            ControllerHints.Consume(button);
+            return true;
         }
-        else if (ZInput.GetButtonDown("JoyButtonA"))
+        if (Press("JoyButtonB")) current.Close();
+        else if (Press("JoyButtonY") || ZInput.GetKeyDown(KeyCode.F1)) current.ToggleInfo();
+        else if (current.info.activeSelf)
         {
-            ControllerHints.Consume("JoyButtonA");
-            current!.Roll();
+            if (ZInput.GetKeyDown(KeyCode.Return)) current.ToggleInfo();
         }
-        else if (ZInput.GetButtonDown("JoyDPadUp")) current!.Choose(1, current.index);
-        else if (ZInput.GetButtonDown("JoyDPadDown")) current!.Choose(2, current.index);
-        else if (ZInput.GetButtonDown("JoyDPadLeft")) current!.Choose(current.side, Math.Max(0, current.index - 1));
-        else if (ZInput.GetButtonDown("JoyDPadRight")) current!.Choose(current.side, Math.Min(current.bets.Length - 1, current.index + 1));
+        else if (Press("JoyDPadLeft") || ZInput.GetKeyDown(KeyCode.LeftArrow)) current.Step(-1);
+        else if (Press("JoyDPadRight") || ZInput.GetKeyDown(KeyCode.RightArrow)) current.Step(1);
+        else if (Press("JoyTabLeft") || ZInput.GetKeyDown(KeyCode.Alpha1)) current.Roll(1);
+        else if (Press("JoyTabRight") || ZInput.GetKeyDown(KeyCode.Alpha2)) current.Roll(2);
+    }
+}
+
+[HarmonyPatch(typeof(PlayerController), "TakeInput")]
+internal static class DiceControls
+{
+    private static void Postfix(PlayerController __instance, ref bool __result)
+    {
+        if (DiceWindow.Visible && __instance.m_character == Player.m_localPlayer) __result = false;
     }
 }

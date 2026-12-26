@@ -25,6 +25,20 @@ internal sealed class DiceGame
         .Where(n => n > 0 && n % 2 == 0 && n <= int.MaxValue / 2)
         .Distinct().OrderBy(n => n).ToArray();
 
+    public static bool FirstVisit(Dictionary<string, string> data)
+    {
+        const string key = "MWL_Razk_RulesSeen";
+        if (data.ContainsKey(key)) return false;
+        data[key] = "1";
+        return true;
+    }
+
+    public static int LimitBet(int[] bets, int index, int coins)
+    {
+        while (index > 0 && (index >= bets.Length || bets[index] > coins)) index--;
+        return Math.Max(0, index);
+    }
+
     public static int Pay(int bet, int side, int total) =>
         total == 7 ? bet / 2 : (total < 7 ? 1 : 2) == side ? 2 * bet : 0;
 
