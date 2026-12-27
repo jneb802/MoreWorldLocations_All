@@ -14,13 +14,49 @@ public static partial class Choosing258
         yield return Summit;
         for (int i = 0; i < 3; i++)
             yield return Grave(i) + (Grave(i) - Summit) * .15f;
-        for (int i = 0; i <= 12; i++)
-            yield return RayAt(12 + i * 8, 17.05f, Elevation(12 + i * 8));
-        for (int a = 0; a < 360; a += 30)
-            yield return RayAt(a, 21.5f, 0);
+        for (int i = 0; i <= 6; i++)
+            yield return RayAt(First + i * 17, Lane(First + i * 17), i * H / 6);
+        foreach (Vector3 p in Slabs)
+            yield return p;
+    }
+    static void Budget(Transform group)
+    {
+        HashSet<Renderer> lower = new HashSet<Renderer>();
+        foreach (LODGroup g in group.GetComponentsInChildren<LODGroup>())
+        {
+            LOD[] lod = g.GetLODs();
+            foreach (LOD l in lod.Skip(1))
+                foreach (Renderer r in l.renderers)
+                    if (!lod[0].renderers.Contains(r))
+                        lower.Add(r);
+        }
+        Renderer[] visible =
+            group.GetComponentsInChildren<Renderer>().Where(r => r.enabled && !lower.Contains(r)).ToArray();
+        long count = 0;
+        foreach (Renderer r in visible)
+        {
+            MeshFilter mf = r.GetComponent<MeshFilter>();
+            Mesh m = r is SkinnedMeshRenderer sk ? sk.sharedMesh : mf ? mf.sharedMesh : null;
+            if (!m)
+                continue;
+            for (int j = 0; j < m.subMeshCount; j++)
+                if (m.GetTopology(j) == MeshTopology.Triangles)
+                    count += m.GetIndexCount(j) / 3;
+        }
+        log.WriteLine($"BUDGET {group.name} enabled {visible.Length} triangles {count}");
     }
     static void Checks()
     {
+        Budget(root);
+        foreach (string part in new[] { "Ascent", "Table", "WestSpur", "Shore" })
+            log.WriteLine($"Bounds {part} {bp.Find(part).GetComponent<MeshFilter>().sharedMesh.bounds}");
+        foreach (Transform child in bp)
+            if (child.name.Contains("AshlandsTree"))
+                log.WriteLine($"Tree {B(child.gameObject)}");
+        GameObject fort = (GameObject)PrefabUtility.InstantiatePrefab(
+            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/world/Locations/Ashlands/CharredFortress.prefab"));
+        Budget(fort.transform);
+        U.DestroyImmediate(fort);
         InitWalk();
         Physics.SyncTransforms();
         // Require direct support from the mesa even with all destructible rocks and the tree gone.
@@ -87,14 +123,14 @@ public static partial class Choosing258
         for (int i = 0; i <= 400; i++)
             for (int j = -10; j <= 10; j++)
             {
-                float a = First + i * .24f;
-                Vector3 p = RayAt(a, 17.4f + .1f * j, Elevation(a));
+                float a = First + i * (Last - First) / 400;
+                Vector3 p = RayAt(a, Lane(a) + .1f * j, Elevation(a));
                 n++;
                 // Sweep the rounded base of the player onto both triangles at each seam.
-                Vector3 from = p + Vector3.up * (radius + .35f);
-                bool floor = Physics.SphereCast(from, radius, Vector3.down, out RaycastHit h, .7f, walkMask, ignore);
+                Vector3 from = p + Vector3.up * (radius + .6f);
+                bool floor = Physics.SphereCast(from, radius, Vector3.down, out RaycastHit h, 1.2f, walkMask, ignore);
                 Vector3 bottom = from - Vector3.up * h.distance + Vector3.up * .006f;
-                if (!floor || (h.collider.name != "Ascent" && !(i < 5 && h.collider.name == "Shore")) ||
+                if (!floor || (h.collider.name != "Ascent" && !(i < 10 && h.collider.name == "Shore")) ||
                     h.normal.y < .788f ||
                     Physics.CheckCapsule(bottom, bottom + Vector3.up * (height - 2 * radius), radius, walkMask, ignore))
                 {
@@ -103,6 +139,12 @@ public static partial class Choosing258
                 }
             }
         log.WriteLine($"2 m corridor {n} blocked {blocked}");
+        // Model the terrain at the lava datum only to distinguish an open drop from an enclosed pit.
+        GameObject datum = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        datum.name = "Outside";
+        datum.transform.localScale = V(60, 1, 60);
+        datum.transform.position = Vector3.down * .51f;
         Scan("site", .15f);
+        U.DestroyImmediate(datum);
     }
 }

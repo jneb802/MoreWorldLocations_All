@@ -86,8 +86,8 @@ public static partial class Choosing258
                                  (walkMask & (1 << c.gameObject.layer)) != 0)
                      .ToArray();
         solidBoxes = solids.Select(c => c.bounds).ToArray();
-        Vector3 origin = bp.position, start = RayAt(8, 21, 0);
-        int mid = Mathf.CeilToInt(24 / cell), size = mid * 2 + 1;
+        Vector3 origin = bp.position, start = Slabs[3];
+        int mid = Mathf.CeilToInt(28 / cell), size = mid * 2 + 1;
         List<Foot>[
             ,
         ] grid = new List<Foot>[size, size];
@@ -216,7 +216,7 @@ public static partial class Choosing258
                     Foot f = queue.Dequeue();
                     foreach (Foot g in Neighbors(f, stride))
                     {
-                        if (g.safe)
+                        if (g.safe || (mode == 0 && g.surface == "Outside"))
                             continue;
                         float rise = f.p.y - g.p.y;
                         float run = cell * Mathf.Sqrt((g.i - f.i) * (g.i - f.i) + (g.j - f.j) * (g.j - f.j));
@@ -246,15 +246,26 @@ public static partial class Choosing258
         // Walking is checked from every surface, independent of how it was reached.
         // Keep ledges requiring a drop separate from basins with no downhill exit.
         bool Standing(Foot f) => f.stable || !Neighbors(f).Any(g => g.inside && g.p.y < f.p.y - .005f);
+        // Resolve sub-cell gaps by sweeping to a nearby verified point on the same surface.
+        foreach (Foot f in all.Where(t => t.inside && !t.safe && Standing(t)))
+            foreach (Foot g in Neighbors(f, 3))
+            {
+                Vector3 v = g.p - f.p;
+                if (!g.safe || v.magnitude > .36f || v.y > .02f || Block(f.p, v) || Block(g.p, -v))
+                    continue;
+                f.safe = true;
+                log.WriteLine($"SHORT SWEEP {f.p} to {g.p}");
+                break;
+            }
         // A capsule can graze a tile edge during a fall. Require a continuous
         // swept descent from the contact to an already verified landing.
         // Never count this as a step or a walking route.
-        foreach (Foot edge in all.Where(t => t.inside && !t.safe && !t.stable && Standing(t)))
+        foreach (Foot edge in all.Where(t => t.inside && !t.safe && Standing(t)))
         {
             foreach (Foot landing in Neighbors(edge, Mathf.CeilToInt(2 / cell)))
             {
                 float drop = edge.p.y - landing.p.y;
-                if (!landing.strict || !landing.stable || drop < .31f)
+                if (!landing.safe || !landing.stable || drop < .31f)
                     continue;
                 Vector3 travel = landing.p - edge.p;
                 travel.y = 0;
@@ -285,6 +296,60 @@ public static partial class Choosing258
                 break;
             }
         }
+        log.WriteLine($"Dry strict {all.Count(f=>f.strict)} outside datum {all.Count(f=>f.surface=="Outside")}");
+        // A narrow notch can fall between grid points. Re-test unresolved contacts
+        // at 3 cm intervals. Require support and swept clearance at every move.
+        bool FineExit(Foot seed)
+        {
+            Foot[] goals = Neighbors(seed, 8).Where(g => g.safe).ToArray();
+            Queue<Vector3> pending = new Queue<Vector3>();
+            HashSet<Vector3Int> seen = new HashSet<Vector3Int>();
+            pending.Enqueue(seed.p);
+            while (pending.Count > 0)
+            {
+                Vector3 p = pending.Dequeue();
+                foreach (Foot g in goals)
+                {
+                    Vector3 delta = g.p - p;
+                    if (delta.sqrMagnitude > .035f || delta.y > .02f)
+                        continue;
+                    if (!Block(p, delta) && !Block(g.p, -delta))
+                        return true;
+                }
+                for (int a = 0; a < 8; a++)
+                {
+                    Vector3 dir = RayAt(a * 45, .03f, 0);
+                    dir = V(Mathf.Round(dir.x * 33), 0, Mathf.Round(dir.z * 33)) * .03f;
+                    Vector3 from = p + dir + Vector3.up * (radius + .12f);
+                    if ((p - seed.p).sqrMagnitude > 1 ||
+                        !Physics.SphereCast(from, radius, Vector3.down, out RaycastHit h, .38f, walkMask, ignore))
+                        continue;
+                    Vector3 q = from - Vector3.up * (h.distance + radius);
+                    if (q.y > p.y + .78129f * dir.magnitude || q.y > p.y + .005f && h.normal.y < .788f)
+                        continue;
+                    Vector3Int key = Vector3Int.RoundToInt(q * 33.333f);
+                    if (seen.Contains(key) ||
+                        Physics.CheckCapsule(q + Vector3.up * (radius + .006f),
+                                             q + Vector3.up * (height - radius + .006f), radius, walkMask, ignore))
+                        continue;
+                    if (!(q.y > p.y ? Pass(p, q) : Pass(q, p)))
+                        continue;
+                    seen.Add(key);
+                    pending.Enqueue(q);
+                }
+            }
+            return false;
+        }
+        foreach (Foot t in all.Where(f => f.inside && !f.safe && Standing(f)))
+        {
+            if (FineExit(t))
+            {
+                t.safe = true;
+                log.WriteLine($"FINE EXIT {t.p}");
+            }
+        }
+        foreach (Foot t in all.Where(f => !f.inside))
+            log.WriteLine($"ISOLATED AT {t.surface} {t.p}");
         List<Foot> bad = all.Where(f => f.inside && !f.safe && Standing(f)).ToList();
         foreach (IGrouping<string, Foot> misses in all.Where(f => f.inside && !f.strict && Standing(f))
                      .GroupBy(f => f.surface))

@@ -9,67 +9,68 @@ using System.Collections.Generic;
 using U = UnityEngine.Object;
 public static partial class Choosing258
 {
-    static void Edges()
-    {
-        Rock ribs = new Rock();
-        for (int i = 0; i < 120; i++)
-        {
-            float a = i * 3;
-            if (a > 110 && a < 134)
-                continue;
-            bool route = a > 5 && a < 121;
-            float y = route ? Elevation(a - 6) - .38f : H - Rand(.3f, 6f);
-            if (y < .4f)
-                continue;
-            float r = route ? 18.57f : 15.7f;
-            float lean = route ? 0 : Rand(3, 13);
-            Vector3 top = RayAt(a, r, y), bottom = RayAt(a - lean, route ? 19.3f : 18, -1);
-            Vector3[] ring =
-                Enumerable.Range(0, 6).Select(j => RayAt(j * 60 + Rand(0, 26), Rand(.72f, 1.44f), 0)).ToArray();
-            ribs.Column(ring.Select(v => top + v + Vector3.up * Rand(-.65f, .16f)).ToArray(),
-                        ring.Select(v => bottom + v * 1.23f).ToArray());
-        }
-        for (int i = 0; i < 68; i++)
-        {
-            float a = 140 + i * 3.25f;
-            Vector3 tip = RayAt(a, 16.85f, Rand(3, 10.5f)), toe = RayAt(a - Rand(3, 8), 18.6f, -.6f);
-            // Sink the rear fins into the wall to close the gap behind their tips.
-            if (a >= 210 && a <= 234)
-                tip = RayAt(a, 15.3f, tip.y);
-            Vector3[] ring =
-                Enumerable.Range(0, 5).Select(j => RayAt(72 * j + Rand(0, 22), Rand(.55f, 1.28f), 0)).ToArray();
-            ribs.Column(ring.Select(v => tip + v * .76f + Vector3.up * Rand(-1.7f, .4f)).ToArray(),
-                        ring.Select(v => toe + v).ToArray());
-        }
-        ribs.Make(bp, "Flutes", basalt);
-        // Shallow broken faces on the inside of the trail. Leave the walking strip clear.
-        Rock seams = new Rock();
-        for (int i = 0; i < 23; i++)
-        {
-            float a = 8 + i * 3.8f;
-            Vector3 crest = RayAt(a, 15.39f, H - .05f - .33f * Mathf.Sin(i * 13) * Mathf.Sin(i * 13));
-            Vector3 basePoint = RayAt(a - 5, 15.37f, Elevation(a - 8) - .6f);
-            Vector3 side = RayAt(a + 90, 1, 0);
-            Vector3 outwards = RayAt(a, .36f, 0);
-            Vector3[] offsets = { -side * .87f, outwards, side * .72f, -outwards * 2 };
-            seams.Column(offsets.Select(v => crest + v).ToArray(), offsets.Select(v => basePoint + v).ToArray());
-        }
-        seams.Make(bp, "Scarp", basalt);
-        for (int i = 0; i < 32; i++)
-        {
-            float a = 124 + 7.5f * i;
-            Vector3 p = RayAt(a, 15.8f, Rand(11.4f, 12.55f));
-            if (a < 136 || a > 228 && a < 283)
-                continue;
-            P("cliff_ashlands6", p.x, p.y, p.z, a, 0, 0, Rand(.48f, .76f));
-        }
-    }
     static void Dress()
     {
-        Edges();
-        P("AshlandsTree4", -14.65f, H - .26f, 5, 76, 0, 7, .48f);
-        P("Ashlands_Pillar4_tip_broken2", -14.45f, H + .17f, 3.12f, 10);
-        P("Ashlands_Ruins_twist_PillarBaseSmall", -14.65f, H + .45f, .42f, 87, 0, 88);
+
+        P("AshlandsTree4", -14.4f, 16.55f, 7, 64, 0, 6, .43f);
+        P("Ashlands_Pillar4_tip_broken1", -13.77f, H + .18f, 5.85f, 23);
+        P("Ashlands_Pillar4_tip_broken2", -14.55f, H + .48f, 2.05f, 87, 0, 88);
+        P("Skull1", -7, 18, 7.3f, 24);
+        Rock scuff = new Rock();
+        for (int i = 0; i < 46; i++)
+        {
+            float a = Rand(0, 360);
+            Vector3 p = RayAt(a, Rand(10.9f, 14.16f), H + .008f);
+            for (int j = 0; j < 5; j++)
+            {
+                Vector3 q = p + RayAt(a + Rand(82, 146), Rand(.17f, .43f), 0);
+                scuff.Tri(p, q, p + RayAt(a, Rand(.02f, .075f), 0));
+                p = q;
+            }
+        }
+        Material seams =
+            new Material(Shader.Find("Standard")) { name = "Fissures", color = new Color(.082f, .065f, .078f) };
+        scuff.Make(bp, "Fractures", Keep(seams, Folder + "/Fissures.mat"), false);
+        Rock rubble = new Rock();
+        for (int i = 0; i < 90; i++)
+        {
+            float a = Rand(122, 358);
+            Vector3 p = RayAt(a, Rand(14.32f, 15.05f), H - .13f);
+            float r = i < 3 ? .63f : Rand(.08f, .33f);
+            if (i < 3)
+                p = RayAt(231 + i * 5, 14.6f, H - .2f);
+            Vector3[] ring = Enumerable.Range(0, 5).Select(j => p + RayAt(72 * j + i, r, 0)).ToArray();
+            rubble.Column(
+                ring.Select(v => Vector3.Lerp(v, p, .32f) + Vector3.up * (.15f + r * Rand(.27f, .81f))).ToArray(),
+                ring);
+        }
+        // Broken edges and thin ash deposits follow the walking surfaces.
+        Rock ash = new Rock();
+        for (int i = 0; i < 98; i++)
+        {
+            float a = Rand(0, 360);
+            Vector3 p = RayAt(a, Rand(11.4f, 14.05f), H + .004f);
+            Vector3[] rim = Enumerable.Range(0, 8)
+                                .Select(j => p + Quaternion.Euler(0, -a, 0) *
+                                                     Vector3.Scale(RayAt(j * 45, Rand(.22f, 1), 0), V(1, 0, .32f)))
+                                .ToArray();
+            for (int j = 0; j < 8; j++)
+                ash.Tri(p, rim[(j + 1) % 8], rim[j]);
+        }
+        Material dust = new Material(Shader.Find("Standard")) { name = "Ash", color = new Color(.31f, .265f, .27f) };
+        dust.SetFloat("_Glossiness", 0);
+        ash.Make(bp, "AshDrifts", Keep(dust, Folder + "/Ash.mat"), false);
+        for (int i = 0; i < 7; i++)
+            for (int j = 0; j < 9; j++)
+            {
+                float a = First + 17 * i + Rand(-1.95f, 1.95f);
+                Vector3 p = RayAt(a, Lane(a) + Rand(1.98f, 2.54f), H * i / 6 - .15f);
+                float r = Rand(.16f, .4f);
+                Vector3[] ring = Enumerable.Range(0, 5).Select(k => p + RayAt(k * 72 + j * 33, r, 0)).ToArray();
+                rubble.Column(ring.Select(v => Vector3.Lerp(v, p, .22f) + Vector3.up * Rand(.15f, .32f)).ToArray(),
+                              ring);
+            }
+        rubble.Make(bp, "Scree", basalt, false);
         GameObject stone = BuildGrave();
         Rock bones = new Rock();
         for (int i = 0; i < 3; i++)
@@ -96,6 +97,14 @@ public static partial class Choosing258
                                  ring.Select(v => pos + s * end + v * 1.7f - end * .12f).ToArray());
             }
         }
+        for (int j = 0; j < 7; j++)
+        {
+            Vector3 pos = V(-7 + Rand(-.6f, .6f), 18.05f, 7.5f + Rand(-.35f, .35f));
+            Quaternion rot = Quaternion.Euler(0, 53 * j, 90);
+            Vector3[] ring = Enumerable.Range(0, 6).Select(k => rot * RayAt(60 * k, .05f, 0)).ToArray();
+            bones.Column(ring.Select(v => pos + v + rot * Vector3.up * .31f).ToArray(),
+                         ring.Select(v => pos + v - rot * Vector3.up * .31f).ToArray());
+        }
         bones.Make(bp, "Remains", Asset("Skull1").GetComponentInChildren<MeshRenderer>().sharedMaterial, false);
     }
     public static void Build()
@@ -107,7 +116,7 @@ public static partial class Choosing258
             Begin();
             if (!AssetDatabase.IsValidFolder(Folder))
                 AssetDatabase.CreateFolder(Dir, Id + "_Parts");
-            Terrain(true);
+            Terrain();
             Dress();
             string path = Dir + "/" + Id + ".prefab";
             PrefabUtility.SaveAsPrefabAsset(root.gameObject, path);
@@ -119,7 +128,9 @@ public static partial class Choosing258
             for (int i = 1; i <= 3; i++)
                 if (PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(bp.Find("Soul" + i)) != GravePath)
                     throw new Exception("grave link");
-            AssetDatabase.ExportPackage(new[] { path, Folder }, D + Id + ".unitypackage", ExportPackageOptions.Recurse);
+            AssetDatabase.ExportPackage(
+                AssetDatabase.GetDependencies(path, true).Where(p => p == path || p.StartsWith(Folder + "/")).ToArray(),
+                D + Id + ".unitypackage", ExportPackageOptions.Default);
             Checks();
             Pictures("hero");
             log.WriteLine("DONE");
