@@ -11,8 +11,9 @@ internal sealed partial class DiceWindow
     private GameObject panel = null!;
     private GameObject info = null!, dice = null!;
     private RectTransform bar = null!, banner = null!;
-    private Button low = null!, high = null!, minus = null!, plus = null!;
-    private TMP_Text message = null!, wallet = null!, stake = null!, half = null!, sum = null!;
+    private Button low = null!, high = null!, minus = null!, plus = null!, all = null!;
+    private TMP_InputField stake = null!;
+    private TMP_Text message = null!, wallet = null!, allText = null!, half = null!, sum = null!;
     private TMP_Text lowText = null!, highText = null!, help = null!, exit = null!, betTitle = null!, dismiss = null!;
     private Image left = null!, right = null!;
     private static readonly Color Gold = new Color32(255, 208, 112, 255);
@@ -129,12 +130,27 @@ internal sealed partial class DiceWindow
         down.text = "-";
         up.text = "+";
         betTitle = Label(bar, 0, 58, 280, 36, 25);
-        Picture(bar, -57, 13, 34, Coin.m_itemData.GetIcon());
-        stake = Label(bar, 19, 13, 119, 46, 34);
+        RectTransform field = Box(bar, "Amount", 154, 48);
+        Place(field, 0, 13, 154, 48);
+        Image background = field.gameObject.AddComponent<Image>();
+        background.color = new Color(0, 0, 0, .45f);
+        TMP_Text amount = Label(field, 0, 0, 146, 44, 32);
+        amount.textWrappingMode = TextWrappingModes.NoWrap;
+        stake = field.gameObject.AddComponent<TMP_InputField>();
+        stake.targetGraphic = background;
+        stake.textViewport = field;
+        stake.navigation = new Navigation { mode = Navigation.Mode.None };
+        stake.textComponent = amount;
+        stake.contentType = TMP_InputField.ContentType.IntegerNumber;
+        stake.onValidateInput = (_, _, c) => c >= '0' && c <= '9' ? c : '\0';
+        stake.characterLimit = 10;
+        stake.onValueChanged.AddListener(value => SetBet(int.TryParse(value, out int n) ? Math.Max(0, n) : 0));
+        stake.onEndEdit.AddListener(_ => stake.SetTextWithoutNotify(bet.ToString()));
+        all = ActionButton(bar, -236, 134, 144, 56, () => Step(0), out allText, 24);
         wallet = Label(bar, 0, -31, 295, 33, 23);
         wallet.color = Gold;
         half = Label(bar, 0, -70, 900, 34, 23);
-        ActionButton(bar, -527, 134, 126, 56, ToggleInfo, out help);
+        ActionButton(bar, -456, 134, 268, 56, ToggleInfo, out help);
         ActionButton(bar, 500, 134, 180, 56, () => Close(), out exit, 23);
 
         banner = Box(root, "Result", 800, 82);
@@ -193,18 +209,21 @@ internal sealed partial class DiceWindow
         pad = ZInput.IsGamepadActive();
         string Hint(string glyph, string key) => pad ? Localization.instance.Localize(glyph) : key;
         wallet.text = Text("wallet", lastCoins);
-        stake.text = Bet.ToString();
-        half.text = Text("payseven", Bet / 2);
+        if (!stake.isFocused) stake.SetTextWithoutNotify(bet.ToString());
+        stake.interactable = !Busy && !failed;
+        allText.text = Text("all");
+        all.interactable = !Busy && !failed && DiceGame.Limit(lastCoins) > 0;
+        half.text = DiceGame.Valid(bet, lastCoins) ? Text("payseven", bet / 2) : Text("even");
         betTitle.text = Hint(ControllerHints.DPadLeft, "←") + "  " + Text("bet") + "  " + Hint(ControllerHints.DPadRight, "→");
-        help.text = Hint(ControllerHints.ButtonY, "F1") + "  ?";
+        help.text = Hint(ControllerHints.ButtonY, "F1") + "  " + Text("help");
         exit.text = Hint(ControllerHints.ButtonB, "Esc") + "  " + Text("close");
         dismiss.text = Hint(ControllerHints.ButtonY, "Enter") + "  " + Text("close");
-        string pay = "\n<size=65%><color=white>" + Text("payright", Bet * 2) + "</color></size>";
-        lowText.text = Hint(ControllerHints.LeftBumper, "1") + "   " + Text("low") + pay;
-        highText.text = Hint(ControllerHints.RightBumper, "2") + "   " + Text("high") + pay;
+        string pay = !DiceGame.Valid(bet, lastCoins) ? "" : "\n<size=65%><color=white>" + Text("payright", 2L * bet) + "</color></size>";
+        lowText.text = (pad ? Hint(ControllerHints.LeftBumper, "") + "   " : "") + Text("low") + pay;
+        highText.text = (pad ? Hint(ControllerHints.RightBumper, "") + "   " : "") + Text("high") + pay;
         low.interactable = high.interactable = CanBet;
-        minus.interactable = !Busy && !failed && index > 0;
-        plus.interactable = !Busy && !failed && index + 1 < bets.Length && bets[index + 1] <= lastCoins;
+        minus.interactable = !Busy && !failed && bet > 2;
+        plus.interactable = !Busy && !failed && bet < DiceGame.Limit(lastCoins);
         bool over = result != null && !Paid && !failed;
         dice.SetActive(over && result!.First != 0);
         string currency = Localization.instance.Localize(Currency);
@@ -221,7 +240,7 @@ internal sealed partial class DiceWindow
                 r.First + r.Second == 7 ? "seven" : "right", r.Payout == 0 ? r.Bet : r.Payout, currency);
         }
         else message.text = failed ? Text("retry") : Busy ? Text("listen") :
-            !Gambler.Enabled || bets.Length == 0 ? Text("off") : lastCoins < bets[0] ? Text("flat", bets[0], currency) :
-            lastCoins < Bet ? Text("short", Bet, currency) : Text("prompt");
+            !Gambler.Enabled ? Text("off") : lastCoins < 2 ? Text("flat", 2, currency) :
+            lastCoins < bet ? Text("short", bet, currency) : Text("prompt");
     }
 }

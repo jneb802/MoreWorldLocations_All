@@ -1,29 +1,47 @@
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace More_World_Locations_AIO;
 
 internal sealed class DiceRound
 {
-    public string Id = Guid.NewGuid().ToString("N");
-    public long Expires;
+    public string Id = "";
     public int Bet;
     public int Side;
     public int First;
     public int Second;
     public int Payout;
-    public bool Settled;
 }
 
 internal sealed class DiceGame
 {
-    public Dictionary<long, DiceRound> Rounds = new();
+    // One reply per character, only for reconnects in this world session.
+    private readonly Dictionary<long, DiceRound> last = new();
 
-    public static int[] Bets(string list) => list.Split(',')
-        .Select(value => int.TryParse(value, out int n) ? n : 0)
-        .Where(n => n > 0 && n % 2 == 0 && n <= int.MaxValue / 2)
-        .Distinct().OrderBy(n => n).ToArray();
+    public static int Limit(int coins) => Math.Max(0, Math.Min(coins, int.MaxValue / 2)) & ~1;
+    public static bool Valid(int bet, int coins) => bet > 0 && bet % 2 == 0 && bet <= Limit(coins);
+
+    public static bool CanStart(int bet, int coins, bool busy, int lastFrame, int frame) =>
+        !busy && lastFrame != frame && Valid(bet, coins);
+
+    private static readonly int[] Steps = { 1, 2, 5 };
+
+    public static int Step(int bet, int direction, int coins)
+    {
+        int limit = Limit(coins);
+        int previous = Math.Min(2, limit);
+        if (bet < 2) return previous;
+        for (long scale = 10; scale <= limit; scale *= 10)
+        foreach (int factor in Steps)
+        {
+            long step = scale * factor;
+            if (step >= bet && direction < 0) return previous;
+            if (step > limit) return limit;
+            if (step > bet) return (int)step;
+            previous = (int)step;
+        }
+        return direction < 0 ? previous : limit;
+    }
 
     public static bool FirstVisit(Dictionary<string, string> data)
     {
@@ -33,52 +51,40 @@ internal sealed class DiceGame
         return true;
     }
 
-    public static int LimitBet(int[] bets, int index, int coins)
-    {
-        while (index > 0 && (index >= bets.Length || bets[index] > coins)) index--;
-        return Math.Max(0, index);
-    }
-
     public static int Pay(int bet, int side, int total) =>
         total == 7 ? bet / 2 : (total < 7 ? 1 : 2) == side ? 2 * bet : 0;
 
-    public DiceRound? Ask(long player, string receipt, int bet, int side, int[] bets, long now)
+    public DiceRound? Roll(long player, string id, int bet, int side, int coins, Func<int> die)
     {
-        if (side is not (1 or 2) || !bets.Contains(bet)) return null;
-        if (receipt.StartsWith("paid:", StringComparison.Ordinal) ||
-            Rounds.TryGetValue(player, out DiceRound? old) && !old.Settled && old.Expires > now) return null;
-
-        DiceRound round = new() { Bet = bet, Side = side, Expires = now + 30 };
-        Rounds[player] = round;
-        return round;
+        if (!Guid.TryParseExact(id, "N", out _) || !Valid(bet, coins) || side is not (1 or 2)) return null;
+        if (last.TryGetValue(player, out DiceRound? old) && old.Id == id)
+            return old.Bet == bet && old.Side == side ? old : null;
+        DiceRound round = new() { Id = id, Bet = bet, Side = side, First = die(), Second = die() };
+        round.Payout = Pay(bet, side, round.First + round.Second);
+        return last[player] = round;
     }
 
-    public DiceRound? Paid(long player, string id, Func<int> die)
+    // Never roll a second time. Refund a stake if the request did not arrive or the server restarted.
+    public DiceRound? Recover(long player, string id, int bet)
     {
-        if (!Rounds.TryGetValue(player, out DiceRound? round) || round.Id != id) return null;
-        if (round.Settled) return round;
-
-        round.First = die();
-        round.Second = die();
-        round.Payout = Pay(round.Bet, round.Side, round.First + round.Second);
-        round.Settled = true;
-        return round;
+        if (!Guid.TryParseExact(id, "N", out _) || !Valid(bet, bet)) return null;
+        return last.TryGetValue(player, out DiceRound? old) && old.Id == id && old.Bet == bet
+            ? old : new DiceRound { Id = id, Bet = bet, Payout = bet };
     }
 
-    public static string Payment(DiceRound round) => $"paid:{round.Id}:{round.Bet}";
+    public static string Payment(string id, int bet) => $"paid:{id}:{bet}";
 
-    public DiceRound? Recover(long player, string marker, Func<int> die)
+    public static bool Pending(string marker, out string id, out int bet)
     {
-        string[] fields = marker.Split(':');
-        if (fields.Length != 3 || fields[0] != "paid" || !Guid.TryParseExact(fields[1], "N", out _) ||
-            !int.TryParse(fields[2], out int bet) || bet <= 0 || bet % 2 != 0 || bet > int.MaxValue / 2) return null;
-        DiceRound? known = Paid(player, fields[1], die);
-        // Only a successful ledger read can produce a refund.
-        return known ?? new DiceRound { Id = fields[1], Bet = bet, Payout = bet, Settled = true };
+        string[] parts = marker.Split(':');
+        id = parts.Length == 3 ? parts[1] : "";
+        bet = 0;
+        return parts.Length == 3 && parts[0] == "paid" && Guid.TryParseExact(id, "N", out _) &&
+               int.TryParse(parts[2], out bet) && Valid(bet, bet);
     }
 
-    public static bool CanCollect(string marker, DiceRound result, bool dead, bool visible, float remaining) =>
-        result.Settled && marker == Payment(result) && !dead && (!visible || remaining <= 0);
+    public static bool CanCollect(string marker, DiceRound round, bool dead) =>
+        !dead && marker == Payment(round.Id, round.Bet);
 
     // Mark first because inventory callbacks can throw after the mutation.
     // Roll back only when we know that nothing moved.
@@ -87,7 +93,8 @@ internal sealed class DiceGame
     {
         data.TryGetValue(key, out string? previous);
         int before = coins();
-        data[key] = marker;
+        if (marker.Length == 0) data.Remove(key);
+        else data[key] = marker;
         try { transfer(); }
         catch
         {

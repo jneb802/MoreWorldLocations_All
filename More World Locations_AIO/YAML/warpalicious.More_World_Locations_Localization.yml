@@ -2,6 +2,9 @@
 razk_name: Razk
 razk_play: Play dice
 razk_bet: Bet
+razk_help: How to play
+razk_all: All in
+razk_even: Enter a positive even bet within your balance.
 razk_wallet: "You have {0}"
 razk_close: Close
 razk_greet: "Come closer. Try your luck!"

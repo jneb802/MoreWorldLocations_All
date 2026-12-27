@@ -48,14 +48,14 @@ public abstract class TalkingNpc : MonoBehaviour
             {
                 m_didGreet = true;
                 Say(m_randomGreets, "Greet");
-                m_randomGreetFX.Create(transform.position, Quaternion.identity);
+                PlayVoice(m_randomGreetFX);
             }
 
             if (!m_didGreet || m_didGoodbye || distance <= (double)m_byeRange)
                 return;
             m_didGoodbye = true;
             Say(m_randomGoodbye, "Greet");
-            m_randomGoodbyeFX.Create(transform.position, Quaternion.identity);
+            PlayVoice(m_randomGoodbyeFX);
         }
         else
         {
@@ -64,11 +64,13 @@ public abstract class TalkingNpc : MonoBehaviour
         }
     }
 
+    protected virtual void PlayVoice(EffectList voice) => voice.Create(transform.position, Quaternion.identity);
+
     public void RandomTalk()
     {
         if (!Player.m_localPlayer || !m_animator.GetBool(stand) || StoreGui.IsVisible() || DiceWindow.Visible || !Player.IsPlayerInRange(transform.position, m_greetRange)) return;
         Say(m_randomTalk, "Talk");
-        m_randomTalkFX.Create(transform.position, Quaternion.identity);
+        PlayVoice(m_randomTalkFX);
     }
 
     public void Say(List<string> texts, string trigger)

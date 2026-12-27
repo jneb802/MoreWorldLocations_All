@@ -13,19 +13,16 @@ internal sealed partial class DiceWindow : MonoBehaviour
     private string key = "";
     private string token = "";
     private float deadline;
-    private int[] bets = Array.Empty<int>();
-    private int index;
-    private int side;
+    private int bet;
+    private int rollFrame = -1;
     private DiceRound? result;
-    private float reveal;
     private bool failed;
     private int lastCoins;
     private int opened;
     private bool walking;
     private bool pad;
-    private bool CanBet => !Busy && !failed && Gambler.Enabled && bets.Length > 0 && lastCoins >= Bet;
+    private bool CanBet => !Busy && !failed && Gambler.Enabled && DiceGame.Valid(bet, lastCoins);
     private bool Busy => token.Length > 0 || Paid;
-    private int Bet => bets.Length == 0 ? 0 : bets[index];
     private string Marker => player.m_customData.TryGetValue(key, out string value) ? value : "";
     private bool Paid => Marker.StartsWith("paid:", StringComparison.Ordinal);
     private static ItemDrop Coin => StoreGui.instance.m_coinPrefab;
@@ -44,9 +41,7 @@ internal sealed partial class DiceWindow : MonoBehaviour
         npc = host;
         player = Player.m_localPlayer;
         key = "MWL_Razk_" + ZNet.instance.GetWorldUID();
-        bets = DiceGame.Bets(BepinexConfigs.Bets.Value);
-        index = DiceGame.LimitBet(bets, Array.IndexOf(bets, 20), Coins);
-        side = 0;
+        bet = Math.Min(20, DiceGame.Limit(Coins));
         failed = false;
         result = null;
         token = "";
@@ -60,17 +55,16 @@ internal sealed partial class DiceWindow : MonoBehaviour
         player.m_moveDir = Vector3.zero;
         player.m_onDamaged += Damaged;
         BeginView();
-        if (Paid) Send(0);
+        if (DiceGame.Pending(Marker, out string id, out int paid)) Send(id, paid, 0, 0);
         else Refresh();
     }
 
-    private void Send(int bet)
+    private void Send(string id, int amount, int side, int coins)
     {
-        if (Paid && !SaveCharacter()) return;
-        token = Guid.NewGuid().ToString("N");
+        token = id;
         deadline = Time.unscaledTime + 10;
         Refresh();
-        ZRoutedRpc.instance.InvokeRoutedRPC(DiceServer.Request, token, Marker, bet, side);
+        ZRoutedRpc.instance.InvokeRoutedRPC(DiceServer.Request, token, amount, side, coins);
     }
 
     internal static void Answer(string request, DiceRound? round)
@@ -82,39 +76,18 @@ internal sealed partial class DiceWindow : MonoBehaviour
     private void Receive(DiceRound? round)
     {
         token = "";
-        if (round == null)
+        if (round == null || !DiceGame.CanCollect(Marker, round, player.IsDead() || player.GetHealth() <= 0))
         {
             failed = true;
             if (Visible) Refresh();
             return;
         }
-        if (round.Settled)
-        {
-            if (Marker != DiceGame.Payment(round)) return;
-            result = round;
-            side = round.Side;
-            int match = Array.IndexOf(bets, round.Bet);
-            if (match >= 0) index = match;
-            reveal = Time.unscaledTime + 1.4f;
-            Collect();
-        }
-        else if (Visible && !Paid && !player.IsDead() && round.Bet == Bet && round.Side == side && Coins >= Bet)
-        {
-            if (!Transfer(DiceGame.Payment(round), () => player.GetInventory().RemoveItem(Currency, round.Bet))) return;
-            Send(0);
-            return;
-        }
-        if (Visible) Refresh();
-    }
-
-    private void Collect()
-    {
-        if (failed || result == null || !DiceGame.CanCollect(Marker, result, player.IsDead() || player.GetHealth() <= 0, Visible, reveal - Time.unscaledTime)) return;
+        result = round;
         ItemDrop.ItemData stack = Coin.m_itemData.Clone();
         stack.m_dropPrefab = Coin.gameObject;
         stack.m_worldLevel = Game.m_worldLevel;
         bool dropping = false;
-        if (!Transfer(result.Id, () => DiceGame.Deliver(result.Payout, stack.m_shared.m_maxStackSize, amount =>
+        if (!Transfer("", () => DiceGame.Deliver(result.Payout, stack.m_shared.m_maxStackSize, amount =>
         {
             ItemDrop.ItemData item = stack.Clone();
             item.m_stack = amount;
@@ -124,8 +97,12 @@ internal sealed partial class DiceWindow : MonoBehaviour
             dropping = true;
             ItemDrop.DropItem(stack, left, player.transform.position + Vector3.up * 0.5f, Quaternion.identity);
         }), () => dropping)) return;
-        SaveCharacter();
-        if (Visible) Refresh();
+        bet = Math.Min(round.Bet, DiceGame.Limit(Coins));
+        if (Visible)
+        {
+            Refresh();
+            if (npc && round.First != 0) npc.Result(round);
+        }
     }
 
     private bool Transfer(string marker, Action change, Func<bool>? dropping = null)
@@ -138,33 +115,9 @@ internal sealed partial class DiceWindow : MonoBehaviour
         catch (Exception error)
         {
             failed = true;
-            Debug.LogError($"MWL Razk transfer failed for {player.GetPlayerID()}, round {marker}, marker {Marker}, payout {result?.Payout}: {error}");
-            SaveCharacter();
+            Debug.LogError($"MWL Razk transfer failed: {error}");
             if (Visible) Refresh();
             return false;
-        }
-    }
-
-    private bool SaveCharacter()
-    {
-        // Saving the character resets the host's world autosave timer too.
-        Game game = Game.instance;
-        float timer = game.m_saveTimer;
-        try
-        {
-            game.SavePlayerProfile(false);
-            return true;
-        }
-        catch (Exception error)
-        {
-            Debug.LogError($"MWL Razk could not save the character: {error}");
-            failed = true;
-            if (Visible) Refresh();
-            return false;
-        }
-        finally
-        {
-            game.m_saveTimer = timer;
         }
     }
 
@@ -181,7 +134,6 @@ internal sealed partial class DiceWindow : MonoBehaviour
         if (player) player.m_onDamaged -= Damaged;
         if (!panel || !panel.activeSelf) return;
         panel.SetActive(false);
-        if (player && player == Player.m_localPlayer) Collect();
     }
 
     private static bool Moving() => ZInput.GetButton("Forward") || ZInput.GetButton("Backward") ||
@@ -224,24 +176,29 @@ internal sealed partial class DiceWindow : MonoBehaviour
             failed = true;
             Refresh();
         }
-        if (result != null && Paid) Collect();
         if (Coins != lastCoins || pad != ZInput.IsGamepadActive() || low.interactable != CanBet) Refresh();
     }
 
     private void Roll(int choice)
     {
-        if (!Visible || info.activeSelf || Interrupted() || !CanBet || Coins < Bet) return;
-        side = choice;
+        if (!Visible || info.activeSelf || Interrupted() || failed || !Gambler.Enabled) return;
+        int coins = Coins;
+        if (!DiceGame.CanStart(bet, coins, Busy, rollFrame, Time.frameCount)) return;
+        rollFrame = Time.frameCount;
         result = null;
-        Send(Bet);
+        string id = Guid.NewGuid().ToString("N");
+        int amount = bet;
+        if (!Transfer(DiceGame.Payment(id, amount), () => player.GetInventory().RemoveItem(Currency, amount))) return;
+        Send(id, amount, choice, coins);
+        npc.ThrowDice();
     }
 
-    private void Step(int delta)
+    private void Step(int delta) => SetBet(delta == 0 ? DiceGame.Limit(Coins) : DiceGame.Step(bet, delta, Coins));
+
+    private void SetBet(int amount)
     {
         if (info.activeSelf || Busy || failed) return;
-        int next = DiceGame.LimitBet(bets, index + delta, Coins);
-        if (next == index) return;
-        index = next;
+        bet = amount;
         result = null;
         Refresh();
     }
@@ -266,8 +223,8 @@ internal sealed partial class DiceWindow : MonoBehaviour
         }
         else if (Press("JoyDPadLeft") || ZInput.GetKeyDown(KeyCode.LeftArrow)) current.Step(-1);
         else if (Press("JoyDPadRight") || ZInput.GetKeyDown(KeyCode.RightArrow)) current.Step(1);
-        else if (Press("JoyTabLeft") || ZInput.GetKeyDown(KeyCode.Alpha1)) current.Roll(1);
-        else if (Press("JoyTabRight") || ZInput.GetKeyDown(KeyCode.Alpha2)) current.Roll(2);
+        else if (Press("JoyTabLeft")) current.Roll(1);
+        else if (Press("JoyTabRight")) current.Roll(2);
     }
 }
 

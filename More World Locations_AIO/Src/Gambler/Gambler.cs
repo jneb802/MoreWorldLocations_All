@@ -1,3 +1,4 @@
+using System.Collections;
 using Jotunn.Configs;
 using UnityEngine;
 
@@ -25,6 +26,73 @@ internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
             new LocationConfig { ExteriorRadius = location.m_interiorRadius });
         Transform model = room.Find("MWL_Razk");
         if (model && !model.GetComponent<Gambler>()) model.gameObject.AddComponent<Gambler>();
+    }
+
+    private readonly EffectList paid = new(), dice = new(), win = new(), large = new(), seven = new();
+    private readonly EffectList surprised = new(), laugh = new();
+    private float nextVoice;
+
+    private new void Start()
+    {
+        base.Start();
+        if (!ZNetScene.instance) return;
+        foreach ((EffectList effect, string name) in new[]
+        {
+            (paid, "sfx_coins_placed"),
+            (dice, "sfx_bones_pick"),
+            (win, "sfx_coins_pile_placed"),
+            (large, "sfx_coins_pile_destroyed"),
+            (seven, "sfx_coins_placed"),
+            (m_randomGreetFX, "sfx_goblin_idle"),
+            (m_randomTalkFX, "sfx_goblin_alerted"),
+            (m_randomGoodbyeFX, "sfx_goblin_idle"),
+            (laugh, "sfx_goblin_idle"),
+            (surprised, "sfx_goblin_alerted")
+        })
+        {
+            GameObject prefab = ZNetScene.instance.GetPrefab(name);
+            if (prefab && prefab.GetComponent<ZSFX>())
+                effect.m_effectPrefabs = new[] { new EffectList.EffectData { m_prefab = prefab } };
+        }
+    }
+
+    private void Play(EffectList effect)
+    {
+        // These prefabs have a ZNetView. Each listener plays only their own effects.
+        bool previous = ZNetView.m_forceDisableInit;
+        try
+        {
+            ZNetView.m_forceDisableInit = true;
+            effect.Create(transform.position + Vector3.up * .5f, Quaternion.identity);
+        }
+        finally { ZNetView.m_forceDisableInit = previous; }
+    }
+
+    protected override void PlayVoice(EffectList voice)
+    {
+        if (Time.unscaledTime < nextVoice) return;
+        nextVoice = Time.unscaledTime + 5f;
+        Play(voice);
+    }
+
+    internal void ThrowDice()
+    {
+        Play(paid);
+        StartCoroutine(After(.1f, dice));
+    }
+
+    internal void Result(DiceRound round)
+    {
+        if (round.Payout == 0) StartCoroutine(After(.35f, null, laugh));
+        else if (round.Payout < round.Bet) StartCoroutine(After(.35f, seven));
+        else StartCoroutine(After(.35f, round.Payout >= 1000 ? large : win, surprised));
+    }
+
+    private IEnumerator After(float delay, EffectList? effect, EffectList? voice = null)
+    {
+        yield return new WaitForSecondsRealtime(delay);
+        if (effect != null) Play(effect);
+        if (voice != null) PlayVoice(voice);
     }
 
     private void Awake()

@@ -1,21 +1,20 @@
-using System;
-using System.IO;
-using BepInEx;
 using HarmonyLib;
 using Newtonsoft.Json;
-using UnityEngine;
 
 namespace More_World_Locations_AIO;
 
 [HarmonyPatch(typeof(ZNetScene), nameof(ZNetScene.Awake))]
 internal static class DiceServer
 {
-    internal const string Request = "MWL_RazkRequest";
+    internal const string Request = "MWL_RazkRoll";
     private const string Reply = "MWL_RazkReply";
+
+    private static DiceGame game = null!;
 
     private static void Postfix()
     {
-        ZRoutedRpc.instance.Register<string, string, int, int>(Request, Receive);
+        game = new DiceGame();
+        ZRoutedRpc.instance.Register<string, int, int, int>(Request, Receive);
         ZRoutedRpc.instance.Register<string, string>(Reply, Answer);
     }
 
@@ -25,40 +24,16 @@ internal static class DiceServer
         DiceWindow.Answer(token, JsonConvert.DeserializeObject<DiceRound>(json));
     }
 
-    // A zero bet recovers a payment.
-    private static void Receive(long sender, string token, string marker, int bet, int side)
+    private static void Receive(long sender, string token, int bet, int side, int coins)
     {
-        if (!ZNet.instance.IsServer() || sender == 0 || token.Length != 32 || marker.Length > 48) return;
+        if (!ZNet.instance.IsServer() || sender == 0 || token.Length != 32) return;
         long player = sender == ZNet.GetUID() && Player.m_localPlayer
             ? Player.m_localPlayer.GetPlayerID() : ShipmentManager.GetSenderPlayerID(sender);
         if (player == 0) return;
 
-        DiceRound? result = null;
-        try
-        {
-            string path = Path.Combine(Paths.ConfigPath, $"MWL_Razk_{ZNet.instance.GetWorldUID()}.json");
-            DiceGame game;
-            try { game = JsonConvert.DeserializeObject<DiceGame>(File.ReadAllText(path)) ?? throw new InvalidDataException(path); }
-            catch (FileNotFoundException) { game = new DiceGame(); }
-            if (bet == 0)
-                result = game.Recover(player, marker, () => UnityEngine.Random.Range(1, 7));
-            else if (bet > 0 && Gambler.Enabled)
-                result = game.Ask(player, marker, bet, side, DiceGame.Bets(BepinexConfigs.Bets.Value),
-                    DateTimeOffset.UtcNow.ToUnixTimeSeconds());
-
-            if (result != null)
-            {
-                string temp = path + ".tmp";
-                File.WriteAllText(temp, JsonConvert.SerializeObject(game));
-                if (File.Exists(path)) File.Replace(temp, path, null);
-                else File.Move(temp, path);
-            }
-        }
-        catch (Exception error)
-        {
-            Debug.LogError($"MWL Razk could not process round: {error}");
-            result = null;
-        }
+        // Remote inventories live on the client. Validate the pre-payment count sent with the stake.
+        DiceRound? result = side == 0 ? game.Recover(player, token, bet) :
+            Gambler.Enabled ? game.Roll(player, token, bet, side, coins, () => UnityEngine.Random.Range(1, 7)) : null;
         ZRoutedRpc.instance.InvokeRoutedRPC(sender, Reply, token, JsonConvert.SerializeObject(result));
     }
 }
