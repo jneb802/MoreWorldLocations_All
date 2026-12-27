@@ -516,6 +516,9 @@ asset locations:
 - asset ID: 8e12a9338e12a9338e12a9338e12a933
   bundle: bfd_modular7
   path in bundle: Assets/WarpProjects/Dungeons/UndergroundRuins/Rooms/BFD_Modular7.prefab
+- asset ID: 670956bd670956bd670956bd670956bd
+  bundle: mwl_treefort1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TreeFort1.prefab
 - asset ID: 8e1ae8638e1ae8638e1ae8638e1ae863
   bundle: mwl_swamptreehut1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTreeHut1.prefab
