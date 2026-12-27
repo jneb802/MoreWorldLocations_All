@@ -10,12 +10,21 @@ public static partial class Fort259
     {
         foreach (float offset in new[] { 0, .16f, -.16f })
         {
-            float x = 7 + offset;
-            Line("log", offset,
-                 new[] { V(x, 0, -16.5f), V(x, 0, -16.08f), V(x, 1, -14.08f), V(x, 1.32f, -13.7f), V(x, 1.32f, -8.3f),
-                         V(x, 1, -7.92f), V(x, 0, -5.92f), V(x, 0, -5.6f) }
-                     .Select(p => V(2, -.32f, -11) + Quaternion.Euler(0, -22.5f, 0) * (p - V(7, 0, -11)))
-                     .ToArray());
+            float x = offset * 5;
+            Vector3 B(float z, float y) => V(2, 0, -11) + Quaternion.Euler(0, -22.5f, 0) * V(x, y, z);
+            System.Collections.Generic.List<Vector3> trace =
+                new System.Collections.Generic.List<Vector3> { B(-5.45f, -.22f), B(-5, -.22f) };
+            // Recorded X,Z are unchanged. Replace failed or submerged Y with the new surface.
+            if (offset == 0)
+                trace.AddRange(new[] { V(3.49f, .32f, -14.62f), V(3.48f, .49f, -14.27f), V(3.38f, .49f, -14.27f) });
+            trace.Add(B(-3, .78f));
+            if (offset > 0)
+                trace.AddRange(new[] { V(2.98f, .78f, -10.67f), V(3.09f, .78f, -10.42f) });
+            if (offset < 0)
+                trace.AddRange(new[] { V(1.89f, .78f, -13.82f), V(.89f, .78f, -11.32f), V(.89f, .78f, -11.22f),
+                                       V(-.11f, .78f, -9.02f) });
+            trace.AddRange(new[] { B(3, .78f), B(5, -.22f), B(5.45f, -.22f) });
+            Line("crossing", x, trace.ToArray());
             float o = offset;
             Line("tower", o,
                  new[] { V(1, 0, -3 + o), V(0, 0, -3 + o), V(-8, 4, -3 + o), V(-9 + o, 4, -3 + o), V(-9 + o, 4, 5 + o),

@@ -50,16 +50,12 @@ public static partial class Fort259
         mud.m_square = false;
         for (int x = -3; x <= 11; x += 2)
             Land(x, -11, -.72f, 1, 2.5f, true);
-        Land(3, -15, -.32f, 2, 0, true);
-        Land(1, -7, -.32f, 2, 0, true);
-        Land(4, -17, -.10f, 1, 0, true);
-        Land(6, -16, -.10f, 1, 0, true);
+        Land(4, -16, -.10f, 3, 0, true);
+        Land(0, -6, -.10f, 2, 0, true);
         Land(2, -2, 0, 2, 0);
-        Land(0, -5, -.10f, 1, 0, true);
         P("SwampTree1", -6, 0, 10.2f, 72);
         P("SwampTree1", -10.8f, 0, 2.4f, 72);
         P("SwampTree1", -1.2f, 0, 10.4f, 174);
-        P("SwampTree1_log", 2, .34f, -11, -22.5f);
         P("gas_flame", 9.5f, .5f, 12.5f);
     }
     static void Box(float x, float y, float z, float w, float h, float d, float angle = 0)
@@ -112,7 +108,8 @@ public static partial class Fort259
             }
         }
     }
-    static Vector3[] Probes() => new[] { V(2, 1, -11),  V(-2, -.72f, -11), V(8, -.72f, -11), V(1, 0, -3), V(-9, 4, -3),
-                                         V(-6, 4, 1),   V(-9, 4, 5),       V(1, 8, -1),      V(-4, 8, 1), V(-7, 8, 1),
-                                         V(-12, 13, 7), V(1, 0, 13),       V(13, 0, 13) };
+    static Vector3[] Probes() => new[] { V(2, .78f, -11), V(-2, -.72f, -11), V(8, -.72f, -11), V(1, 0, -3),
+                                         V(-9, 4, -3),    V(-6, 4, 1),       V(-9, 4, 5),      V(1, 8, -1),
+                                         V(-4, 8, 1),     V(-7, 8, 1),       V(-12, 13, 7),    V(1, 0, 13),
+                                         V(13, 0, 13) };
 }

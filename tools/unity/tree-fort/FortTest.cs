@@ -119,7 +119,10 @@ public static partial class Fort259
                 }
             Ground((x, z) => -.58f + .24f * Mathf.PerlinNoise(x * .3f, z * .3f));
             if (pictures)
+            {
                 Pictures("fort");
+                Ship260.Run();
+            }
             log.WriteLine("DONE");
         }
     }

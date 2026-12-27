@@ -65,7 +65,21 @@ public static partial class Fort259
             P("wood_stair", -1 - 2 * i, 8 + i, 7, 90);
         foreach (int s in new[] { -1, 1 })
         {
-            P("wood_stair", 2 - s * 1.561f, -.32f, -11 + s * 3.77f, s > 0 ? -22.5f : 157.5f);
+            // Keep the diagonal. Fixed log stringers carry both plank lanes.
+            void Bridge(string name, float x, float y, float z, float yaw = 0)
+            {
+                Vector3 p = V(2, 0, -11) + Quaternion.Euler(0, -22.5f, 0) * V(x, y, z);
+                P(name, p.x, p.y, p.z, yaw - 22.5f);
+            }
+            foreach (int x in new[] { -1, 1 })
+            {
+                Bridge("wood_stair", x, -.22f, s * 4, s > 0 ? 0 : 180);
+                Bridge("wood_floor", x, .78f, s * 2);
+                if (s == 1) Bridge("wood_wall_log_4x0.5", x, .49f, 0, 90);
+                Bridge("wood_pole2", x, -.5f, s * 2);
+                if (s == 1)
+                    Bridge("wood_floor", x, .78f, 0);
+            }
             // The front half of the lower roof projects past the upper deck.
             foreach (int j in new[] { 1, 3 })
             {
