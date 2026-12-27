@@ -103,7 +103,7 @@ public static partial class Fort259
                                  (walkMask & (1 << c.gameObject.layer)) != 0)
                      .ToArray();
         solidBoxes = solids.Select(c => c.bounds).ToArray();
-        Vector3 origin = bp.position, start = Bone ? V(6, 0, 0) : V(4, -.42f, -16);
+        Vector3 origin = bp.position, start = Ships ? V(0, 0, -13) : Bone ? V(6, 0, 0) : V(4, -.42f, -16);
         int mid = Mathf.CeilToInt((Bone ? 26 : 17) / cell), size = mid * 2 + 1;
         List<Foot>[
             ,

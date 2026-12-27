@@ -134,7 +134,7 @@ public static partial class Fort259
             Ferns(scene);
 
         if (Ships)
-            Man(scene, 1, -.38f, -10, 0);
+            Man(scene, 4, 0, -10, -20);
         else if (Hall)
             Man(scene, 0, .12f, -16, 0);
         else if (Bone)
