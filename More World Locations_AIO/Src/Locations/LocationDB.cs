@@ -38,6 +38,7 @@ public static class LocationDB
         Register(LocationDefinitions.Plains);
         Register(LocationDefinitions.Mistlands);
         Register(LocationDefinitions.Ashlands);
+        ChoosingSite.Register();
         Register(LocationDefinitions.Dungeons);
 
         if (PortInit.EnablePortLocations.Value != PortInit.Toggle.Off)

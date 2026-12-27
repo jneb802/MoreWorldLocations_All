@@ -8,7 +8,7 @@ namespace More_World_Locations_AIO.Utils;
 public partial class LocationCustomPrefabs
 {
     private const string Grave = "GraveStone_CharredTwitcherNest";
-    private static readonly string[] RidgeCopies = { "cliff_ashlands5", Grave };
+    private static readonly string[] RidgeCopies = { "cliff_ashlands5", "cliff_ashlands2", "cliff_ashlands6", Grave };
 
     public static void AddLastChoosingPrefabs()
     {
@@ -38,7 +38,7 @@ public partial class LocationCustomPrefabs
                 continue;
             }
 
-            // The summit wedge rests on rock. Its pivot is above terrain.
+            // Anchor the perch, cover and return path.
             physics.m_fall = false;
             physics.m_pushUp = false;
             // Preserve colliders and network identity. Neither the perch nor a grave
@@ -55,6 +55,7 @@ public partial class LocationCustomPrefabs
                 effect.name = "fx_Brazier_flames";
                 effect.localPosition = Vector3.up * 1.52f;
                 effect.gameObject.SetActive(true);
+                copy.AddComponent<ChoosingGrave>();
             }
             manager.AddPrefab(new CustomPrefab(copy, false));
         }
