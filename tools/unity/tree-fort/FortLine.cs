@@ -65,7 +65,10 @@ public static partial class Fort259
                     step = Mathf.Max(dy, step);
                     bool sweep = n == 0 || (prev.y < p.y ? Pass(prev, p) : Pass(p, prev));
                     if (h.normal.y < .788011f)
-                        steep++;
+                    {
+                        if (steep++ < 2)
+                            log.WriteLine($"STEEP {goal} at {p} normal {h.normal} {h.collider.name}");
+                    }
                     if (Bone && p.y < -.55f || !clear || !sweep || dy > .3001f ||
                         Mathf.Abs(p.y - goal.y) > (Bone && goal.y == 0 && p.y < 0 ? .55f : .30f))
                     {

@@ -10,7 +10,7 @@ using U = UnityEngine.Object;
 public static partial class Fort259
 {
     static string Id = "MWL_TreeFort1";
-    static bool Bone => Id == "MWL_BonePit1";
+    static bool Bone => Hall || Id == "MWL_BonePit1";
     const string Dir = "Assets/WarpProjects/More World Locations/Swamp";
     static string D;
     static StreamWriter log;

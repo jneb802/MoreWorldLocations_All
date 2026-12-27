@@ -201,16 +201,23 @@ public static partial class Fort259
         {
             string prefix = i == 0 ? "" : "night-";
             scene.Find("preview player").gameObject.SetActive(true);
-            Shot(prefix + "main", V(1.4f, 7.9f, -20.8f), V(-5.2f, 2.25f, -4), 43);
-            scene.Find("preview player").gameObject.SetActive(false);
+            if (Hall)
+                HallShots(prefix, scene);
+            else
+            {
+                Shot(prefix + "main", V(1.4f, 7.9f, -20.8f), V(-5.2f, 2.25f, -4), 43);
+                scene.Find("preview player").gameObject.SetActive(false);
+                if (labelOnly)
+                    break;
+                Shot(prefix + "stairs", V(-3, 13, -17), V(-5, 1, -11), 62);
+                Shot(prefix + "court", V(5, 1.65f, -6), V(-6, 2.4f, 3), 65);
+                Shot(prefix + "passage", V(-5.6f, 1.65f, -10.9f), V(-11, 1.9f, -9.6f), 64);
+                Shot(prefix + "chest", V(-4, 1.65f, 7.5f), V(-8.9f, 1.6f, 9.9f), 58);
+                Shot(prefix + "far", V(39, 1.6f, -9), V(-6, 3, 0), 32);
+                Shot(prefix + "plan", V(0, 39, -1), Vector3.zero, 51);
+            }
             if (labelOnly)
                 break;
-            Shot(prefix + "stairs", V(-3, 13, -17), V(-5, 1, -11), 62);
-            Shot(prefix + "court", V(5, 1.65f, -6), V(-6, 2.4f, 3), 65);
-            Shot(prefix + "passage", V(-5.6f, 1.65f, -10.9f), V(-11, 1.9f, -9.6f), 64);
-            Shot(prefix + "chest", V(-4, 1.65f, 7.5f), V(-8.9f, 1.6f, 9.9f), 58);
-            Shot(prefix + "far", V(39, 1.6f, -9), V(-6, 3, 0), 32);
-            Shot(prefix + "plan", V(0, 39, -1), Vector3.zero, 51);
             sun.intensity = .25f;
             sun.color = new Color(.39f, .53f, .84f);
             Shader.SetGlobalColor("_SunColor", sun.color * sun.intensity);
