@@ -1,0 +1,108 @@
+using UnityEngine;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine.Rendering;
+using System;
+using System.IO;
+using System.Linq;
+using System.Collections.Generic;
+using U = UnityEngine.Object;
+public static partial class Choosing258
+{
+    const string Folder = Dir + "/" + Id + "_Parts";
+    static Transform Child(Transform parent, string name, Vector3 p)
+    {
+        Transform t = new GameObject(name).transform;
+        t.SetParent(parent, false);
+        t.localPosition = p;
+        return t;
+    }
+    static T Keep<T>(T obj, string path)
+        where T : U
+    {
+        T old = AssetDatabase.LoadAssetAtPath<T>(path);
+        if (!old)
+        {
+            AssetDatabase.CreateAsset(obj, path);
+            return obj;
+        }
+        EditorUtility.CopySerialized(obj, old);
+        EditorUtility.SetDirty(old);
+        U.DestroyImmediate(obj);
+        return old;
+    }
+    // Use continuous surfaces for the broken basalt. Split vertices for sharp edges and project stone in metres.
+    class Rock
+    {
+        readonly List<Vector3> points = new List<Vector3>();
+        readonly List<Vector2> uv = new List<Vector2>();
+        public void Tri(Vector3 a, Vector3 b, Vector3 c)
+        {
+            Vector3 n = Vector3.Cross(b - a, c - a).normalized;
+            if (n.sqrMagnitude < .1f)
+                return;
+            foreach (Vector3 v in new[] { a, b, c })
+            {
+                points.Add(v);
+                uv.Add((Mathf.Abs(n.y) > .7f              ? new Vector2(v.x, v.z)
+                        : Mathf.Abs(n.x) > Mathf.Abs(n.z) ? new Vector2(v.z, v.y)
+                                                          : new Vector2(v.x, v.y)) /
+                       6);
+            }
+        }
+        public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
+        {
+            Tri(a, b, c);
+            Tri(c, d, a);
+        }
+        public Transform Make(Transform parent, string name, Material mat, bool solid = true)
+        {
+            string path = Folder + "/" + name + ".asset";
+            Mesh m = save ? AssetDatabase.LoadAssetAtPath<Mesh>(path) : null;
+            if (m)
+                m.Clear();
+            else
+                m = new Mesh { name = name };
+            m.SetVertices(points);
+            m.SetUVs(0, uv);
+            m.SetTriangles(Enumerable.Range(0, points.Count).ToArray(), 0);
+            m.RecalculateNormals();
+            m.RecalculateTangents();
+            m.RecalculateBounds();
+            if (save)
+            {
+                if (!EditorUtility.IsPersistent(m))
+                    AssetDatabase.CreateAsset(m, path);
+                else
+                    EditorUtility.SetDirty(m);
+                m.UploadMeshData(false);
+            }
+            Transform t = Child(parent, name, Vector3.zero);
+            t.gameObject.AddComponent<MeshFilter>().sharedMesh = m;
+            t.gameObject.AddComponent<MeshRenderer>().sharedMaterial = mat;
+            if (solid)
+                t.gameObject.AddComponent<MeshCollider>().sharedMesh = m;
+            return t;
+        }
+        // Rings are counterclockwise in XZ. The outer face normal is tangent cross up.
+        public void Column(Vector3[] upper, Vector3[] lower)
+        {
+            Vector3 hi = upper.Aggregate(Vector3.zero, (a, b) => a + b) / upper.Length;
+            Vector3 lo = lower.Aggregate(Vector3.zero, (a, b) => a + b) / lower.Length;
+            for (int i = 0; i < upper.Length; i++)
+            {
+                int j = (i + 1) % upper.Length;
+                Tri(hi, upper[j], upper[i]);
+                Tri(lo, lower[i], lower[j]);
+                Quad(lower[i], upper[i], upper[j], lower[j]);
+            }
+        }
+    }
+    static Vector3 RayAt(float deg, float r, float y)
+    {
+        float a = deg * Mathf.Deg2Rad;
+        return V(Mathf.Sin(a) * r, y, -Mathf.Cos(a) * r);
+    }
+    static float Rand(float a, float b) => UnityEngine.Random.Range(a, b);
+    static bool save;
+}
