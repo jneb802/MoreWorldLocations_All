@@ -960,3 +960,6 @@ asset locations:
 - asset ID: 2671affb996f47aeb43746453c1783da
   bundle: mwl_vinefalllanding1
   path in bundle: Assets/MWL_VinefallLanding1/MWL_VinefallLanding1.prefab
+- asset ID: 269afe52b72c4f52ae11471ca3069a19
+  bundle: mwl_cindercut1
+  path in bundle: Assets/MWL_CinderCut1/MWL_CinderCut1.prefab
