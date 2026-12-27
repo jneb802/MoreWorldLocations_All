@@ -7,17 +7,78 @@ namespace More_World_Locations_AIO;
 internal static class SitePlacement
 {
     internal const string Ferry = "MWL_LastFerry1";
+    internal const string Vinefall = "MWL_VinefallLanding1";
     internal const string Cave = "MWL_CrystalCave2";
 
     // Vanilla checks separation after biome, altitude and terrain delta.
     // Reject here so the generator retries without counting a skipped location.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
-    private static void CheckSite(SoftReferenceableAssets.AssetID assetID, Vector3 p, bool maxGroup, ref bool __result)
+    private static void CheckSite(ZoneSystem __instance, SoftReferenceableAssets.AssetID assetID, Vector3 p, bool maxGroup, ref bool __result)
     {
         if (__result || maxGroup) return;
         string name = SoftReferenceableAssets.Runtime.GetAssetName(assetID);
-        if (name != null && UsesRule(name))
-            __result = !FindHeading(name, p, out _);
+        // Sunken Charred ruins are generated after priority locations. Let
+        // vanilla retry a ruin if its footprint would block an existing pier.
+        if (p.z < -6200 && p.y < 30 && name != null &&
+            name.StartsWith("CharredRuins", System.StringComparison.Ordinal))
+        {
+            Vector3 center = ZoneSystem.GetZonePos(ZoneSystem.GetZone(p));
+            __result = Approach(__instance, center, out Quaternion rotation, out int zone) &&
+                       Mathf.Abs((Quaternion.Inverse(rotation) * (p - center)).x - 5) < (zone == 4 ? 36 : 26);
+            return;
+        }
+        if (name == null || !UsesRule(name)) return;
+        __result = !FindHeading(name, p, out Quaternion heading) ||
+                   (name == Vinefall && !ChannelFree(__instance, p, heading));
+    }
+
+    // A level seabed can still have a tower in the next zone. Reject the
+    // landing instead of moving the tower. Do not change heading at spawn.
+    private static bool ChannelFree(ZoneSystem zones, Vector3 origin, Quaternion heading)
+    {
+        Quaternion inverse = Quaternion.Inverse(heading);
+        for (int i = 1; i <= 4; ++i)
+        {
+            Vector3 center = origin + heading * new Vector3(0, 0, -64 * i);
+            if (!zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(center), out ZoneSystem.LocationInstance site)) continue;
+            Vector3 offset = inverse * (site.m_position - origin);
+            float margin = i == 4 ? 24 : 10;
+            if (Mathf.Abs(offset.x - 5) < site.m_location.m_exteriorRadius + margin) return false;
+        }
+        return true;
+    }
+
+    private static bool Approach(ZoneSystem zones, Vector3 zoneCenterPos, out Quaternion heading, out int zone)
+    {
+        heading = Quaternion.identity;
+        zone = 0;
+        for (int i = 1; i <= 4; ++i)
+        for (int side = 0; side < 4; ++side)
+        {
+            Vector3 direction = Quaternion.Euler(0, side * 90, 0) * Vector3.forward;
+            Vector3 center = zoneCenterPos + direction * (64 * i);
+            if (!zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(center), out ZoneSystem.LocationInstance site) ||
+                site.m_location.m_prefabName != Vinefall || !FindHeading(Vinefall, site.m_position, out heading) ||
+                Vector3.Dot(heading * Vector3.forward, direction) < 0.99f) continue;
+            zone = i;
+            return true;
+        }
+        return false;
+    }
+
+    // Vanilla clears only the home zone. Keep new spires off the approach
+    // even when the player loads these sea zones first.
+    [HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "PlaceVegetation")]
+    private static void ClearApproach(ZoneSystem __instance, Vector3 zoneCenterPos, System.Collections.IList clearAreas)
+    {
+        if (zoneCenterPos.z > -6200 || !Approach(__instance, zoneCenterPos, out Quaternion heading, out int zone)) return;
+        // ZoneSystem.ClearArea is private.
+        System.Type area = clearAreas.GetType().GetGenericArguments()[0];
+        for (int d = -24; d <= 24; d += 16)
+        {
+            Vector3 point = zoneCenterPos + heading * new Vector3(5, 0, d);
+            clearAreas.Add(System.Activator.CreateInstance(area, point, zone == 4 ? 24f : 14f));
+        }
     }
 
     // The proxy carries this rotation to clients. Never rotate it again.
@@ -38,7 +99,7 @@ internal static class SitePlacement
     };
 
     private static bool UsesRule(string name) =>
-        name == Ferry || name == Cave ||
+        name == Ferry || name == Cave || name == Vinefall ||
         (name is { Length: 9 } && name.StartsWith("MWL_Port", System.StringComparison.Ordinal) &&
          name[8] >= '1' && name[8] <= '8');
 
@@ -86,6 +147,41 @@ internal static class SitePlacement
         return clearance;
     }
 
+    // The pier faces -Z. The prefab grades the harbour through Z = -34.
+    private static float ScoreLanding(WorldGenerator world, Vector3 origin, Quaternion rotation)
+    {
+        float Height(float x, float z)
+        {
+            Vector3 p = origin + rotation * new Vector3(x, 0, z);
+            // HeightmapBuilder blends the biomes of the four zone corners.
+            float u = Mathf.Floor((p.x + 32) / 64) * 64 - 32;
+            float v = Mathf.Floor((p.z + 32) / 64) * 64 - 32;
+            float HeightAt(float a, float b) =>
+                world.GetBiomeHeight(world.GetBiome(a, b), p.x, p.z, out _);
+            float t = Mathf.SmoothStep(0, 1, (p.x - u) / 64);
+            return Mathf.Lerp(Mathf.Lerp(HeightAt(u, v), HeightAt(u + 64, v), t),
+                Mathf.Lerp(HeightAt(u, v + 64), HeightAt(u + 64, v + 64), t),
+                Mathf.SmoothStep(0, 1, (p.z - v) / 64));
+        }
+
+        Vector3 back = origin + rotation * new Vector3(-4, 0, 18);
+        float bank = world.GetHeight(back.x, back.z, out Color lava);
+        if (bank < 30.3f || bank > 36 || lava.a > 0.2f || Height(5, -34) > 27) return 0;
+
+        float clearance = 30;
+        for (int d = 34; d <= 274; d += 2)
+        for (int x = 1; x <= 9; x += 2)
+        {
+            float depth = 30 - Height(x, -d);
+            if (depth < 2.5f) return 0;
+            clearance = Mathf.Min(clearance, depth);
+        }
+        for (int d = 226; d <= 274; d += 8)
+        for (int x = -19; x <= 29; x += 8)
+            if (Height(x, -d) > 25) return 0;
+        return clearance;
+    }
+
     // Use world heights at both stages so zone loading order and random terrain
     // samples do not change the heading.
     private static bool FindHeading(string name, Vector3 origin, out Quaternion heading)
@@ -108,6 +204,12 @@ internal static class SitePlacement
             if (port >= 0)
             {
                 score = ScorePort(world, origin, rotation, port);
+                if (score <= best) continue;
+            }
+            else if (name == Vinefall)
+            {
+                if (i % 4 != 0) continue;
+                score = ScoreLanding(world, origin, rotation);
                 if (score <= best) continue;
             }
             else if (name == Ferry)
