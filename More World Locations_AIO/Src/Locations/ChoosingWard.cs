@@ -52,19 +52,39 @@ internal sealed class ChoosingWard : MonoBehaviour
 
     private static void Tint(Transform root, bool shield)
     {
-        foreach (Light light in root.GetComponentsInChildren<Light>(true)) light.color = Violet;
+        foreach (Light light in root.GetComponentsInChildren<Light>(true))
+        {
+            light.color = Violet;
+            light.intensity *= .25f;
+        }
+        foreach (ParticleSystem particles in root.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            ParticleSystem.MainModule main = particles.main;
+            ParticleSystem.EmissionModule emission = particles.emission;
+            if (shield)
+            {
+                emission.rateOverTimeMultiplier *= .12f;
+                continue;
+            }
+            // A workbench normally spans only a few metres. Keep the dots on the
+            // moving segment instead of leaving a trail behind the bird.
+            main.simulationSpace = ParticleSystemSimulationSpace.Local;
+            main.startSizeMultiplier *= 4;
+            main.startColor = new Color(1, 1, 1, .75f);
+            emission.rateOverTimeMultiplier *= 4;
+        }
         MaterialPropertyBlock colors = new();
         foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
         {
             Material material = renderer.sharedMaterial;
             if (!material) continue;
             renderer.GetPropertyBlock(colors);
-            colors.SetColor("_EmissionColor", Violet * (shield ? 6 : 3));
+            colors.SetColor("_EmissionColor", Violet * (shield ? .65f : 5));
             if (material.HasProperty("_Color"))
             {
                 Color original = material.GetColor("_Color");
-                Color tint = Violet * original.maxColorComponent;
-                tint.a = original.a;
+                Color tint = Violet * original.maxColorComponent * (shield ? .38f : 1);
+                tint.a = original.a * (shield ? .4f : 1);
                 colors.SetColor("_Color", tint);
             }
             renderer.SetPropertyBlock(colors);
