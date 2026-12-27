@@ -24,6 +24,11 @@ internal static class ChoosingSite
             MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = 150
         };
         Common.LocationManager.AddLocation(Name, config);
+        // Upgrade World runs its own placement iterator for locations_add.
+        System.Type distributor = AccessTools.TypeByName("UpgradeWorld.DistributeLocations");
+        if (distributor != null && AccessTools.Method(distributor, "GenerateLocationsTimeSliced") is { } generate
+            && generate.ReturnType == typeof(IEnumerator))
+            new Harmony(Name).Patch(generate, postfix: new HarmonyMethod(typeof(ChoosingSite), nameof(Generate)));
     }
 
     // Vanilla sorts by priority, preserving order within each priority.
@@ -77,8 +82,8 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
     private static void Check(ZoneSystem __instance, string group, Vector3 p, ref bool __result)
     {
-        if (__result || group != Name || !choosing) return;
-        __result = !Suitable(p);
+        if (__result || group != Name) return;
+        __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p);
         if (__result) return;
         foreach (ZoneSystem.LocationInstance site in __instance.GetLocationList())
             if (global::Utils.DistanceXZ(site.m_position, p) < 40 + Mathf.Max(20, site.m_location.m_exteriorRadius))
