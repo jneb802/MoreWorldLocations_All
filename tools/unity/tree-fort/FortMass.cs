@@ -41,20 +41,26 @@ public static partial class Fort259
         Land(4, 11, 0, 2, 5);
         Land(6, -11, 0, 5, 10, true);
         Land(10, -15, 0, 2, 6);
-        Land(10, 2, 0, 9, 14);
-        TerrainModifier mud = T(10, 0, 2, nt);
+        Land(0, -4, 0, 2, 4);
+        Land(9.5f, 12.5f, 0, 10, 15);
+        Land(-11, -3, 0, 4, 7);
+        TerrainModifier mud = T(9.5f, 0, 12.5f, nt);
         mud.m_paintCleared = true;
         mud.m_paintRadius = 2.79f;
         mud.m_square = false;
         for (int x = -3; x <= 11; x += 2)
             Land(x, -11, -.72f, 1, 2.5f, true);
-        Land(9, -14, 0, 1, 0, true);
-        Land(3, -8, 0, 1, 0, true);
-        P("SwampTree1", -12, 0, 3, 72);
-        P("SwampTree1", -9, 0, 13, 142);
-        P("SwampTree1", 4, 0, 11, 210);
-        P("SwampTree1_log", 6, .66f, -11, -45);
-        P("gas_flame", 10, .5f, 2);
+        Land(3, -15, -.32f, 2, 0, true);
+        Land(1, -7, -.32f, 2, 0, true);
+        Land(4, -17, -.10f, 1, 0, true);
+        Land(6, -16, -.10f, 1, 0, true);
+        Land(2, -2, 0, 2, 0);
+        Land(0, -5, -.10f, 1, 0, true);
+        P("SwampTree1", -6, 0, 10.2f, 72);
+        P("SwampTree1", -10.8f, 0, 2.4f, 72);
+        P("SwampTree1", -1.2f, 0, 10.4f, 174);
+        P("SwampTree1_log", 2, .34f, -11, -22.5f);
+        P("gas_flame", 9.5f, .5f, 12.5f);
     }
     static void Box(float x, float y, float z, float w, float h, float d, float angle = 0)
     {
@@ -68,7 +74,6 @@ public static partial class Fort259
     }
     static void Mass(int i)
     {
-        float a = i == 1 ? -6 : i == 2 ? -2 : -9, b = i == 1 ? 5 : i == 2 ? 10 : 8, c = i == 1 ? -6 : i == 2 ? -11 : 0;
         void Deck(float x, float y, float z, bool hut)
         {
             Box(x, y, z, hut ? 8 : 4, .25f, hut ? 6 : 2);
@@ -84,16 +89,12 @@ public static partial class Fort259
             else
                 Box(x, y + .6f, z - 1, 4, .9f, .16f);
         }
-        Deck(-6, 4, 3, true);
-        Deck(a, 8, b, true);
-        Deck(c, 10, b - 1, false);
-        Box((a + c) / 2, 9, b - 1, Mathf.Abs(c - a), .24f, 2, c > a ? 16 : -16);
-        Box(-4, 6, 7, 9, .2f, 2, 26);
-        P("wood_stepladder", -3.5f, 2, -1, 180);
-        P("wood_stepladder", -2.5f, 2, -1, 180);
-        Box(-3, .4f, -4, 2, .8f, 1);
-        for (int j = 0; j < 4; j++)
-            P("wood_stair", -9, j, -7 + j * 2, 180);
+        Deck(-5, 4, 2, true);
+        Deck(i == 1 ? -3 : -5, i == 1 ? 8 : 10, 2, true);
+        Deck(i == 1 ? -12 : -11, i == 1 ? 13 : 14, -3, false);
+        Box(-4, 2, -3, 9, .2f, 2, -26.565f);
+        Box(-4, 6, -1, 9, .2f, 2, 26.565f);
+        Box(-5, i == 1 ? 10.5f : 12, -3, 11, .2f, 2, -26.565f);
     }
     public static void Blocks()
     {
@@ -101,18 +102,17 @@ public static partial class Fort259
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         using (log = new StreamWriter(D + "check.txt"))
         {
-            for (int i = 1; i <= 3; i++)
+            for (int i = 1; i <= 2; i++)
             {
                 Site();
                 Mass(i);
-                Ground((x, z) => 0);
+                Ground((x, z) => -.45f);
                 Pictures("mass" + i);
                 U.DestroyImmediate(root.gameObject);
             }
         }
     }
-    static Vector3[] Probes() => new[] { V(6, 1.32f, -11), V(10, -.72f, -11), V(1, -.72f, -11), V(-9, 0, -8),
-                                         V(-9, 4, 1),      V(-6, 4, 3),       V(-9, 4, 7),      V(1, 8, 7),
-                                         V(-2, 8, 9),      V(-3, 8, 13),      V(-11, 10, 9),    V(8, 0, 7),
-                                         V(14, 0, 0) };
+    static Vector3[] Probes() => new[] { V(2, 1, -11),  V(-2, -.72f, -11), V(8, -.72f, -11), V(1, 0, -3), V(-9, 4, -3),
+                                         V(-6, 4, 1),   V(-9, 4, 5),       V(1, 8, -1),      V(-4, 8, 1), V(-7, 8, 1),
+                                         V(-12, 13, 7), V(1, 0, 13),       V(13, 0, 13) };
 }

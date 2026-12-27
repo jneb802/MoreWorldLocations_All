@@ -103,7 +103,7 @@ public static partial class Fort259
                                  (walkMask & (1 << c.gameObject.layer)) != 0)
                      .ToArray();
         solidBoxes = solids.Select(c => c.bounds).ToArray();
-        Vector3 origin = bp.position, start = V(10, 0, -15);
+        Vector3 origin = bp.position, start = V(4, -.42f, -16);
         int mid = Mathf.CeilToInt(17 / cell), size = mid * 2 + 1;
         List<Foot>[
             ,
@@ -265,6 +265,45 @@ public static partial class Fort259
         // Walking is checked from every surface, independent of how it was reached.
         // Keep ledges requiring a drop separate from basins with no downhill exit.
         bool Standing(Foot f) => f.stable || !Neighbors(f).Any(g => g.inside && g.p.y < f.p.y - .005f);
+        // A capsule can graze a tile edge during a fall. Require a continuous
+        // swept descent from the contact to an already verified landing.
+        // Never count this as a step or a walking route.
+        foreach (Foot edge in all.Where(t => t.inside && !t.safe && !t.stable && Standing(t)))
+        {
+            foreach (Foot landing in Neighbors(edge, Mathf.CeilToInt(2 / cell)))
+            {
+                float drop = edge.p.y - landing.p.y;
+                if (!landing.strict || !landing.stable || drop < .31f)
+                    continue;
+                Vector3 travel = landing.p - edge.p;
+                travel.y = 0;
+                float duration = Mathf.Sqrt(2 * drop / 9.81f);
+                if (travel.magnitude > 2 * duration)
+                    continue;
+                Vector3 prev = edge.p;
+                bool clear = true;
+                int samples = Mathf.CeilToInt((travel.magnitude + drop) / .025f);
+                for (int k = 1; k <= samples; k++)
+                {
+                    float t = (float)k / samples;
+                    Vector3 next = edge.p + travel * t - Vector3.up * (drop * t * t);
+                    if (Block(prev, next - prev) ||
+                        Physics.CheckCapsule(next + Vector3.up * (radius + .006f),
+                                             next + Vector3.up * (height - radius + .006f), radius, walkMask, ignore))
+                    {
+                        clear = false;
+                        break;
+                    }
+                    prev = next;
+                }
+                if (!clear)
+                    continue;
+                log.WriteLine(
+                    $"FALL {edge.p:F3} to {landing.p:F3} speed {travel.magnitude/duration:F2} samples {samples}");
+                edge.safe = true;
+                break;
+            }
+        }
         List<Foot> bad = all.Where(f => f.inside && !f.safe && Standing(f)).ToList();
         foreach (IGrouping<string, Foot> misses in all.Where(f => f.inside && !f.strict && Standing(f))
                      .GroupBy(f => f.surface))

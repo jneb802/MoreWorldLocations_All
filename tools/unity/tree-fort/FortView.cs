@@ -44,17 +44,17 @@ public static partial class Fort259
             U.DestroyImmediate(c);
     }
     static int width = 1280, heightPx = 720;
-    static void Grass(Transform scene)
+    static void Grass(Transform scene, bool reeds = false)
     {
-        GameObject a =
-            AssetDatabase.LoadAssetAtPath<GameObject>("Assets/world/Props/ground_clutter/instanced_swamp_grass.prefab");
+        GameObject a = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/world/Props/ground_clutter/instanced_" +
+                                                                 (reeds ? "vass" : "swamp_grass") + ".prefab");
         SerializedObject so = new SerializedObject(a.GetComponent("InstanceRenderer"));
         Mesh me = (Mesh)so.FindProperty("m_mesh").objectReferenceValue;
         Material mat = (Material)so.FindProperty("m_material").objectReferenceValue;
         List<CombineInstance> ci = new List<CombineInstance>();
         System.Random r = new System.Random(4);
         MeshCollider gc = ground.GetComponent<MeshCollider>();
-        for (int i = 0; i < 10500; i++)
+        for (int i = 0; i < (reeds ? 480 : 10500); i++)
         {
             float x = (float)r.NextDouble() * 68 - 34, z = (float)r.NextDouble() * 70 - 28;
             if (z > 32)
@@ -62,7 +62,9 @@ public static partial class Fort259
             RaycastHit h;
             if (!gc.Raycast(new Ray(V(x, 60, z), Vector3.down), out h, 200) || h.normal.y < .82f)
                 continue;
-            if (h.point.y < Water || V(x - 10, 0, z - 2).magnitude < 4 || Mathf.Abs(x - 7) < 1.2f && z < -5)
+            if (reeds
+                    ? (z > -7 || h.point.y > Water + .12f || h.point.y < Water - .45f || Mathf.Abs(x - 2) < 2)
+                    : h.point.y < Water || V(x - 9.5f, 0, z - 12.5f).magnitude < 4 || Mathf.Abs(x - 7) < 1.2f && z < -5)
                 continue;
             ci.Add(new CombineInstance {
                 mesh = me,
@@ -82,6 +84,37 @@ public static partial class Fort259
         mr.shadowCastingMode = ShadowCastingMode.Off;
         log.WriteLine("grass tufts " + ci.Count + " shader " + mat.shader.name);
     }
+    // Preview only. The extracted Fern01 mesh has no leaf texture in the project.
+    static void Ferns(Transform scene)
+    {
+        Mesh mesh = AssetDatabase.LoadAssetAtPath<Mesh>(
+            "Assets/3rd party/SkythianCat/Hand_Painted_Nature_Kit_LITE/Meshes/Fern01.asset");
+        if (!mesh)
+            return;
+        Texture2D leaves = new Texture2D(128, 128, TextureFormat.RGBA32, true);
+        for (int i = 0; i < 128; i++)
+            for (int j = 0; j < 128; j++)
+            {
+                float x = Mathf.Abs(i - 64) / 64f, y = j / 128f;
+                float u = y - .16f * x;
+                bool green = x < .018f || u > .1f && u < 1 && x < .94f * Mathf.Sin(u * 3.14f) &&
+                                              Mathf.Repeat(16 * u, 1) < .75f - .4f * x;
+                leaves.SetPixel(i, j, new Color(.18f + .16f * y, .33f + .16f * y, .09f, green ? 1 : 0));
+            }
+        leaves.Apply();
+        Material m = new Material(Shader.Find("Legacy Shaders/Transparent/Cutout/Diffuse")) { name = "preview fern",
+                                                                                              mainTexture = leaves };
+        foreach (Vector3 p in new[] { V(-13, 0, -15), V(-12, 0, -16), V(-11.5f, 0, -16), V(-10, 0, -17),
+                                      V(-9.5f, 0, -17), V(-2, 0, -8), V(5, 0, -15), V(6, 0, -15), V(-8, 0, -7) })
+        {
+            GameObject g = new GameObject("preview fern");
+            g.transform.SetParent(scene);
+            g.transform.position = V(p.x, Mathf.Max(Water - .12f, Gy(p.x, p.z)), p.z);
+            g.transform.rotation = Quaternion.Euler(0, 89 * p.x, 0);
+            g.AddComponent<MeshFilter>().sharedMesh = mesh;
+            g.AddComponent<MeshRenderer>().sharedMaterial = m;
+        }
+    }
     static void Pictures(string label)
     {
         if (!Ore47Game.On)
@@ -92,8 +125,10 @@ public static partial class Fort259
             new Material(Shader.Find("Standard")) { color = new Color(.16f, .18f, .09f) };
         ground.GetComponent<MeshRenderer>().sharedMaterial.SetFloat("_Glossiness", .03f);
         Grass(scene);
+        Grass(scene, true);
+        Ferns(scene);
 
-        Man(scene, 7.35f, 1.32f, -12.35f, -45);
+        Man(scene, 2.04f, 1f, -11.10f, -22.5f);
         GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
         water.transform.SetParent(scene);
         water.transform.position = V(0, Water, 0);
@@ -105,9 +140,11 @@ public static partial class Fort259
         {
             float a = i * 2.4f, d = 21 + 22 * (float)rng.NextDouble();
             Vector3 pos = V(Mathf.Cos(a) * d, 0, Mathf.Sin(a) * d);
+            if (pos.x < -8 && pos.z > -12)
+                continue;
             if (pos.z > 0 && Mathf.Abs(pos.x - 1 - .406f * (pos.z + 28)) < 2.4f)
                 continue;
-            if (pos.z < -14 && pos.x < 14 && pos.x > -23)
+            if (pos.z < -14 && pos.x < 14 && pos.x > -32)
                 continue;
             U.Instantiate(Asset("SwampTree1"), pos, Quaternion.Euler(0, i * 89, 0), scene);
         }
@@ -124,7 +161,7 @@ public static partial class Fort259
         Light sun = new GameObject("sun").AddComponent<Light>();
         sun.type = LightType.Directional;
         sun.color = new Color(1, .81f, .62f);
-        sun.intensity = 1.04f;
+        sun.intensity = .94f;
         sun.shadows = LightShadows.Soft;
         sun.shadowBias = .05f;
         sun.transform.rotation = Quaternion.Euler(32, 14, 0);
@@ -146,15 +183,15 @@ public static partial class Fort259
         heightPx = 1000;
         cam.targetTexture =
             new RenderTexture(width, heightPx, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-        Shot(label, V(1, 2.45f, -28), V(.45f, 5.3f, 1), 38);
+        Shot(label, V(-13.4f, 2.45f, -27.5f), V(-2.6f, 6.9f, 0), 37);
         scene.Find("preview player").gameObject.SetActive(false);
         if (label == "fort")
         {
-            Shot("far", V(1, 1.65f, -39), V(.45f, 5.3f, 1), 30);
-            Shot("entry", V(9.6f, 1.65f, -15.5f), V(-3, 4, 1), 68);
-            Shot("side", V(19, 8, -6), V(-4, 4, 3), 49);
+            Shot("far", V(-17, 1.65f, -36), V(-2.6f, 6.9f, 0), 30);
+            Shot("entry", V(4.5f, 1.65f, -16.7f), V(-3, 5, 1), 68);
+            Shot("side", V(19, 8, -8), V(-4, 6, 3), 49);
             Shot("above", V(0, 39, -3), Vector3.zero, 54);
-            Shot("lookout", V(-10.5f, 11.75f, 8.45f), V(4, 1, -8), 78);
+            Shot("lookout", V(-10.45f, 14.76f, 7), V(1, 0, -9), 78);
         }
         U.DestroyImmediate(scene.gameObject);
         U.DestroyImmediate(cam.gameObject);

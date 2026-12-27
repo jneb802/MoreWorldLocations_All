@@ -14,15 +14,16 @@ public static partial class Fort259
             Line("log", offset,
                  new[] { V(x, 0, -16.5f), V(x, 0, -16.08f), V(x, 1, -14.08f), V(x, 1.32f, -13.7f), V(x, 1.32f, -8.3f),
                          V(x, 1, -7.92f), V(x, 0, -5.92f), V(x, 0, -5.6f) }
-                     .Select(p => V(6, 0, -11) + Quaternion.Euler(0, -45, 0) * (p - V(7, 0, -11)))
+                     .Select(p => V(2, -.32f, -11) + Quaternion.Euler(0, -22.5f, 0) * (p - V(7, 0, -11)))
                      .ToArray());
-            Line("tower", offset,
-                 new[] { V(-9 + offset, 0, -8.5f), V(-9 + offset, 0, -8), V(-9 + offset, 4, 0),
-                         V(-9 + offset, 4, 7 + offset), V(-8, 4, 7 + offset), V(0, 8, 7 + offset),
-                         V(1 + offset, 8, 7 + offset), V(1 + offset, 8, 9 + offset), V(-6, 8, 9 + offset),
-                         V(-10, 10, 9 + offset), V(-12, 10, 9 + offset) });
-            Line("chest", offset, new[] { V(1 + offset, 8, 9), V(1 + offset, 8, 13), V(-3, 8, 13) });
-            Line("hut", offset, new[] { V(-9, 4, 1 + offset), V(-7 + offset, 4, 1 + offset), V(-7 + offset, 4, 4) });
+            float o = offset;
+            Line("tower", o,
+                 new[] { V(1, 0, -3 + o), V(0, 0, -3 + o), V(-8, 4, -3 + o), V(-9 + o, 4, -3 + o), V(-9 + o, 4, 5 + o),
+                         V(-8, 4, 5 + o), V(0, 8, 5 + o), V(1 + o, 8, 5 + o), V(1 + o, 8, 7 + o), V(0, 8, 7 + o),
+                         V(-10, 13, 7 + o), V(-12, 13, 7 + o) });
+            Line("chest", o, new[] { V(1 + o, 8, 5), V(1 + o, 8, 1 + o), V(-7, 8, 1 + o), V(-7, 8, 2 + o) });
+            Line("upper", o, new[] { V(1 + o, 8, 5), V(1 + o, 8, 1 + o), V(-4, 8, 1 + o) });
+            Line("hut", o, new[] { V(-9 + o, 4, -1), V(-9 + o, 4, 1 + o), V(-6, 4, 1 + o) });
         }
     }
     static void Line(string name, float offset, Vector3[] points)

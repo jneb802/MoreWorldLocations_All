@@ -34,14 +34,14 @@ public static partial class Fort259
             log.WriteLine($"{label} {s.name} at {p} floor {hit.point.y:F2} {hit.collider.name} blocked {blocked}");
         }
         int wet = 0, blockedBank = 0;
-        Collider[] inPit = Physics.OverlapCapsule(V(10, 0, 2), V(10, 14, 2), 5, walkMask, ignore)
+        Collider[] inPit = Physics.OverlapCapsule(V(9.5f, 0, 12.5f), V(9.5f, 14, 12.5f), 5, walkMask, ignore)
                                .Where(c => c.gameObject != ground)
                                .ToArray();
         log.WriteLine($"Dig obstructions {inPit.Length}");
         for (int a = 0; a < 360; a++)
             for (int r = 0; r <= 16; r++)
             {
-                Vector3 q = V(10, 0, 2) + Quaternion.Euler(0, a, 0) * V(0, 0, .5f * r);
+                Vector3 q = V(9.5f, 0, 12.5f) + Quaternion.Euler(0, a, 0) * V(0, 0, .5f * r);
                 q.y = Gy(q.x, q.z);
                 if (q.y <= Water)
                     wet++;
@@ -58,22 +58,35 @@ public static partial class Fort259
                 Scan("fine", .12f);
         }
     }
+    public static void Check()
+    {
+        Export(false);
+    }
     public static void Run()
+    {
+        Export(true);
+    }
+    static void Export(bool pictures)
     {
         Load();
         EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
         using (log = new StreamWriter(D + "check.txt"))
         {
             log.AutoFlush = true;
-            Site();
-            Build();
+
             string path = Dir + "/" + Id + ".prefab";
-            PrefabUtility.SaveAsPrefabAsset(root.gameObject, path);
-            U.DestroyImmediate(root.gameObject);
+            if (pictures)
+            {
+                Site();
+                Build();
+                PrefabUtility.SaveAsPrefabAsset(root.gameObject, path);
+                U.DestroyImmediate(root.gameObject);
+            }
             root = ((GameObject)PrefabUtility.InstantiatePrefab(AssetDatabase.LoadAssetAtPath<GameObject>(path)))
                        .transform;
             bp = root.Find("Blueprint");
-            AssetDatabase.ExportPackage(path, D + Id + ".unitypackage", ExportPackageOptions.Default);
+            if (pictures)
+                AssetDatabase.ExportPackage(path, D + Id + ".unitypackage", ExportPackageOptions.Default);
             foreach (Transform t in Pieces())
             {
                 GameObject a = Asset(t.name.Substring(8));
@@ -87,6 +100,16 @@ public static partial class Fort259
                 t => (new SerializedObject(t).FindProperty("m_type").intValue & 4) != 0);
             log.WriteLine($"AUDIT {Pieces().Length} missing {missing} player base {areas}");
             InitWalk();
+            foreach (Transform t in Pieces().Where(t => t.GetComponent<TreeBase>()))
+            {
+                Collider tree = t.GetComponentInChildren<Collider>();
+                foreach (Transform deck in Pieces().Where(d => d.name.Contains("wood_floor")))
+                {
+                    if (Physics.OverlapBox(deck.position, deck.name.EndsWith("1x1") ? V(.5f, .1f, .5f) : V(1, .1f, 1))
+                            .Contains(tree))
+                        log.WriteLine($"TRUNK {t.position} contacts deck {deck.position}");
+                }
+            }
             foreach (int slope in new[] { 0, 5, 10 })
                 for (int i = 0; i < (slope == 0 ? 1 : 8); i++)
                 {
@@ -95,7 +118,8 @@ public static partial class Fort259
                     Test($"s{slope}-{i}", i == 0);
                 }
             Ground((x, z) => -.58f + .24f * Mathf.PerlinNoise(x * .3f, z * .3f));
-            Pictures("fort");
+            if (pictures)
+                Pictures("fort");
             log.WriteLine("DONE");
         }
     }
