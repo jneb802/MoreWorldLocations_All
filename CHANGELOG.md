@@ -1,5 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Unreleased | - Four ruins in the Meadows and Black Forest now use wood or stone supports. Breaking them no longer gives iron. |
 | 5.4.0     | - Added 7 locations by Sykares, including five trail shelters, a ruined timber house and Crown Tower. Players can dismantle the tower supports. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
