@@ -1,4 +1,5 @@
 using HarmonyLib;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -12,18 +13,33 @@ internal static class SitePlacement
     internal const string Vinefall = "MWL_VinefallLanding1";
     internal const string Cave = "MWL_CrystalCave2";
 
+    internal const string Wardens = "MWL_TwinWardens1";
+
+    // Distances are in local metres. Straight piers face -Z. The two tower
+    // exits follow opposite Z directions and turn towards +X after 32 m.
     private sealed class Coast
     {
-        public int BankX, Offset, Start;
+        public int BankX, BankZ = 18, Offset, Start, Length = 240, HalfWidth = 4;
+        public float Low = 30.3f, High = 36, Lava = 0.2f, Depth = 2.5f, SeaDepth = 5;
+        public int[] Directions = { -1 };
+        public int Bend;
+        public int End => Start + Length;
+        public int Center(int distance) => Bend == 0 ? Offset : Mathf.Max(0, distance - Bend);
     }
 
     private static readonly Coast Landing = new() { BankX = -4, Offset = 5, Start = 34 };
     private static readonly Coast Cut = new() { BankX = 11, Offset = 2, Start = 51 };
+    private static readonly Coast Towers = new()
+    {
+        BankX = -24, BankZ = -16, Low = 30.15f, High = 35, Lava = 0.1f,
+        Start = 66, Length = 180, HalfWidth = 12, Bend = 32, Directions = new[] { -1, 1 }
+    };
 
-    private static Coast Profile(string name) => name switch
+    private static Coast? Profile(string name) => name switch
     {
         Vinefall => Landing,
         CinderCut => Cut,
+        Wardens => Towers,
         _ => null
     };
 
@@ -34,25 +50,56 @@ internal static class SitePlacement
     {
         if (__result || maxGroup) return;
         string name = SoftReferenceableAssets.Runtime.GetAssetName(assetID);
-        // Sunken Charred ruins are generated after priority locations. Let
-        // vanilla retry a ruin if its footprint would block an existing pier.
-        if (p.z < -6200 && p.y < 30 && name != null &&
-            name.StartsWith("CharredRuins", System.StringComparison.Ordinal))
+        if (name == null) return;
+        if (p.z < -6200 && name.StartsWith("Charred", System.StringComparison.Ordinal))
         {
-            Vector3 center = ZoneSystem.GetZonePos(ZoneSystem.GetZone(p));
-            __result = Approach(__instance, center, out Quaternion rotation, out int zone, out Coast coast) &&
-                       Mathf.Abs((Quaternion.Inverse(rotation) * (p - center)).x - coast.Offset) < (zone == 4 ? 36 : 26);
+            // Only submerged ruins block the straight piers. Both bends
+            // also need protection against towers above the water.
+            bool ruins = p.y < 30 && name.StartsWith("CharredRuins", System.StringComparison.Ordinal);
+            __result = NearChannel(__instance, p, ruins, null);
             return;
         }
-        if (name == null || !UsesRule(name)) return;
+        if (!UsesRule(name)) return;
+        Coast? coast = Profile(name);
         __result = !FindHeading(name, p, out Quaternion heading) ||
-                   (Profile(name) != null && !ChannelFree(__instance, p, heading, Profile(name)));
+                   (coast != null && !ChannelFree(__instance, p, heading, coast));
     }
 
-    // A level seabed can still have a tower in the next zone. Reject the
-    // landing instead of moving the tower. Do not change heading at spawn.
+    // ZoneSystem.ClearArea is private in the game assembly.
+    private static void AddArea(IList areas, Vector3 center, float radius)
+    {
+        System.Type area = areas.GetType().GetGenericArguments()[0];
+        areas.Add(System.Activator.CreateInstance(area, center, radius));
+    }
+
+    // Use the same path for existing locations, later ruin rolls and vegetation.
+    private static bool InBend(Vector3 origin, Quaternion heading, Vector3 point, float margin, IList? areas)
+    {
+        foreach (int side in Towers.Directions)
+        for (int d = 28; d <= 252; d += 8)
+        {
+            Vector3 center = origin + heading * new Vector3(Towers.Center(d), 0, side * d);
+            float radius = d >= 228 ? 32 : 17;
+            if (Mathf.Abs(point.x - center.x) > radius + margin || Mathf.Abs(point.z - center.z) > radius + margin) continue;
+            if (areas == null) return true;
+            AddArea(areas, center, radius);
+        }
+        return false;
+    }
+
     private static bool ChannelFree(ZoneSystem zones, Vector3 origin, Quaternion heading, Coast coast)
     {
+        if (coast == Towers)
+        {
+            for (int x = -5; x <= 5; ++x)
+            for (int z = -5; z <= 5; ++z)
+            {
+                Vector3 center = origin + new Vector3(x * 64, 0, z * 64);
+                if (zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(center), out ZoneSystem.LocationInstance site) &&
+                    InBend(origin, heading, site.m_position, site.m_location.m_exteriorRadius, null)) return false;
+            }
+            return true;
+        }
         Quaternion inverse = Quaternion.Inverse(heading);
         for (int i = 1; i <= 4; ++i)
         {
@@ -65,35 +112,67 @@ internal static class SitePlacement
         return true;
     }
 
-    private static bool Approach(ZoneSystem zones, Vector3 zoneCenterPos, out Quaternion heading, out int zone, out Coast coast)
+    private static WorldGenerator? channelWorld;
+    private static readonly Dictionary<Vector3, Quaternion> Headings = new();
+
+    private static bool NearChannel(ZoneSystem zones, Vector3 point, bool includePiers, IList? areas)
     {
-        heading = Quaternion.identity;
-        zone = 0;
-        coast = null;
-        for (int i = 1; i <= 4; ++i)
-        for (int side = 0; side < 4; ++side)
+        if (channelWorld != WorldGenerator.instance)
         {
-            Vector3 direction = Quaternion.Euler(0, side * 90, 0) * Vector3.forward;
-            Vector3 center = zoneCenterPos + direction * (64 * i);
-            if (!zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(center), out ZoneSystem.LocationInstance site) ||
-                (coast = Profile(site.m_location.m_prefabName)) == null || !FindHeading(site.m_location.m_prefabName, site.m_position, out heading) ||
-                Vector3.Dot(heading * Vector3.forward, direction) < 0.99f) continue;
-            zone = i;
-            return true;
+            Headings.Clear();
+            channelWorld = WorldGenerator.instance;
+        }
+        Vector3 center = ZoneSystem.GetZonePos(ZoneSystem.GetZone(point));
+        for (int x = -5; x <= 5; ++x)
+        for (int z = -5; z <= 5; ++z)
+        {
+            Vector3 neighbour = center + new Vector3(x * 64, 0, z * 64);
+            if (!zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(neighbour), out ZoneSystem.LocationInstance site)) continue;
+            string name = site.m_location.m_prefabName;
+            Coast? coast = Profile(name);
+            if (coast == null || (coast != Towers && !includePiers)) continue;
+            if (!Headings.TryGetValue(site.m_position, out Quaternion heading))
+            {
+                if (!FindHeading(name, site.m_position, out heading)) continue;
+                Headings[site.m_position] = heading;
+            }
+            if (coast == Towers)
+            {
+                if (InBend(site.m_position, heading, point, 32, areas)) return true;
+                continue;
+            }
+
+            // Only the four zones directly in front of each pier.
+            int zone = Mathf.Abs(x) + Mathf.Abs(z);
+            if (zone < 1 || zone > 4 || (x != 0 && z != 0) ||
+                Vector3.Dot(heading * Vector3.forward, new Vector3(x, 0, z)) < 0.99f * zone) continue;
+            if (areas == null)
+            {
+                float offset = (Quaternion.Inverse(heading) * (point - center)).x;
+                if (Mathf.Abs(offset - coast.Offset) < (zone == 4 ? 36 : 26)) return true;
+                continue;
+            }
+            for (int d = -24; d <= 24; d += 16)
+                AddArea(areas, center + heading * new Vector3(coast.Offset, 0, d), zone == 4 ? 24f : 14f);
         }
         return false;
     }
 
-    // Vanilla clears only the home zone. Keep new spires off the approach
-    // even when the player loads these sea zones first.
     [HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "PlaceVegetation")]
-    private static void ClearApproach(ZoneSystem __instance, Vector3 zoneCenterPos, List<ZoneSystem.ClearArea> clearAreas)
+    private static void ClearApproach(ZoneSystem __instance, Vector3 zoneCenterPos, Vector2s zoneID, IList clearAreas)
     {
-        if (zoneCenterPos.z > -6200 || !Approach(__instance, zoneCenterPos, out Quaternion heading, out int zone, out Coast coast)) return;
-        for (int d = -24; d <= 24; d += 16)
+        if (zoneCenterPos.z <= -6200) NearChannel(__instance, zoneCenterPos, true, clearAreas);
+
+        // Rock groups from adjacent zones can reach into the quarry.
+        if (zoneID.y > -96) return;
+        for (int x = -2; x <= 2; ++x)
+        for (int z = -2; z <= 2; ++z)
         {
-            Vector3 point = zoneCenterPos + heading * new Vector3(coast.Offset, 0, d);
-            clearAreas.Add(new ZoneSystem.ClearArea(point, zone == 4 ? 24f : 14f));
+            if (x == 0 && z == 0) continue;
+            Vector2s neighbour = new Vector2s(zoneID.x + x, zoneID.y + z);
+            if (!__instance.m_locationInstances.TryGetValue(neighbour, out ZoneSystem.LocationInstance site) ||
+                site.m_location.m_prefabName != CinderCut || !site.m_location.m_clearArea) continue;
+            AddArea(clearAreas, site.m_position, site.m_location.m_exteriorRadius);
         }
     }
 
@@ -163,25 +242,6 @@ internal static class SitePlacement
         return clearance;
     }
 
-    // Vanilla clears only the zone being generated. Ashlands trees have group
-    // radii up to 50 m and rocks up to 80 m. The latter can reach 128 m from
-    // their zone centre. Respect the quarry clearing for those groups too.
-    [HarmonyPrefix, HarmonyPatch(typeof(ZoneSystem), "PlaceVegetation")]
-    private static void ClearQuarry(ZoneSystem __instance, Vector2s zoneID, List<ZoneSystem.ClearArea> clearAreas)
-    {
-        if (zoneID.y > -96) return;
-        for (int x = -2; x <= 2; ++x)
-        for (int z = -2; z <= 2; ++z)
-        {
-            if (x == 0 && z == 0) continue;
-            Vector2s neighbour = new Vector2s(zoneID.x + x, zoneID.y + z);
-            if (!__instance.m_locationInstances.TryGetValue(neighbour, out ZoneSystem.LocationInstance site) ||
-                site.m_location.m_prefabName != CinderCut || !site.m_location.m_clearArea) continue;
-            clearAreas.Add(new ZoneSystem.ClearArea(site.m_position, site.m_location.m_exteriorRadius));
-        }
-    }
-
-    // The pier faces -Z. Start at the edge of the graded harbour.
     private static float ScoreCoast(Coast coast, WorldGenerator world, Vector3 origin, Quaternion rotation)
     {
         float Height(float x, float z)
@@ -198,21 +258,47 @@ internal static class SitePlacement
                 Mathf.SmoothStep(0, 1, (p.z - v) / 64));
         }
 
-        Vector3 back = origin + rotation * new Vector3(coast.BankX, 0, 18);
+        Vector3 back = origin + rotation * new Vector3(coast.BankX, 0, coast.BankZ);
         float bank = world.GetHeight(back.x, back.z, out Color lava);
-        if (bank < 30.3f || bank > 36 || lava.a > 0.2f || Height(coast.Offset, -coast.Start) > 27) return 0;
+        if (bank < coast.Low || bank > coast.High || lava.a > coast.Lava) return 0;
+        if (coast == Towers)
+        {
+            if (Height(16, 10) > 29.8f) return 0;
+            float shore = Height(coast.BankX, coast.BankZ);
+            if (shore < coast.Low || shore > 33) return 0;
+        }
+        else if (Height(coast.Offset, -coast.Start) > 27) return 0;
 
         float clearance = 30;
-        for (int d = coast.Start; d <= coast.Start + 240; d += 2)
-        for (int x = coast.Offset - 4; x <= coast.Offset + 4; x += 2)
+        foreach (int side in coast.Directions)
         {
-            float depth = 30 - Height(x, -d);
-            if (depth < 2.5f) return 0;
-            clearance = Mathf.Min(clearance, depth);
+            for (int d = coast.Start; d <= coast.End; d += 2)
+            {
+                int center = coast.Center(d);
+                for (int x = center - coast.HalfWidth; x <= center + coast.HalfWidth; x += 2)
+                {
+                    float depth = 30 - Height(x, side * d);
+                    if (depth < coast.Depth) return 0;
+                    clearance = Mathf.Min(clearance, depth);
+                }
+            }
+
+            // Check a 48 m square of open sea. Only the bends extend
+            // beyond the last channel sample and need a map edge check.
+            int end = coast.End;
+            int sea = coast == Towers ? end : end - 24;
+            int mouth = coast.Center(end);
+            for (int d = sea - 24; d <= sea + 24; d += 8)
+            for (int x = mouth - 24; x <= mouth + 24; x += 8)
+            {
+                if (coast == Towers)
+                {
+                    Vector3 edge = origin + rotation * new Vector3(x, 0, side * d);
+                    if (edge.x * edge.x + edge.z * edge.z > 9600f * 9600f) return 0;
+                }
+                if (Height(x, side * d) > 30 - coast.SeaDepth) return 0;
+            }
         }
-        for (int d = coast.Start + 192; d <= coast.Start + 240; d += 8)
-        for (int x = coast.Offset - 24; x <= coast.Offset + 24; x += 8)
-            if (Height(x, -d) > 25) return 0;
         return clearance;
     }
 
@@ -221,6 +307,7 @@ internal static class SitePlacement
     private static bool FindHeading(string name, Vector3 origin, out Quaternion heading)
     {
         WorldGenerator world = WorldGenerator.instance;
+        Coast? coast = Profile(name);
         int port = name.StartsWith("MWL_Port", System.StringComparison.Ordinal) ? name[8] - '1' : -1;
         float start = port < 0 ? world.GetHeight(origin.x, origin.z) : 0;
         float best = 0f;
@@ -240,10 +327,10 @@ internal static class SitePlacement
                 score = ScorePort(world, origin, rotation, port);
                 if (score <= best) continue;
             }
-            else if (Profile(name) != null)
+            else if (coast != null)
             {
                 if (i % 4 != 0) continue;
-                score = ScoreCoast(Profile(name), world, origin, rotation);
+                score = ScoreCoast(coast, world, origin, rotation);
                 if (score <= best) continue;
             }
             else if (name == Ferry)

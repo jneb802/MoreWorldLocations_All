@@ -963,3 +963,6 @@ asset locations:
 - asset ID: 269afe52b72c4f52ae11471ca3069a19
   bundle: mwl_cindercut1
   path in bundle: Assets/MWL_CinderCut1/MWL_CinderCut1.prefab
+- asset ID: e36c2abbaf40649eab85db43977fded9
+  bundle: mwl_twinwardens1
+  path in bundle: Assets/MWL_TwinWardens1/MWL_TwinWardens1.prefab

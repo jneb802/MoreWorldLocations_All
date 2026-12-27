@@ -13,19 +13,7 @@ public static class UpgradeWorldCommands
     {
         // All locations command
         UpgradeWorld.Upgrade.Register("mwl_allbiomes", "All MWL locations to the world.",
-            "locations_add " + Names(
-                LocationDefinitions.Meadows,
-                LocationDefinitions.BlackForest,
-                LocationDefinitions.Swamp,
-                LocationDefinitions.Mountains,
-                LocationDefinitions.Plains,
-                LocationDefinitions.Mistlands,
-                LocationDefinitions.Ashlands,
-                LocationDefinitions.Ports,
-                LocationDefinitions.Traders,
-                LocationDefinitions.Trainers,
-                LocationDefinitions.Dungeons
-            ) + " start");
+            "locations_add " + Names(LocationDB.All) + " start");
 
         // Meadows biome command
         UpgradeWorld.Upgrade.Register("mwl_meadows", "Adds MWL locations to the Meadows biome.",
@@ -63,7 +51,7 @@ public static class UpgradeWorldCommands
 
         // Ashlands biome command
         UpgradeWorld.Upgrade.Register("mwl_ashlands", "Adds MWL locations to the Ashlands biome.",
-            "locations_add " + Names(LocationDefinitions.Ashlands) + " start");
+            "locations_add " + Names(LocationDefinitions.Ashlands, LocationDefinitions.Coast) + " start");
 
         // Ports command
         UpgradeWorld.Upgrade.Register("mwl_ports", "Adds MWL shipping port locations to corresponding biomes.",
