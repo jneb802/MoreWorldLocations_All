@@ -342,6 +342,10 @@ public static class LocationDefinitions
         new() { Name = "MWL_Treehouse1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_Treehouse1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Treehouse", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
+        new() { Name = "MWL_TreeFort1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TreeFort1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Treehouse", Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 18, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MaxAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_SwampTreeHut1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTreeHut1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Treehouse", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
