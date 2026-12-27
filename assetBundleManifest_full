@@ -519,6 +519,9 @@ asset locations:
 - asset ID: df4e163bdf4e163bdf4e163bdf4e163b
   bundle: mwl_bonepit1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_BonePit1.prefab
+- asset ID: a4c3bd4aa4c3bd4aa4c3bd4aa4c3bd4a
+  bundle: mwl_burnthall1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_BurntHall1.prefab
 - asset ID: 670956bd670956bd670956bd670956bd
   bundle: mwl_treefort1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TreeFort1.prefab

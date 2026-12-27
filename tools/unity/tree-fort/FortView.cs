@@ -54,7 +54,7 @@ public static partial class Fort259
         List<CombineInstance> ci = new List<CombineInstance>();
         System.Random r = new System.Random(4);
         MeshCollider gc = ground.GetComponent<MeshCollider>();
-        for (int i = 0; i < (reeds ? 480 : 10500); i++)
+        for (int i = 0; i < (reeds ? (Bone ? 2100 : 480) : 10500); i++)
         {
             float x = (float)r.NextDouble() * 68 - 34, z = (float)r.NextDouble() * 70 - 28;
             if (z > 32)
@@ -62,7 +62,8 @@ public static partial class Fort259
             RaycastHit h;
             if (!gc.Raycast(new Ray(V(x, 60, z), Vector3.down), out h, 200) || h.normal.y < .82f)
                 continue;
-            if (Bone ? (reeds ? h.point.y > Water + .08f || h.point.y < Water - .45f || x < 8
+            if (Bone ? (reeds ? h.point.y > Water - .01f || h.point.y < Water - .45f || x * x + z * z < 27 ||
+                                    Mathf.PerlinNoise(x * .42f, z * .43f) < .52f
                               : h.point.y < Water || x * x + z * z < 29 || z < -8 && x < 6 && x > -6 ||
                                     x > -7 && x < 0 && z > -8 && z < 6 && i % 5 != 0 || x < -9 && z < -8)
                 : reeds
@@ -132,16 +133,19 @@ public static partial class Fort259
         if (!Bone)
             Ferns(scene);
 
-        if (Bone)
-            Man(scene, 0, 2, -12, -90);
+        if (Hall)
+            Man(scene, 0, .12f, -16, 0);
+        else if (Bone)
+            Man(scene, -4, 2, -13, 0);
         else
             Man(scene, 2.04f, 1f, -11.10f, -22.5f);
         GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
         water.transform.SetParent(scene);
         water.transform.position = V(0, Water, 0);
         water.transform.localScale = Vector3.one * 16;
-        water.GetComponent<Renderer>().sharedMaterial =
-            new Material(Shader.Find("Standard")) { name = "preview water", color = new Color(.06f, .13f, .14f) };
+        water.GetComponent<Renderer>().sharedMaterial = new Material(Shader.Find("Standard")) {
+            name = "preview water", color = Bone ? new Color(.19f, .27f, .30f) : new Color(.06f, .13f, .14f)
+        };
         System.Random rng = new System.Random(259);
         for (int i = 0; i < 76; i++)
         {
@@ -150,6 +154,8 @@ public static partial class Fort259
             if (!Bone && pos.x < -8 && pos.z > -12)
                 continue;
             if (!Bone && pos.z > 0 && Mathf.Abs(pos.x - 1 - .406f * (pos.z + 28)) < 2.4f)
+                continue;
+            if (Hall && pos.x < 0 && pos.z < 0)
                 continue;
             if (Bone && pos.x > 17 && Mathf.Abs(pos.z + pos.x * .21f) < 4 || pos.z < -14 && pos.x < 14 && pos.x > -32)
                 continue;
@@ -162,7 +168,7 @@ public static partial class Fort259
             amb = new Color(.29f, .32f, .36f);
         if (Bone)
             fog = new Color(.39f, .41f, .44f);
-        cam = Ore47Game.Setup(root, amb, fog, Bone ? .031f : .012f, log);
+        cam = Ore47Game.Setup(root, amb, fog, Hall ? .018f : Bone ? .031f : .012f, log);
         Ore47Game.Shaders(scene, log);
         cam.backgroundColor = fog;
         cam.nearClipPlane = .2f;
@@ -174,10 +180,10 @@ public static partial class Fort259
         Light sun = new GameObject("sun").AddComponent<Light>();
         sun.type = LightType.Directional;
         sun.color = new Color(1, .81f, .62f);
-        sun.intensity = Bone ? .62f : .94f;
+        sun.intensity = Hall ? .86f : Bone ? .62f : .94f;
         sun.shadows = LightShadows.Soft;
         sun.shadowBias = .05f;
-        sun.transform.rotation = Quaternion.Euler(32, Bone ? -39 : 14, 0);
+        sun.transform.rotation = Quaternion.Euler(32, Hall ? 62 : Bone ? -39 : 14, 0);
         Vector3 dir = -sun.transform.forward;
         Shader.SetGlobalVector("_SunDir", dir);
         Shader.SetGlobalVector("_SkyboxSunDir", dir);
