@@ -7,8 +7,7 @@ using System.Linq;
 using U = UnityEngine.Object;
 public static partial class Fort259
 {
-    static Vector3[] PitProbes() => Ships
-                                        ? new[] { V(-7, 0, -9), V(0, 0, 0), V(7, 0, 9), V(10, .1f, -3), V(14, 1, -11) }
+    static Vector3[] PitProbes() => Ships  ? new[] { V(-4, 0, -9), V(0, 0, 0), V(4, 0, 9), V(7, 0, 8), V(11, 1, -10) }
                                     : Hall ? new[] { V(0, .1f, -18), V(0, .1f, -9), V(0, .1f, 9), V(-1.2f, .1f, 12),
                                                      V(-9, -.44f, 0) }
                                            : new[] { V(-4, 3.86f, -18), V(-12, 0, -10), V(-7, 0, 10), V(0, 0, 9),
@@ -152,6 +151,11 @@ public static partial class Fort259
                        : i % 3 == 0 ? .49f
                                     : -.49f);
                 PitTest("s" + i, i < 0);
+                if (Ships && File.ReadLines(D + "check.txt")
+                                 .Any(row => row.StartsWith("BAD ") || row.Contains("NO SUPPORT") ||
+                                             row.StartsWith("Inside radius") && !row.Contains("count 0") ||
+                                             row.StartsWith("LINE ") && !row.Contains("fail 0 steep contacts 0")))
+                    return;
                 if (i == 0 || i == 4)
                 {
                     // Test falls on the same bank with a shallow shore. Deep water requires swimming.
