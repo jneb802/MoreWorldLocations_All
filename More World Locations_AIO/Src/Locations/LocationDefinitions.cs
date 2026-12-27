@@ -350,6 +350,10 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MaxAltitude = 0.35f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
 
+        new() { Name = "MWL_StrandedShips1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_StrandedShips1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 20, ClearArea = true,
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MaxAltitude = 0.35f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
+
         new() { Name = "MWL_TreeFort1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TreeFort1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Treehouse", Priotized = true, RandomRotation = false, SlopeRotation = false, ExteriorRadius = 18, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MaxAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },

@@ -201,7 +201,9 @@ public static partial class Fort259
         {
             string prefix = i == 0 ? "" : "night-";
             scene.Find("preview player").gameObject.SetActive(true);
-            if (Hall)
+            if (Ships)
+                ShipShots(prefix, scene);
+            else if (Hall)
                 HallShots(prefix, scene);
             else
             {
