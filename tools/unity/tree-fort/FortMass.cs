@@ -5,7 +5,7 @@ using System.IO;
 using U = UnityEngine.Object;
 public static partial class Fort259
 {
-    const float Water = -.22f;
+    static float Water = -.22f;
     static void Site()
     {
         root = new GameObject(Id).transform;

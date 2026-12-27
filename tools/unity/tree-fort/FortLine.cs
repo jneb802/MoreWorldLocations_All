@@ -41,7 +41,7 @@ public static partial class Fort259
         {
             Vector3 prev = Vector3.zero;
             float last = 0, step = 0;
-            int fail = 0, n = 0;
+            int fail = 0, n = 0, steep = 0;
             for (int i = 1; i < points.Length; i++)
             {
                 int count = Mathf.CeilToInt((points[i] - points[i - 1]).magnitude / .05f);
@@ -64,7 +64,9 @@ public static partial class Fort259
                     float dy = n == 0 ? 0 : Mathf.Abs(f.point.y - last);
                     step = Mathf.Max(dy, step);
                     bool sweep = n == 0 || (prev.y < p.y ? Pass(prev, p) : Pass(p, prev));
-                    if (!clear || !sweep || dy > .3001f || Mathf.Abs(p.y - goal.y) > .30f)
+                    if (h.normal.y < .788011f)
+                        steep++;
+                    if (Bone && p.y < -.001f || !clear || !sweep || dy > .3001f || Mathf.Abs(p.y - goal.y) > .30f)
                     {
                         if (fail++ < 8)
                             log.WriteLine(
@@ -75,7 +77,8 @@ public static partial class Fort259
                     last = f.point.y;
                 }
             }
-            log.WriteLine($"LINE {name} {offset} reverse {reverse} samples {n} max step {step:F3} fail {fail}");
+            log.WriteLine(
+                $"LINE {name} {offset} reverse {reverse} samples {n} max step {step:F3} fail {fail} steep contacts {steep}");
             Array.Reverse(points);
         }
     }

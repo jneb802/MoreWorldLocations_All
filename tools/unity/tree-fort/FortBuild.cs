@@ -75,7 +75,8 @@ public static partial class Fort259
             {
                 Bridge("wood_stair", x, -.22f, s * 4, s > 0 ? 0 : 180);
                 Bridge("wood_floor", x, .78f, s * 2);
-                if (s == 1) Bridge("wood_wall_log_4x0.5", x, .49f, 0, 90);
+                if (s == 1)
+                    Bridge("wood_wall_log_4x0.5", x, .49f, 0, 90);
                 Bridge("wood_pole2", x, -.5f, s * 2);
                 if (s == 1)
                     Bridge("wood_floor", x, .78f, 0);

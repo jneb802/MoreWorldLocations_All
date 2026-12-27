@@ -103,8 +103,8 @@ public static partial class Fort259
                                  (walkMask & (1 << c.gameObject.layer)) != 0)
                      .ToArray();
         solidBoxes = solids.Select(c => c.bounds).ToArray();
-        Vector3 origin = bp.position, start = V(4, -.42f, -16);
-        int mid = Mathf.CeilToInt(17 / cell), size = mid * 2 + 1;
+        Vector3 origin = bp.position, start = Bone ? V(6, 0, 0) : V(4, -.42f, -16);
+        int mid = Mathf.CeilToInt((Bone ? 20 : 17) / cell), size = mid * 2 + 1;
         List<Foot>[
             ,
         ] grid = new List<Foot>[size, size];
@@ -313,7 +313,7 @@ public static partial class Fort259
 
         log.WriteLine(
             $"CHECK {label} exit {exit.p-origin} grid {cell} total {all.Count} inside {all.Count(f=>f.inside)} strict {all.Count(f=>f.strict)} bad {bad.Count}");
-        foreach (Vector3 target in Probes())
+        foreach (Vector3 target in Bone ? PitProbes() : Probes())
         {
             Foot at = all.OrderBy(t => (t.p - target).sqrMagnitude).First();
             float step = 0;
