@@ -61,8 +61,9 @@ internal static class ChoosingFight
         if (__instance.m_nview.IsOwner() && hit.GetAttacker() is Player)
         {
             DamageText.instance.ShowText(DamageText.TextType.Immune, hit.m_point, "Immune");
-            Effect("fx_GoblinShieldHit", hit.m_point);
-            __instance.m_nview.GetZDO().Set("mwl258_pulse", ZNet.instance.GetTime().Ticks);
+            if (state.Shielded)
+                ChoosingWard.Protect.m_hitEffects.Create(hit.m_point,
+                    hit.m_dir == Vector3.zero ? Quaternion.identity : Quaternion.LookRotation(-hit.m_dir), __instance.transform);
         }
         return false;
     }
@@ -71,11 +72,28 @@ internal static class ChoosingFight
     private static bool Direct(Character __instance) =>
         !Bound(__instance, out ChoosingState state) || state.Vulnerable;
 
+    private const string SpitWeapon = "fallenvalkyrie_spit";
+
+    // Vanilla excludes spit inside 7 m. Prefer it once ready, but let MonsterAI
+    // handle sight, aim, maximum range and the current animation.
+    [HarmonyPrefix, HarmonyPatch(typeof(Humanoid), "EquipBestWeapon")]
+    private static bool PreferSpit(Humanoid __instance, Character targetCreature)
+    {
+        if (targetCreature is not Player || !Bound(__instance, out ChoosingState state) ||
+            !state.Awake || !state.Shielded || __instance.InAttack()) return true;
+        foreach (ItemDrop.ItemData item in __instance.GetInventory().GetAllItems())
+            if (item.m_dropPrefab && item.m_dropPrefab.name == SpitWeapon &&
+                Time.time - item.m_lastAttackTime >= item.m_shared.m_aiAttackInterval &&
+                __instance.GetBaseAI().CanUseAttack(item))
+                return __instance.GetCurrentWeapon() != item && !__instance.EquipItem(item);
+        return true;
+    }
+
     // Change only the cooldown of this weapon instance, never the shared item.
     [HarmonyPostfix, HarmonyPatch(typeof(Attack), "Start")]
     private static void Interval(bool __result, Humanoid character, ItemDrop.ItemData weapon)
     {
-        if (__result && weapon.m_dropPrefab && weapon.m_dropPrefab.name == "fallenvalkyrie_spit" &&
+        if (__result && weapon.m_dropPrefab && weapon.m_dropPrefab.name == SpitWeapon &&
             Bound(character, out ChoosingState state) && state.Awake && !state.Vulnerable)
             weapon.m_lastAttackTime += ChoosingState.SpitSeconds - weapon.m_shared.m_aiAttackInterval;
     }
@@ -96,6 +114,24 @@ internal static class ChoosingFight
 
     internal static Spit? Current;
 
+    // The hit cloud is a separate network prefab from the damaging Aoe.
+    private const string Mist = "MWL_258_SpitMist";
+    private const string VanillaMist = "fx_FallenValkyrie_projectile_explosion";
+
+    internal static void PrepareMist(PrefabManager manager)
+    {
+        if (manager.GetPrefab(Mist)) return;
+        GameObject copy = manager.CreateClonedPrefab(Mist, VanillaMist);
+        foreach (ParticleSystem particles in copy.GetComponentsInChildren<ParticleSystem>(true))
+        {
+            ParticleSystem.MainModule main = particles.main;
+            main.startSizeMultiplier *= ChoosingState.CloudSize;
+            ParticleSystem.EmissionModule emission = particles.emission;
+            emission.rateOverTimeMultiplier *= ChoosingState.CloudDensity;
+        }
+        manager.AddPrefab(new Jotunn.Entities.CustomPrefab(copy, false));
+    }
+
     [HarmonyPostfix, HarmonyPatch(typeof(Projectile), "Setup")]
     private static void Fire(Projectile __instance, Character owner)
     {
@@ -104,6 +140,11 @@ internal static class ChoosingFight
         Spit spit = __instance.gameObject.AddComponent<Spit>();
         spit.Id = __instance.m_nview.GetZDO().m_uid;
         spit.Owner = owner;
+        EffectList.EffectData[] effects = (EffectList.EffectData[])__instance.m_hitEffects.m_effectPrefabs.Clone();
+        for (int i = 0; i < effects.Length; ++i)
+            if (effects[i].m_prefab && effects[i].m_prefab.name == VanillaMist)
+                effects[i] = new EffectList.EffectData { m_prefab = PrefabManager.Instance.GetPrefab(Mist) };
+        __instance.m_hitEffects = new EffectList { m_effectPrefabs = effects };
         ZRoutedRpc.instance.InvokeRoutedRPC(Shot, owner.GetZDOID(), spit.Id);
     }
 

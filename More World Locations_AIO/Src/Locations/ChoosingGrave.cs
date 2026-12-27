@@ -10,8 +10,7 @@ internal sealed class ChoosingGrave : MonoBehaviour, IDestructible
     private ZNetView view = null!;
     private Transform flame = null!;
     private ZDO? rock;
-    private Character? bird;
-    private long pulse;
+    private ChoosingWard? ward;
     private int index;
     private bool broken;
     private float delay;
@@ -47,17 +46,16 @@ internal sealed class ChoosingGrave : MonoBehaviour, IDestructible
             index = Index(transform.position - (rock.GetPosition() - Offset));
         }
         ChoosingState state = Read(rock);
-        if (!bird && !state.Defeated)
-            foreach (Character c in Character.GetAllCharacters())
-                if (c.m_nview && c.m_nview.GetZDO() is ZDO obj && obj.GetPrefab() == Bird &&
-                    obj.GetVec3(Home, out Vector3 center) && (center + Offset - rock.GetPosition()).sqrMagnitude < 1)
-                    bird = c;
         if (!state.Open(index))
         {
-            if (!bird || !bird!.m_nview.IsValid()) return;
-            long time = bird.m_nview.GetZDO().GetLong("mwl258_pulse");
-            if (time > pulse && Age(time) < 1) StartCoroutine(Rise(bird.GetCenterPoint()));
-            pulse = time;
+            if (!ward)
+                foreach (Character c in Character.GetAllCharacters())
+                    if (c.m_nview && c.m_nview.GetZDO() is ZDO obj && obj.GetPrefab() == Bird &&
+                        obj.GetVec3(Home, out Vector3 center) && (center + Offset - rock.GetPosition()).sqrMagnitude < 1)
+                    {
+                        ward = ChoosingWard.Link(c, rock, index, flame);
+                        break;
+                    }
             return;
         }
 
@@ -93,8 +91,6 @@ internal sealed class ChoosingGrave : MonoBehaviour, IDestructible
         if (age < delay + 1)
         {
             StartCoroutine(Rise(point + Vector3.up * 6));
-            if (view.IsOwner() && state.Vulnerable && bird && rock.GetInt("mwl258_last") == index)
-                ChoosingFight.Effect("fx_GoblinShieldBreak", bird!.GetCenterPoint());
         }
         flame.gameObject.SetActive(false);
     }

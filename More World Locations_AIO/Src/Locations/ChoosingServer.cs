@@ -175,7 +175,6 @@ internal static class ChoosingServer
         ChoosingState before = Read(rock), after = before.Hit(index);
         if (before.Bits == after.Bits) return;
         rock.Set(State, after.Bits);
-        if (after.Vulnerable) rock.Set("mwl258_last", index);
         rock.Set(Release + index, ZNet.instance.GetTime().Ticks);
     }
 }

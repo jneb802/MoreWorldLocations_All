@@ -1,0 +1,112 @@
+using Jotunn.Managers;
+using UnityEngine;
+
+namespace More_World_Locations_AIO;
+
+// One local visual per bird. Only the simulator emits the vanilla one-shot effects.
+internal sealed class ChoosingWard : MonoBehaviour
+{
+    // Start colour of the purple brazier's flare, with each effect's own alpha.
+    private static readonly Color Violet = new(1f, .212f, .883f);
+    private readonly Transform[] flames = new Transform[3], lines = new Transform[3];
+    private Character bird = null!;
+    private ZDO anchor = null!;
+    private Transform bubble = null!;
+
+    internal static SE_Shield Protect
+    {
+        get
+        {
+            GameObject[] items = PrefabManager.Instance.GetPrefab("GoblinShaman").GetComponent<Humanoid>().m_defaultItems;
+            GameObject spell = System.Array.Find(items, item => item && item.name == "GoblinShaman_attack_protect");
+            return (SE_Shield)spell.GetComponent<ItemDrop>().m_itemData.m_shared.m_attackStatusEffect;
+        }
+    }
+
+    internal static ChoosingWard Link(Character bird, ZDO rock, int index, Transform flame)
+    {
+        if (!bird.TryGetComponent(out ChoosingWard ward))
+        {
+            ward = bird.gameObject.AddComponent<ChoosingWard>();
+            ward.bird = bird;
+            ward.anchor = rock;
+            // Copy the visible children only. The prefab root has its own network view.
+            Transform shell = ward.bubble = new GameObject("Choosing shield").transform;
+            shell.SetParent(bird.transform, false);
+            shell.localPosition = bird.transform.InverseTransformPoint(bird.GetCenterPoint());
+            shell.localScale = Vector3.one * bird.GetRadius() * 2;
+            foreach (Transform child in Protect.m_startEffects.m_effectPrefabs[0].m_prefab.transform)
+                Instantiate(child, shell, false);
+            Tint(shell, true);
+        }
+        ward.flames[index] = flame;
+        if (!ward.lines[index])
+        {
+            GameObject source = PrefabManager.Instance.GetPrefab("piece_workbench_ext1")
+                .GetComponent<StationExtension>().m_connectionPrefab;
+            Transform line = ward.lines[index] = Instantiate(source, flame.position, Quaternion.identity).transform;
+            Tint(line, false);
+        }
+        return ward;
+    }
+
+    private static void Tint(Transform root, bool shield)
+    {
+        foreach (Light light in root.GetComponentsInChildren<Light>(true)) light.color = Violet;
+        MaterialPropertyBlock colors = new();
+        foreach (Renderer renderer in root.GetComponentsInChildren<Renderer>(true))
+        {
+            Material material = renderer.sharedMaterial;
+            if (!material) continue;
+            renderer.GetPropertyBlock(colors);
+            colors.SetColor("_EmissionColor", Violet * (shield ? 6 : 3));
+            if (material.HasProperty("_Color"))
+            {
+                Color original = material.GetColor("_Color");
+                Color tint = Violet * original.maxColorComponent;
+                tint.a = original.a;
+                colors.SetColor("_Color", tint);
+            }
+            renderer.SetPropertyBlock(colors);
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (!anchor.IsValid() || anchor.GetPrefab() != ChoosingServer.Anchor || !bird.m_nview.IsValid())
+        {
+            Destroy(this);
+            return;
+        }
+        ChoosingState state = ChoosingServer.Read(anchor);
+        Vector3 end = bird.GetCenterPoint();
+        if (!state.Shielded)
+        {
+            if (state.Vulnerable && bird.m_nview.IsOwner())
+                Protect.m_breakEffects.Create(end, transform.rotation, transform, bird.GetRadius() * 2);
+            Destroy(this);
+            return;
+        }
+        for (int i = 0; i < lines.Length; ++i)
+        {
+            Transform line = lines[i];
+            if (!line) continue;
+            if (state.Open(i) || !flames[i])
+            {
+                Destroy(line.gameObject);
+                continue;
+            }
+            Vector3 start = flames[i].position;
+            Vector3 delta = end - start;
+            line.SetPositionAndRotation(start, delta == Vector3.zero ? Quaternion.identity : Quaternion.LookRotation(delta));
+            line.localScale = new Vector3(1, 1, delta.magnitude);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (bubble) Destroy(bubble.gameObject);
+        foreach (Transform line in lines)
+            if (line) Destroy(line.gameObject);
+    }
+}

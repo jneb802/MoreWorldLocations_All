@@ -8,6 +8,7 @@ internal readonly struct ChoosingState
 {
     internal const float Radius = 9, Summit = 13, Height = 6.5f, Boundary = 35;
     internal const int SleepSeconds = 30, SpitSeconds = 7, CloudSeconds = 5, VolleySeconds = 2;
+    internal const float CloudSize = .55f, CloudDensity = .45f;
     internal const int FlightSeconds = 10, Approach = 80;
     internal const float SummitTolerance = 1.6f, HitTolerance = 3;
     private const int All = 7, Active = 8, Dead = 16;
@@ -16,7 +17,8 @@ internal readonly struct ChoosingState
     internal bool Awake => (Bits & Active) != 0;
     internal bool Defeated => (Bits & Dead) != 0;
     internal bool Open(int index) => (Bits & (1 << index)) != 0;
-    internal bool Vulnerable => Awake && (Bits & All) == All;
+    internal bool Shielded => (Bits & All) != All;
+    internal bool Vulnerable => Awake && !Shielded;
 
     internal ChoosingState Visit(bool summit, double absent) =>
         Defeated ? this : summit ? new(Bits | Active) :

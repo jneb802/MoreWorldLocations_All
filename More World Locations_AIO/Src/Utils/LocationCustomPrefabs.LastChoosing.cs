@@ -13,6 +13,7 @@ public partial class LocationCustomPrefabs
     public static void AddLastChoosingPrefabs()
     {
         PrefabManager manager = PrefabManager.Instance;
+        ChoosingFight.PrepareMist(manager);
         GameObject brazier = manager.GetPrefab("MountainKit_brazier_purple");
         if (!brazier)
         {
