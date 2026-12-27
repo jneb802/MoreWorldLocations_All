@@ -104,7 +104,7 @@ public static partial class Fort259
                      .ToArray();
         solidBoxes = solids.Select(c => c.bounds).ToArray();
         Vector3 origin = bp.position, start = Bone ? V(6, 0, 0) : V(4, -.42f, -16);
-        int mid = Mathf.CeilToInt((Bone ? 20 : 17) / cell), size = mid * 2 + 1;
+        int mid = Mathf.CeilToInt((Bone ? 26 : 17) / cell), size = mid * 2 + 1;
         List<Foot>[
             ,
         ] grid = new List<Foot>[size, size];

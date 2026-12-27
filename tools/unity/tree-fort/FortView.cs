@@ -54,7 +54,7 @@ public static partial class Fort259
         List<CombineInstance> ci = new List<CombineInstance>();
         System.Random r = new System.Random(4);
         MeshCollider gc = ground.GetComponent<MeshCollider>();
-        for (int i = 0; i < (reeds ? 480 : 10500); i++)
+        for (int i = 0; i < (reeds ? (Bone ? 2100 : 480) : 10500); i++)
         {
             float x = (float)r.NextDouble() * 68 - 34, z = (float)r.NextDouble() * 70 - 28;
             if (z > 32)
@@ -62,7 +62,8 @@ public static partial class Fort259
             RaycastHit h;
             if (!gc.Raycast(new Ray(V(x, 60, z), Vector3.down), out h, 200) || h.normal.y < .82f)
                 continue;
-            if (Bone ? (reeds ? h.point.y > Water + .08f || h.point.y < Water - .45f || x < 8
+            if (Bone ? (reeds ? h.point.y > Water - .01f || h.point.y < Water - .45f || x * x + z * z < 27 ||
+                                    Mathf.PerlinNoise(x * .42f, z * .43f) < .52f
                               : h.point.y < Water || x * x + z * z < 29 || z < -8 && x < 6 && x > -6 ||
                                     x > -7 && x < 0 && z > -8 && z < 6 && i % 5 != 0 || x < -9 && z < -8)
                 : reeds
@@ -133,15 +134,16 @@ public static partial class Fort259
             Ferns(scene);
 
         if (Bone)
-            Man(scene, 0, 2, -12, -90);
+            Man(scene, -4, 2, -13, 0);
         else
             Man(scene, 2.04f, 1f, -11.10f, -22.5f);
         GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
         water.transform.SetParent(scene);
         water.transform.position = V(0, Water, 0);
         water.transform.localScale = Vector3.one * 16;
-        water.GetComponent<Renderer>().sharedMaterial =
-            new Material(Shader.Find("Standard")) { name = "preview water", color = new Color(.06f, .13f, .14f) };
+        water.GetComponent<Renderer>().sharedMaterial = new Material(Shader.Find("Standard")) {
+            name = "preview water", color = Bone ? new Color(.19f, .27f, .30f) : new Color(.06f, .13f, .14f)
+        };
         System.Random rng = new System.Random(259);
         for (int i = 0; i < 76; i++)
         {

@@ -7,7 +7,7 @@ using System.Linq;
 using U = UnityEngine.Object;
 public static partial class Fort259
 {
-    static Vector3[] PitProbes() => new[] { V(5, 4, -12), V(-12, 0, -10), V(-7, 0, 10), V(0, 0, 9), V(9, 0, 0) };
+    static Vector3[] PitProbes() => new[] { V(-4, 3.86f, -18), V(-12, 0, -10), V(-7, 0, 10), V(0, 0, 9), V(9, 0, 0) };
     static void PitTest(string label, bool scan)
     {
         log.WriteLine("TEST " + label);
@@ -46,12 +46,13 @@ public static partial class Fort259
                 $"Inside radius {r} {hit.Length} " +
                 string.Join(" ", hit.Select(c => c.GetComponentInParent<ZNetView>()?.transform.position).Distinct()));
         }
-        foreach (float z in new[] { -14.63f, -14.2f, -13.2f, -12.2f, -11.2f, -10.2f, -9.77f })
-            Line("stairs", z, new[] { V(7, 3.86f, z), V(4, 3.86f, z), V(-4, 0, z), V(-6.5f, 0, z) });
-        Line("passage", 0, new[] { V(-6.5f, 0, -12), V(-7, 0, -10), V(-13, 0, -10) });
-        Line("loot", 0, new[] { V(-7, 0, -10), V(-6, 0, 0), V(-7, 0, 10), V(-1, 0, 9), V(8, 0, 4), V(9, 0, 0) });
+        foreach (float x in new[] { -6.43f, -6, -5, -4, -3, -2, -1.57f })
+            Line("stairs", x, new[] { V(x, 3.86f, -18.8f), V(x, 3.86f, -17), V(x, 0, -9), V(x, 0, -7) });
+        Line("passage", 0, new[] { V(-7, 0, -8), V(-8, 0, -8.9f), V(-8, 0, -10), V(-13, 0, -10) });
+        Line("loot", 0, new[] { V(-7, 0, -8), V(-6, 0, 0), V(-7, 0, 10), V(-1, 0, 9), V(5, 0, 5) });
         Vector3[] ring = Enumerable.Range(0, 361).Select(i => Quaternion.Euler(0, i, 0) * V(0, 0, 6.8f)).ToArray();
         Line("bank", 0, ring);
+        Line("inlet", 0, new[] { V(10, 0, 0), V(5, 0, 0) });
         if (scan)
             Scan(label, .15f);
     }
@@ -99,7 +100,7 @@ public static partial class Fort259
             for (int i = -1; i < 8; i++)
             {
                 Water = i % 2 == 0 ? 0 : -.35f;
-                Vector3 axis = Quaternion.Euler(0, 45 * i, 0) * Vector3.forward * (i < 0 ? 0 : 5f / 36);
+                Vector3 axis = Quaternion.Euler(0, 45 * i, 0) * Vector3.forward * (i < 0 ? 0 : 5f / 40);
                 Ground((x, z) => x * axis.x + z * axis.z,
                        i < 0        ? 0
                        : i % 2 == 0 ? .49f
@@ -121,8 +122,8 @@ public static partial class Fort259
     static void PrefabAsset()
     {
         AssetDatabase.ExportPackage(Dir + "/" + Id + ".prefab", D + Id + ".unitypackage", ExportPackageOptions.Default);
-        Ship260.Build(Id, 18, 5);
-        Water = -.22f;
+        Ship260.Build(Id, 20, 5);
+        Water = -.08f;
         Ground((x, z) => -.58f + .24f * Mathf.PerlinNoise(x * .3f, z * .3f));
         Pictures("main");
         log.WriteLine("DONE");
