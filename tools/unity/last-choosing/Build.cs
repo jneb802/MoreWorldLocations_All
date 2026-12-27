@@ -14,18 +14,19 @@ public static partial class Choosing258
     static void LavaReflect()
     {
         Texture2D tint = new Texture2D(128, 128, TextureFormat.RGBA32, false) { name = "ReflectedHeat",
-                                                                                wrapModeV = TextureWrapMode.Clamp };
+                                                                                wrapMode = TextureWrapMode.Clamp };
         for (int i = 0; i < 128; i++)
             for (int j = 0; j < 128; j++)
             {
                 float h = j / 127f;
-                float fissure = Mathf.PerlinNoise(i * .12f, j * .032f) + .29f * Mathf.PerlinNoise(i * .47f, j * .19f);
-                float shade = i < 32 ? .09f : i < 64 ? .26f : i < 96 ? .48f : .72f;
-                float strength =
-                    Mathf.Pow(1 - h, 2.1f) * Mathf.Clamp01(.14f + fissure * fissure * 1.47f) * (1.15f - shade * .71f);
-                tint.SetPixel(i, j,
-                              Color.Lerp(new Color(.078f, .027f, .052f, shade), new Color(1, .53f, .025f, 1),
-                                         Mathf.Sqrt(strength)));
+                float recess = i / 127f;
+                float flicker = Mathf.PerlinNoise(i * .21f, j * .032f);
+                float grain = Mathf.PerlinNoise(i * .75f, j * .23f);
+                float gap = Mathf.SmoothStep(0, 1, Mathf.Clamp01(recess * 1.48f - .18f + .52f * (flicker - .5f)));
+                float reach = Mathf.Lerp(.5f, 1, gap);
+                float fade = Mathf.Pow(Mathf.Clamp01(1 - h / reach), Mathf.Lerp(3.8f, 1.12f, gap));
+                float intensity = Mathf.Clamp01(fade * (.18f + gap * 1.12f) * (.48f + .84f * flicker + .45f * grain));
+                tint.SetPixel(i, j, new Color(1, .26f + .34f * intensity, .04f, intensity));
             }
         tint.Apply();
         Material reflected = new Material(Shader.Find(
@@ -40,7 +41,7 @@ public static partial class Choosing258
             {
                 Vector3 a = vs[i], b = vs[i + 1], c = vs[i + 2];
                 Vector3 n = Vector3.Cross(b - a, c - a).normalized;
-                if (Mathf.Abs(n.y) > .73f)
+                if (Mathf.Abs(n.y) > .73f || Mathf.Min(a.y, b.y, c.y) >= 4)
                     continue;
                 Vector3 lift = n * .012f;
                 bounce.Tri(a + lift, b + lift, c + lift);
@@ -56,8 +57,20 @@ public static partial class Choosing258
 
         LavaReflect();
         P("AshlandsTree4", -14.4f, 15.95f, 7, 63, 0, 6, .43f);
-        P("Ashlands_Pillar4_tip_broken1", -14.77f, H + .18f, 2.83f, 23);
-        P("Ashlands_Pillar4_tip_broken2", -14.71f, H + .48f, .24f, 87, 0, 88);
+        Material grey =
+            new Material(Shader.Find("Standard")) { name = "RuinsGrey", color = new Color(.83f, .74f, .71f) };
+        grey.SetFloat("_Glossiness", .02f);
+        grey = Keep(grey, Folder + "/RuinsGrey.mat");
+
+        foreach (GameObject pillar in new[] { P("Ashlands_Pillar4_tip3_broken1", -14.77f, H + .18f, 2.83f, 23),
+                                              P("Ashlands_Pillar4_tip_broken2", -14.71f, H + .48f, .24f, 87, 0, 88) })
+        {
+            foreach (MeshRenderer r in pillar.GetComponentsInChildren<MeshRenderer>(true))
+            {
+                r.sharedMaterials = r.sharedMaterials.Select(m => grey).ToArray();
+                PrefabUtility.RecordPrefabInstancePropertyModifications(r);
+            }
+        }
         P("Skull1", -7, 18.18f, 7.3f, 24);
         Rock scuff = new Rock();
         for (int i = 0; i < 46; i++)
@@ -106,6 +119,9 @@ public static partial class Choosing258
         ash.Make(bp, "AshDrifts", Keep(dust, Folder + "/Ash.mat"), false);
         rubble.Make(bp, "Scree", basalt, false);
         GameObject stone = BuildGrave();
+        grey.mainTexture = AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "/AshStone.asset");
+        grey.mainTextureScale = Vector2.one * 3;
+        EditorUtility.SetDirty(grey);
         Rock bones = new Rock();
         for (int i = 0; i < 3; i++)
         {
@@ -139,7 +155,7 @@ public static partial class Choosing258
         Material ivory = new Material(Shader.Find("Standard")) { name = "Ivory", color = new Color(.83f, .77f, .65f) };
         ivory.SetFloat("_Glossiness", .08f);
         bones.Make(bp, "Remains", Keep(ivory, Folder + "/Ivory.mat"), false);
-        Rock edge = new Rock();
+
         Rock joints = new Rock();
         for (int i = 0; i < 5; i++)
         {
@@ -148,27 +164,6 @@ public static partial class Choosing258
             float length = dir.magnitude;
             dir.Normalize();
             Vector3 side = Vector3.Cross(Vector3.up, dir);
-            // Broken lips outside the tested two-metre strip.
-            for (int j = 0; j < 18; j++)
-            {
-                float u = (j + .5f) / 18;
-                float distance = (length - 2 * Flat) * u;
-                float drift = j < 3 || j > 14 ? 1.14f : 1.34f;
-                Vector3 c =
-                    start + dir * (Flat + distance) + Vector3.up * (2.6f * u) + side * drift * (dir.x > 0 ? 1 : -1);
-                float size = Rand(.11f, .28f);
-                Vector3[] crown =
-                    Enumerable.Range(0, 5)
-                        .Select(k =>
-                                {
-                                    Vector3 v = RayAt(k * 72 + j * 23, size * Rand(.7f, 1.08f), Rand(-.055f, .095f));
-                                    v.y += Vector3.Dot(dir, v) * 2.6f / (length - 2 * Flat);
-                                    return c + v;
-                                })
-                        .ToArray();
-                edge.Column(crown,
-                            crown.Select(v => Vector3.Lerp(v, c, .33f) - Vector3.up * Rand(.36f, .91f)).ToArray());
-            }
             for (int j = 0; j < 7; j++)
             {
                 Vector3 c = start + dir * (Flat + j * (length - 2 * Flat) / 6) + Vector3.up * (.015f + j * 2.6f / 6);
@@ -182,7 +177,6 @@ public static partial class Choosing258
                             c + V(.042f, 0, -1.22f));
             }
         }
-        edge.Make(bp, "EdgeChips", basalt, false);
         joints.Make(bp, "Joints", seams, false);
     }
     public static void Build()

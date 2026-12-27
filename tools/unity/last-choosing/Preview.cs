@@ -104,8 +104,8 @@ public static partial class Choosing258
             new Material(Shader.Find("Unlit/Texture")) { mainTexture = clouds };
         Light rim = Child(scene, "sky fill", Vector3.zero).gameObject.AddComponent<Light>();
         rim.type = LightType.Directional;
-        rim.color = new Color(1, .78f, .73f);
-        rim.intensity = 1.49f;
+        rim.color = new Color(.991f, .748f, .864f);
+        rim.intensity = 1.46f;
         rim.transform.rotation = Quaternion.Euler(57, -56, 0);
         Shot(label, V(1, 29, -97), V(1, 6.65f, 0), 23.5f);
         rim.enabled = false;

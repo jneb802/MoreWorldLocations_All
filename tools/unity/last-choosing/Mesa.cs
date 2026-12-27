@@ -109,24 +109,28 @@ public static partial class Choosing258
         }
         // Coarse slanted fractures separated by recessed stone.
         UnityEngine.Random.State prior = UnityEngine.Random.state;
-        foreach (float azimuth in new[] { -75f, -53, -29, -7, 12 })
+        // Long skewed faces on a broken hexagonal footprint.
+        float[] widths = { 3.45f, 4.05f, 3.15f, 4.65f, 3.7f, 4.25f, 3.5f };
+        float[] levels = { 9.1f, 11.2f, 7.7f, 10.8f, 8.7f, 11.1f, 9.9f };
+        for (int i = 0; i < 7; i++)
         {
-            float az = azimuth - 8;
-            float peak = Rand(8.3f, 10.9f);
-            float[] widths =
-                azimuth == -29 || azimuth == 12 ? new[] { .8f, 3, 1.6f, .8f } : new[] { 1.6f, .8f, 3, .8f };
-            foreach (float width in widths)
-            {
-                float d = width * 1.33f;
-                az += d;
-                float y = Mathf.Clamp(peak + (width - 3) * Rand(.45f, 2.5f), 4.55f, 11.05f);
-                float reach = azimuth > 0 ? 17.4f : Rand(18.7f, 19.8f);
-                Vector3 p = RayAt(az, reach, y);
-                Shaft(wall, p, RayAt(az - Rand(3, 11), reach + Rand(1.4f, 2.7f), -1.7f), width / 2,
-                      width == 3 ? 31 : 17);
-                az += d;
-            }
+            float az = -69 + 13.8f * i;
+            float w = widths[i] * .5f;
+            Vector3 radial = RayAt(az, 1, 0), tangent = RayAt(az + 90, 1, 0);
+            Vector3 p = RayAt(az, i == 6 ? 17.2f : 18.9f + Rand(-.4f, .8f), levels[i]);
+            float tilt = Rand(.29f, .64f);
+            Vector3 Cut(float u, float depth) =>
+                p + tangent * (w * u) + radial * depth + Vector3.up * (u * w * tilt - depth * .51f);
+            Vector3[] top = { Cut(-1, .53f),     Cut(.65f, 1.27f),  Cut(1, .78f),
+                              Cut(.95f, -1.24f), Cut(-.4f, -1.61f), Cut(-.95f, -.9f) };
+            Vector3 foot = radial * Rand(1.25f, 2.65f) - tangent * Rand(1.5f, 3.28f);
+            wall.Column(top, top.Select(v => V(v.x, -1.6f, v.z) + foot).ToArray());
         }
+        UnityEngine.Random.state = prior;
+        // Fill the backs of the two fractured seams below their lips.
+        Shaft(wall, V(-15.92f, 12.98f, -8.4f), V(-17.65f, -1.5f, -8.25f), 1.55f, 5);
+        Shaft(wall, V(-19.28f, 4.28f, -8.3f), V(-20, -1.5f, -8.7f), 1.03f, 13);
+        Shaft(wall, V(1.33f, 12.75f, -16.61f), V(.1f, 7, -17), 1.08f, 8);
         UnityEngine.Random.state = prior;
         // Flush interlocking crowns obscure the floor seam. Keep the fight surface level.
         for (int i = 0; i < 38; i++)
@@ -140,7 +144,9 @@ public static partial class Choosing258
         wall.Make(bp, "Basalt", basalt);
         void Block(Vector3[] cap)
         {
-            trail.Column(cap, cap.Select(v => V(v.x, -1.45f, v.z)).ToArray());
+            Vector3 center = cap.Aggregate(Vector3.zero, (p, q) => p + q) / cap.Length;
+            Vector3 lean = V(.105f * center.y, 0, -.04f * center.y);
+            trail.Column(cap, cap.Select(v => V(v.x, -1.45f, v.z) + lean).ToArray());
         }
         for (int i = 0; i <= 5; i++)
         {
@@ -203,6 +209,22 @@ public static partial class Choosing258
         Vector3 lo = Turns[4] + along * Flat, hi = Turns[5] - along * Flat;
         Block(new[] { lo + inner * 5, lo, hi, hi + inner * 5 });
         Block(new[] { V(14, 10.4f, -2.4f), V(17.6f, 10.4f, -2.4f), V(17.6f, 10.4f, 1), V(14, 10.4f, 1) });
+        prior = UnityEngine.Random.state;
+        for (int turn = 1; turn <= 5; turn++)
+        {
+            Vector3 center = Turns[turn];
+            float outward = turn % 2 == 1 ? 90 : -90;
+            for (int k = -3; k <= 3; k++)
+            {
+                float az = outward + k * 27 + Rand(-4, 4);
+                float radius = Rand(.61f, 1.02f);
+                float drop = Rand(.42f, 1.68f);
+                Vector3 top = center + RayAt(az, 1.91f, -drop);
+                Vector3 bottom = center + RayAt(az, 2.18f + .102f * center.y, -center.y - 1.6f);
+                Shaft(trail, top, bottom, radius, 16);
+            }
+        }
+        UnityEngine.Random.state = prior;
         trail.Make(bp, "Ascent", basalt);
         for (int row = -1; row <= 1; row++)
             for (int i = -2; i <= 2; i++)

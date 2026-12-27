@@ -56,11 +56,15 @@ public static partial class Choosing258
             for (int i = 0; i < points.Count; i += 3)
             {
                 Vector3 n = Vector3.Cross(points[i + 1] - points[i], points[i + 2] - points[i]).normalized;
-                float band = Mathf.Clamp(Mathf.Floor(2 + 2.6f * n.x + 1.8f * n.y), 0, 3);
-                float u = uv[i].x;
+                // Inward-facing sides and narrow recesses catch more reflected lava light.
                 for (int j = i; j < i + 3; j++)
-                    uv[j] = new Vector2((band + .5f + Mathf.Clamp((uv[j].x - u) * .68f, -.48f, .48f)) * .25f,
-                                        points[j].y / (3.05f + .9f * Mathf.Sin(11 * n.x + 5 * n.z)));
+                {
+                    Vector3 p = points[j];
+                    Vector2 radial = new Vector2(p.x, p.z);
+                    float facing = Vector2.Dot(radial.normalized, new Vector2(n.x, n.z));
+                    float recess = Mathf.Clamp01((21.45f - radial.magnitude) * .25f + .85f * (.69f - facing));
+                    uv[j] = new Vector2(.025f + .95f * recess, p.y / 4);
+                }
             }
         }
         public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)

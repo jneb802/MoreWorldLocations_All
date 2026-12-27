@@ -22,7 +22,7 @@ public static partial class Choosing258
             {
                 float u = x * .1f, v = y * .11f;
                 float t = Mathf.PerlinNoise(u, v) * .6f + Mathf.PerlinNoise(u * 3, v * 3) * .26f + Rand(-.11f, .14f);
-                limestone.SetPixel(x, y, Color.Lerp(new Color(.27f, .35f, .39f), new Color(.68f, .82f, .85f), t));
+                limestone.SetPixel(x, y, Color.Lerp(new Color(.218f, .31f, .35f), new Color(.565f, .73f, .763f), t));
             }
         limestone.Apply();
         limestone = Keep(limestone, Folder + "/AshStone.asset");
@@ -57,7 +57,7 @@ public static partial class Choosing258
         Light l = Child(glow, "GroundGlow", V(0, -1.23f, .53f)).gameObject.AddComponent<Light>();
         l.color = new Color(.68f, .12f, 1);
         l.intensity = .58f;
-        l.range = 1.6f;
+        l.range = 1.12f;
         Texture2D texture = new Texture2D(64, 64, TextureFormat.RGBA32, true) { name = "Vapour" };
         for (int i = 0; i < 64; i++)
             for (int j = 0; j < 64; j++)
