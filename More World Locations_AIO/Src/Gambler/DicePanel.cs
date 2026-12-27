@@ -142,7 +142,7 @@ internal sealed partial class DiceWindow
         stake.navigation = new Navigation { mode = Navigation.Mode.None };
         stake.textComponent = amount;
         stake.contentType = TMP_InputField.ContentType.IntegerNumber;
-        stake.onValidateInput = (_, _, c) => c >= '0' && c <= '9' ? c : '\0';
+        stake.onValidateInput = (_, index, c) => c >= '0' && c <= '9' || index == 0 && c == '-' ? c : '\0';
         stake.characterLimit = 10;
         stake.onValueChanged.AddListener(value => SetBet(int.TryParse(value, out int n) ? Math.Max(0, n) : 0));
         stake.onEndEdit.AddListener(_ => stake.SetTextWithoutNotify(bet.ToString()));

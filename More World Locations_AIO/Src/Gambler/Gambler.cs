@@ -1,11 +1,43 @@
 using System.Collections;
+using System.Collections.Generic;
+using HarmonyLib;
 using Jotunn.Configs;
 using UnityEngine;
 
 namespace More_World_Locations_AIO;
 
+[HarmonyPatch(typeof(Chair))]
 internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
 {
+    // Networked furniture loads separately from the trader, in either order.
+    private static readonly HashSet<Gambler> seated = new();
+    private void OnEnable() => seated.Add(this);
+    private void OnDisable() => seated.Remove(this);
+
+    private static bool Occupied(Chair chair)
+    {
+        if (chair.m_attachAnimation != "attach_throne" || !chair.m_attachPoint) return false;
+        foreach (Gambler host in seated)
+            if ((host.transform.position - chair.m_attachPoint.position).sqrMagnitude < .16f) return true;
+        return false;
+    }
+
+    [HarmonyPrefix, HarmonyPatch(nameof(Chair.GetHoverText))]
+    private static bool ThronePrompt(Chair __instance, ref string __result)
+    {
+        if (!Occupied(__instance)) return true;
+        __result = "";
+        return false;
+    }
+
+    [HarmonyPrefix, HarmonyPatch(nameof(Chair.Interact))]
+    private static bool ThroneUse(Chair __instance, ref bool __result)
+    {
+        if (!Occupied(__instance)) return true;
+        __result = false;
+        return false;
+    }
+
     internal const string LocationName = "MWL_PlainsGambler1";
     internal static bool Enabled => BepinexConfigs.EnableTraders.Value == PortInit.Toggle.On &&
                                     BepinexConfigs.EnableGambler.Value == PortInit.Toggle.On;

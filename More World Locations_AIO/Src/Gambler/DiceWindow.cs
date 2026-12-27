@@ -156,8 +156,9 @@ internal sealed partial class DiceWindow : MonoBehaviour
         if (Visible)
         {
             bool moving = Moving();
-            if (Time.frameCount != opened && (ZInput.GetKeyDown(KeyCode.Escape) || moving && !walking ||
-                ZInput.GetButtonDown("Use") || ZInput.GetButtonDown("JoyUse") || ZInput.GetButtonDown("JoyMenu")))
+            if (Time.frameCount != opened && (ZInput.GetKeyDown(KeyCode.Escape) ||
+                !stake.isFocused && (moving && !walking || ZInput.GetButtonDown("Use")) ||
+                ZInput.GetButtonDown("JoyUse") || ZInput.GetButtonDown("JoyMenu")))
                 Close();
             walking = moving;
         }
@@ -221,8 +222,8 @@ internal sealed partial class DiceWindow : MonoBehaviour
         {
             if (ZInput.GetKeyDown(KeyCode.Return)) current.ToggleInfo();
         }
-        else if (Press("JoyDPadLeft") || ZInput.GetKeyDown(KeyCode.LeftArrow)) current.Step(-1);
-        else if (Press("JoyDPadRight") || ZInput.GetKeyDown(KeyCode.RightArrow)) current.Step(1);
+        else if (Press("JoyDPadLeft") || !current.stake.isFocused && ZInput.GetKeyDown(KeyCode.LeftArrow)) current.Step(-1);
+        else if (Press("JoyDPadRight") || !current.stake.isFocused && ZInput.GetKeyDown(KeyCode.RightArrow)) current.Step(1);
         else if (Press("JoyTabLeft")) current.Roll(1);
         else if (Press("JoyTabRight")) current.Roll(2);
     }
