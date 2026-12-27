@@ -18,16 +18,15 @@ internal static class ChoosingServer
     private static readonly Dictionary<ZDOID, ZDOID> Birds = new();
     private static readonly HashSet<ZDOID> Killed = new();
     private static ChoosingShots<ZDOID> flights = new();
-    private static float next;
+    private static readonly HashSet<Vector2s> Active = new();
 
     [HarmonyPrefix, HarmonyPatch(typeof(ZNet), "Awake")]
     private static void Reset()
     {
-        ChoosingSite.Sites.Clear();
+        Active.Clear();
         Birds.Clear();
         Killed.Clear();
         flights = new();
-        next = 0;
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZNet), "Awake")]
@@ -54,28 +53,32 @@ internal static class ChoosingServer
     internal static int Index(Vector3 delta) => delta.x > 0 ? 2 : delta.z > 0 ? 1 : 0;
     internal static ChoosingState Read(ZDO rock) => new(rock.GetInt(State));
 
-    // Keep the single writer when vanilla redistributes nearby objects.
-    [HarmonyPrefix, HarmonyPatch(typeof(ZDO), "SetOwner")]
-    private static bool Own(ZDO __instance, long uid) =>
-        __instance.GetPrefab() != Anchor || !ZNet.instance.IsServer() || uid == ZDOMan.GetSessionID();
-
-    [HarmonyPostfix, HarmonyPatch(typeof(ZDOMan), "Update")]
-    private static void Tick()
+    internal static void Track(ZoneSystem zones, Vector3 site)
     {
-        if (!ZNet.instance.IsServer() || ChoosingSite.Sites.Count == 0 || Time.time < next) return;
-        next = Time.time + .5f;
-        List<ZDO>? players = null;
-        foreach (Vector3 site in ChoosingSite.Sites)
+        if (ZNet.instance.IsServer() && Active.Add(ZoneSystem.GetZone(site)))
+            zones.StartCoroutine(Watch(site));
+    }
+
+    // Only the server writes these keys. The inert anchor needs no simulation
+    // ownership. Leave vanilla ownership distribution alone.
+    private static System.Collections.IEnumerator Watch(Vector3 site)
+    {
+        WaitForSeconds interval = new(.5f);
+        ZDO? rock = null;
+        while (true)
         {
-            ZDO? rock = Perch(site);
+            yield return interval;
+            if (rock == null || !rock.IsValid() || rock.GetPrefab() != Anchor)
+                rock = Perch(site);
             if (rock == null) continue;
-            rock.SetOwner(ZDOMan.GetSessionID());
             ChoosingState state = Read(rock);
-            if (state.Defeated) continue;
+            if (state.Defeated) yield break;
             Vector3 center = rock.GetPosition() - Offset;
             bool summit = false, near = false, approach = false;
-            foreach (ZDO player in players ??= ZNet.instance.GetAllCharacterZDOS())
+            foreach (ZNet.PlayerInfo info in ZNet.instance.GetPlayerList())
             {
+                ZDO player = ZDOMan.instance.GetZDO(info.m_characterID);
+                if (player == null) continue;
                 Vector3 p = player.GetPosition();
                 float r = global::Utils.DistanceXZ(center, p);
                 if (player.GetFloat(ZDOVars.s_health, 1) <= 0 || Mathf.Abs(p.y-center.y) > ChoosingState.Boundary) continue;
@@ -83,11 +86,14 @@ internal static class ChoosingServer
                 approach |= r <= ChoosingState.Approach;
                 summit |= r <= ChoosingState.Summit && Mathf.Abs(p.y-center.y-ChoosingState.Height) < ChoosingState.SummitTolerance;
             }
-            if (near || !state.Awake) rock.Set("mwl258_left", 0L);
-            else if (rock.GetLong("mwl258_left") == 0) rock.Set("mwl258_left", ZNet.instance.GetTime().Ticks);
+            if (!approach && !state.Awake) continue;
             long left = rock.GetLong("mwl258_left");
+            if (left != 0 && (near || !state.Awake)) rock.Set("mwl258_left", left = 0L);
+            else if (!near && state.Awake && left == 0)
+                rock.Set("mwl258_left", left = ZNet.instance.GetTime().Ticks);
             double absent = left == 0 ? 0 : (ZNet.instance.GetTime().Ticks-left) / 1e7;
-            rock.Set(State, state.Visit(summit, absent).Bits);
+            ChoosingState updated = state.Visit(summit, absent);
+            if (updated.Bits != state.Bits) rock.Set(State, updated.Bits);
             if (approach && (!Birds.TryGetValue(rock.m_uid, out ZDOID id) || ZDOMan.instance.GetZDO(id) == null))
                 Bind(rock, center);
         }

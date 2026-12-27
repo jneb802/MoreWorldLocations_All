@@ -30,7 +30,7 @@ public class AssetBundles
         {
             string manifestPathFull = GetManifest();
             
-            if (manifestPathFull != null)
+            if (File.Exists(manifestPathFull))
             {
                 bundlesDirectory = FindNestedBundlesDirectory(manifestPathFull);
                 Runtime.AddManifest(manifestPathFull);
@@ -48,6 +48,9 @@ public class AssetBundles
             if (bundlesDirectory != null && ___m_filepath == manifestPath) __result = bundlesDirectory;
         }
     }
+
+    internal static bool HasBundle(string name) =>
+        File.Exists(Path.Combine(bundlesDirectory ?? Path.Combine(Path.GetDirectoryName(manifestPath), "Bundles"), name));
 
     private static string? FindNestedBundlesDirectory(string manifest)
     {
