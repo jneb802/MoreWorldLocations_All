@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace More_World_Locations_AIO.Utils;
 
-public class LocationCustomPrefabs
+public partial class LocationCustomPrefabs
 {
     // The game has no spawner for a Greyling. The Meadows locations use this copy of the Greydwarf spawner.
     public static void AddGreylingSpawnerPrefab()
