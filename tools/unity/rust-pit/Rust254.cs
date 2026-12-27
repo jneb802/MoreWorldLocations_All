@@ -100,7 +100,10 @@ foreach(float z in new[]{-7.6f,-4f}){P("piece_dvergr_pole",8.15f,-3.2f,z);P("pie
 for(int c=0;c<3;c++)P("piece_dvergr_pole",8.15f,-.25f-2*c,6.1f);P("wood_beam",8.15f,-.42f,7,90);
 // Excavation lamps clear mist without the player torch's spawn exclusion.
 S("dverger_demister",8.3f,-.02f,6.5f);
-S("dverger_demister",8.35f,-3.02f,-3.4f);
+// Put the lower lamp on its own post outside the two metre deck.
+P("piece_dvergr_pole",7.55f,-3.05f,-3.4f);
+P("piece_dvergr_pole",7.55f,-5.05f,-3.4f);
+S("dverger_demister",7.55f,-3.02f,-3.4f);
 // The two east lamps cannot reach the west terrace.
 S("dverger_demister",-9,-4.02f,-1);}
 static void Dress(){
