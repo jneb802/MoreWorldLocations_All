@@ -29,10 +29,10 @@ public static partial class Fort259
             m.m_smoothPower = 2;
         }
         // Blend into the southwest bank before the original slope reaches swimming depth.
-        Land(-10, -12, -.72f, 9, 16);
+        Land(-10, -12, -.38f, 9, 16);
         root.GetComponentInChildren<TerrainModifier>().m_smoothPower = 4;
-        Land(3, -13, -.72f, 7, 13);
-        Land(13, -12, -.72f, 8, 14);
+        Land(3, -13, -.38f, 7, 13);
+        Land(13, -12, -.38f, 8, 14);
         Land(-6, 5, 0, 10, 16);
         Land(-12, 9, 0, 4, 9);
         Land(0, 12, 0, 4, 8);
@@ -49,7 +49,7 @@ public static partial class Fort259
         mud.m_paintRadius = 2.79f;
         mud.m_square = false;
         for (int x = -3; x <= 11; x += 2)
-            Land(x, -11, -.72f, 1, 2.5f, true);
+            Land(x, -11, -.38f, 1, 2.5f, true);
         Land(4, -16, -.10f, 3, 0, true);
         Land(0, -6, -.10f, 2, 0, true);
         Land(2, -2, 0, 2, 0);

@@ -27,7 +27,7 @@ public static partial class Fort259
             m.m_smoothPower = 2;
             m.m_smoothRadius = blend;
         }
-        Land(0, 0, -.38f, 17, 24);
+        Land(0, 0, -.38f, 18, 24);
         foreach (int s in new[] { -1, 1 })
         {
             Land(0, 6 * s, 0, 5);
@@ -41,12 +41,10 @@ public static partial class Fort259
             mud.m_paintCleared = true;
             mud.m_square = false;
             mud.m_paintRadius = 2.79f;
-            float cx = s < 0 ? -9.38f : 9.1f, cz = s < 0 ? -1 : 7.85f, yaw = s * 42;
+            float cx = s < 0 ? -9.38f : 10.45f, cz = s < 0 ? -1 : 6.65f, yaw = s * 42;
             Land((int)cx, (int)cz, 0, 5);
-            foreach (string part in new[] { "bow", "stern", "bottomboards", "dragonhead", "sternpost" })
+            foreach (string part in new[] { "bow", "bottomboards", "dragonhead" })
             {
-                if (s > 0 && (part == "stern" || part == "sternpost"))
-                    continue;
                 GameObject g = P("shipwreck_karve_" + part, cx, 1.35f, cz, yaw, s < 0 ? 13 : 9, s * 5);
                 log.WriteLine(part + " " + B(g));
             }
@@ -78,9 +76,15 @@ public static partial class Fort259
             Land(s * 13, 10, 0, 3);
             if (s < 0)
                 P("Bush01", s * 8, 0, -11);
-            if (s < 0)
-                P("wood_stair", cx - 1.04f, 1.23f, cz + 2.58f, yaw - 90);
-            P("wood_stair", cx - s * .7f, 1.85f, cz + .64f, yaw + s * 90);
+            // Leave both sterns open. Continue the approach through the former stops.
+            Vector3 foot = BoardingFoot(s), up = BoardingDirection(s);
+            for (int j = 0; j < 2; j++)
+            {
+                Vector3 tread = foot + up * (1 + 2 * j);
+                P("wood_stair", tread.x, j, tread.z, BoardingYaw(s));
+            }
+            Vector3 post = foot + up * 3.8f;
+            P("wood_pole2", post.x, .8f, post.z);
         }
         P("Spawner_imp_respawn", -.66f, 1, -3.39f);
         P("Spawner_imp_respawn", 2.70f, 1, -6.56f);
@@ -100,7 +104,8 @@ public static partial class Fort259
             }
         }
         P("shipwreck_karve_chest", 8.7f, 0, 10.7f, 270);
-        P("wood_stair", 8, 0, -10, -90);
+        for (int z = -14; z <= -6; z += 2)
+            P("wood_stair", 8, 0, z, -90);
     }
     public static void PreviewShips()
     {
@@ -116,6 +121,9 @@ public static partial class Fort259
             Pictures("main");
         }
     }
+    static float BoardingYaw(int s) => s < 0 ? -45 : -60;
+    static Vector3 BoardingFoot(int s) => s < 0 ? V(-13.93f, 0, 3.9f) : V(5.4f, 0, 10.52f);
+    static Vector3 BoardingDirection(int s) => Quaternion.Euler(0, BoardingYaw(s), 0) * Vector3.back;
     static void ShipRoutes()
     {
         foreach (int s in new[] { -1, 1 })
@@ -142,7 +150,30 @@ public static partial class Fort259
             Line("switch", d, new[] { V(-4, 0, d), V(3.5f, 0, d) });
             Line("dock", d,
                  new[] { V(4, 0, -10 + d), V(7, 0, -10 + d), V(9, 1, -10 + d), V(10, 1, -10 + d), V(10, 1, -7) });
-            Line("cargo", d, new[] { V(3.65f, 0, 10.7f + d), V(7.15f, 0, 10.7f + d) });
+        }
+        foreach (float x in new[] { 8.48f, 8.68f, 8.78f, 8.88f })
+            Line("edge", x, new[] { V(x, (x - 7) / 2, -12), V(x, (x - 7) / 2, -8) });
+        foreach (float d in new[] { 0, .1f, -.1f })
+            Line("cargo", d, new[] { V(3.65f, 0, 11), V(4, 0, 12.07f + d), V(7.3f, 0, 12.07f + d), V(7.3f, 0, 11.6f) });
+        foreach (int s in new[] { -1, 1 })
+        {
+            Vector3 b = BoardingFoot(s), f = BoardingDirection(s);
+            Vector3 Point(float x, float z)
+            {
+                Vector3 q = V(x, 0, z);
+                return q + Vector3.up * Vector3.Dot(q - b, f) * .5f;
+            }
+            Vector3 end = b + 3.86f * f + Vector3.up * 1.93f;
+            foreach (float d in new[] { 0, .15f, -.15f })
+            {
+                Vector3 off = Vector3.Cross(Vector3.up, f) * d;
+                Line("board", d, new[] { b + off - .4f * f, b + off, end + off });
+            }
+            if (s < 0)
+                Line("west", 0, new[] { b, Point(-13, 3), Point(-12.09f, 2.06f), end });
+            else
+                foreach (Vector3 stop in new[] { Point(7.08f, 9.47f), Point(7.17f, 9.19f) })
+                    Line("east", stop.x, new[] { b, Point(6, 10), stop, end });
         }
     }
     static void ShipShots(string prefix, Transform scene)

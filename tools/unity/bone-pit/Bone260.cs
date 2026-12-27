@@ -55,19 +55,19 @@ public static partial class Fort259
                 Land(x, -10 - 2 * i, i, 1);
         }
         for (int z = -6; z <= 6; z += 3)
-            Land(9, z, -.42f, 2);
+            Land(9, z, -.38f, 2);
         Land(7, 2, -.25f, 1);
         Land(-9, -13, 0, 2);
         Land(-10, -16, 0, 3);
         Land(-8, -17, 0, 1);
-        Land(3, -7, -.4f, 2, 0, false);
-        Land(1, 8, -.41f, 2, 0, false);
-        Land(4, 7, -.42f, 2, 0, false);
+        Land(3, -7, -.38f, 2, 0, false);
+        Land(1, 8, -.38f, 2, 0, false);
+        Land(4, 7, -.38f, 2, 0, false);
         Land(3, 12, -.26f, 3);
         Land(9, 12, -.32f, 3);
-        Land(11, 0, -.42f, 4);
-        Land(12, 6, -.42f, 3);
-        Land(12, -5, -.42f, 3);
+        Land(11, 0, -.38f, 4);
+        Land(12, 6, -.38f, 3);
+        Land(12, -5, -.38f, 3);
         TerrainModifier dirt = T(0, 0, 0, nt);
         dirt.m_square = false;
         dirt.m_paintCleared = true;

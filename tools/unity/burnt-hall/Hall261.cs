@@ -27,15 +27,15 @@ public static partial class Fort259
             m.m_smoothRadius = smooth;
             m.m_smoothPower = 2;
         }
-        Mud(0, 0, -.45f, 15, 22);
+        Mud(0, 0, -.38f, 15, 22);
         Mud(0, 0, 0, 9);
         foreach (int s in new[] { -1, 1 })
         {
             Mud(0, s * 10, 0, 6);
             for (int z = -12; z <= 12; z += 4)
-                Mud(s * 11, z, -.44f, 2);
+                Mud(s * 11, z, -.38f, 2);
             Mud(s * 8, 0, -.38f, 2);
-            Mud(s * 8, -17, -.48f, 2);
+            Mud(s * 8, -17, -.38f, 2);
             Mud(s * 3, -17, -.33f, 1);
         }
         Mud(0, -18, 0, 2);
@@ -92,7 +92,7 @@ public static partial class Fort259
                 P("woodwall", side * 1, 5, s * 14);
                 P("wood_wall_roof_45", side * 3, 5, s * 14, side < 0 ? 0 : 180);
                 P("wood_wall_roof_45", side, 7, s * 14, side < 0 ? 0 : 180);
-                P("piece_table", side * 3, .1f, s * 10, 90);
+                P("piece_table", side * 3, .1f, s > 0 ? 9.65f : -10, 90);
                 P("piece_bench01", side * 4.85f, .1f, s * 10, 90);
                 P("wood_pole2", side * 5.8f, 1, s * 7.4f);
                 P("wood_pole", side * 5.8f, 2.42f, s * 7.4f, 0, 0, s * 12);
@@ -121,13 +121,15 @@ public static partial class Fort259
         P("woodwall", -1, 1, 14);
         P("woodwall", 1, 1, 14);
         P("piece_throne01", 0, .1f, 10.83f, 180);
-        P("piece_bench01", 0, .1f, 13);
-        P("Tankard", -.84f, .79f, 13);
-        P("CookedMeat", 0, .76f, 13);
-        P("CookedMeat", .83f, .76f, 13);
+        P("piece_bench01", 0, .1f, 13.58f);
+        P("Tankard", -.84f, .79f, 13.58f);
+        P("CookedMeat", 0, .76f, 13.58f);
+        P("CookedMeat", .83f, .76f, 13.58f);
     }
     static void HallRoutes()
     {
+        foreach (float z in new[] { 12.54f, 12.64f, 12.74f })
+            Line("behind", z, new[] { V(-4.3f, .1f, z), V(-3.34f, .1f, z), V(4.3f, .1f, z) });
         foreach (float x in new[] { -.44f, 0, .44f })
         {
             Line("porch", x, new[] { V(x, .1f, -19), V(x, 0, -6), V(x, 0, -3) });
