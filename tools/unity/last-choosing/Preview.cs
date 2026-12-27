@@ -26,24 +26,19 @@ public static partial class Choosing258
                           .09f * Mathf.PerlinNoise(u * 17, v * 17);
                 tex.SetPixel(x, y,
                              Color.Lerp(new Color(1, .67f, .12f), new Color(.049f, .009f, .014f),
-                                        Mathf.SmoothStep(0, 1, (f - .019f) * 5.7f)));
+                                        Mathf.SmoothStep(0, 1, (f - .039f) * 4.9f)));
             }
         tex.Apply();
         Material mat = new Material(Shader.Find("Standard")) { name = "preview lava", mainTexture = tex,
-                                                               mainTextureScale = Vector2.one * 10 };
+                                                               mainTextureScale = Vector2.one * 8 };
         mat.EnableKeyword("_EMISSION");
         mat.SetTexture("_EmissionMap", tex);
-        mat.SetColor("_EmissionColor", new Color(2.6f, 1.44f, .45f));
+        mat.SetColor("_EmissionColor", new Color(3.12f, 1.43f, .45f));
         lava.GetComponent<Renderer>().sharedMaterial = mat;
         for (int i = 0; i < 34; i++)
         {
-            GameObject rock = U.Instantiate(Asset("cliff_ashlands5"), V(-126 + i * 8, Rand(-18, -10), Rand(68, 124)),
-                                            Quaternion.Euler(0, i * 43, 0), scene);
-            Material haze = new Material(Shader.Find(
-                "Unlit/Color")) { color = Color.Lerp(new Color(.37f, .16f, .19f), new Color(.6f, .23f, .18f),
-                                                     Mathf.InverseLerp(68, 124, rock.transform.position.z)) };
-            foreach (MeshRenderer r in rock.GetComponentsInChildren<MeshRenderer>())
-                r.sharedMaterial = haze;
+            U.Instantiate(Asset("cliff_ashlands5"), V(-126 + i * 8, Rand(-17, -9), Rand(104, 129)),
+                          Quaternion.Euler(0, i * 43, 0), scene);
         }
     }
     static void Pictures(string label)
@@ -82,8 +77,8 @@ public static partial class Choosing258
             new RenderTexture(width, heightPx, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         if (save)
         {
-            Shot("far", V(0, 2, -60), V(0, 9, 0), 40);
-            Shot("path", V(19, 7, -29), Route(1.55f), 65);
+            Shot("far", V(0, 2, -60), V(0, 9, 0), 43);
+            Shot("path", V(30, 11, -31), Route(2.4f), 55);
             Shot("eye", V(13, H + 1.65f, 1), V(-5, H + 1.5f, 1), 102);
         }
         // Telephoto study needs less foreground haze than the day preset.
@@ -109,10 +104,10 @@ public static partial class Choosing258
             new Material(Shader.Find("Unlit/Texture")) { mainTexture = clouds };
         Light rim = Child(scene, "sky fill", Vector3.zero).gameObject.AddComponent<Light>();
         rim.type = LightType.Directional;
-        rim.color = new Color(.82f, .75f, 1);
-        rim.intensity = 1.36f;
+        rim.color = new Color(1, .78f, .73f);
+        rim.intensity = 1.49f;
         rim.transform.rotation = Quaternion.Euler(57, -56, 0);
-        Shot(label, V(1, 29, -94), V(1, 6.65f, 0), 23.5f);
+        Shot(label, V(1, 29, -97), V(1, 6.65f, 0), 23.5f);
         rim.enabled = false;
         sky.SetActive(false);
         if (save)

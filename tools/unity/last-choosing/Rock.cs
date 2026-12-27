@@ -53,8 +53,15 @@ public static partial class Choosing258
         }
         public void HeatUV()
         {
-            for (int i = 0; i < points.Count; i++)
-                uv[i] = new Vector2(uv[i].x * 1.6f, points[i].y / 3.65f);
+            for (int i = 0; i < points.Count; i += 3)
+            {
+                Vector3 n = Vector3.Cross(points[i + 1] - points[i], points[i + 2] - points[i]).normalized;
+                float band = Mathf.Clamp(Mathf.Floor(2 + 2.6f * n.x + 1.8f * n.y), 0, 3);
+                float u = uv[i].x;
+                for (int j = i; j < i + 3; j++)
+                    uv[j] = new Vector2((band + .5f + Mathf.Clamp((uv[j].x - u) * .68f, -.48f, .48f)) * .25f,
+                                        points[j].y / (3.05f + .9f * Mathf.Sin(11 * n.x + 5 * n.z)));
+            }
         }
         public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
         {

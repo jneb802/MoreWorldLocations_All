@@ -12,12 +12,18 @@ public static partial class Choosing258
 
     static readonly Vector3[] Slabs = { V(3, 0, -22), V(4, 0, -23), V(6, 0, -22), V(5, 0, -21) };
     const float H = 13, First = 0, Last = 5;
-    static readonly float[] Turns = { 5, 14.5f, 10.95f, 19, 16.9f, 19 };
+    static readonly Vector3[] Turns = { V(5, 0, -22),    V(16, 2.6f, -18),     V(12.3f, 5.2f, -12.3f),
+                                        V(21, 7.8f, -9), V(17.65f, 10.4f, -3), V(21, 13, 3.4f) };
+    const float Flat = 1.56f;
     static Vector3 Route(float t, float offset = 0)
     {
         int i = Mathf.Min(4, (int)t);
-        float u = t - i;
-        return V(Mathf.Lerp(Turns[i], Turns[i + 1], u) + offset, 2.6f * t, -22 + 4.42f * t);
+        Vector3 delta = Turns[i + 1] - Turns[i];
+        delta.y = 0;
+        float length = delta.magnitude;
+        float u = (t - i) * length;
+        return Turns[i] + delta.normalized * u + Vector3.Cross(Vector3.up, delta.normalized) * offset +
+               Vector3.up * (2.6f * Mathf.InverseLerp(Flat, length - Flat, u));
     }
     static Material basalt;
     static Vector3 Summit => Vector3.up * H;
@@ -88,41 +94,115 @@ public static partial class Choosing258
             Shaft(wall, V(x, y, -15.2f + x * .33f), V(x - 1, -2, -18.3f + x * .29f), 1.29f, 14);
             Shaft(wall, V(x - .58f, y - Rand(2, 6), -17 + x * .29f), V(x - 1.5f, -2, -20 + x * .26f), 1.36f, 18);
         }
-        for (int j = 0; j < 20; j++)
-        {
-            Vector3 p = Route(j * .25f), q = Route((j + 1) * .25f);
-            float x = j < 9 ? 0 : 9;
-            Vector3[] cap = { V(x, p.y, p.z), p, q, V(x, q.y, q.z) };
-            wall.Column(cap.Select(v => v - Vector3.up * .07f).ToArray(), cap.Select(v => V(v.x, -2, v.z)).ToArray());
-        }
-        for (int i = 0; i < 9; i++)
-        {
-            Vector3 p = V(i * 1.12f, i < 3 ? Rand(.6f, 1.6f) : .14f, -20.2f + Mathf.Abs(i - 4) * .29f);
-            Shaft(wall, p, p + V(-.5f, -3, -.93f), 1.18f, 12);
-        }
-        wall.Make(bp, "Basalt", basalt);
+        // Recess the backing rock beneath the exposed column faces.
         for (int i = 0; i < 5; i++)
         {
-            for (int j = 0; j < 4; j++)
+            Vector3 a0 = Turns[i], b0 = Turns[i + 1];
+            for (int j = 0; j < 6; j++)
             {
-                float t = i + j * .25f;
-                Vector3 p = Route(t), q = Route(t + .25f);
-                float w = i == 0 ? 3.15f : i == 2 ? 2.85f : 2.1f;
-                float inside = i == 0 ? 3.05f : i == 2 ? 2.8f : 2.12f;
-                Vector3[] cap = { p - Vector3.right * inside, p + Vector3.right * w,
-                                  (q + p) * .5f + Vector3.right * (w + Rand(.21f, .69f)), q + Vector3.right * w,
-                                  q - Vector3.right * inside };
-                trail.Column(cap, cap.Select(v => V(v.x + .045f * v.y, -1.4f, v.z - .06f * v.y)).ToArray());
-                // Outer broken column fronts below the walking strip.
-                Vector3 c = p + V(w + .1f, -Rand(.45f, 1.45f), 0);
-                if (i == 1 && j == 3)
-                    c.y -= .68f;
-                if (i >= 1)
-                    Shaft(trail, c, V(c.x + 1, -1, c.z - .9f), .93f, 13);
+                Vector3 p = Vector3.Lerp(a0, b0, j / 6f), q = Vector3.Lerp(a0, b0, (j + 1) / 6f);
+                float start = i == 0 ? 0 : i == 1 ? 4 : 9;
+                float h = Mathf.Max(-.22f, p.y - 1.85f), end = Mathf.Max(-.22f, q.y - 1.85f);
+                Vector3[] slab = { V(start, h, p.z), V(p.x, h, p.z), V(q.x, end, q.z), V(start, end, q.z) };
+                wall.Column(slab, slab.Select(v => V(v.x, -2, v.z)).ToArray());
             }
         }
-        Vector3[] exit = { V(14, 13, .1f), V(21.1f, 13, .1f), V(21, 13, 2), V(18, 13, 3), V(14, 13, 2) };
-        trail.Column(exit, exit.Select(v => v - Vector3.up * 14).ToArray());
+        // Coarse slanted fractures separated by recessed stone.
+        UnityEngine.Random.State prior = UnityEngine.Random.state;
+        foreach (float azimuth in new[] { -75f, -53, -29, -7, 12 })
+        {
+            float az = azimuth - 8;
+            float peak = Rand(8.3f, 10.9f);
+            float[] widths =
+                azimuth == -29 || azimuth == 12 ? new[] { .8f, 3, 1.6f, .8f } : new[] { 1.6f, .8f, 3, .8f };
+            foreach (float width in widths)
+            {
+                float d = width * 1.33f;
+                az += d;
+                float y = Mathf.Clamp(peak + (width - 3) * Rand(.45f, 2.5f), 4.55f, 11.05f);
+                float reach = azimuth > 0 ? 17.4f : Rand(18.7f, 19.8f);
+                Vector3 p = RayAt(az, reach, y);
+                Shaft(wall, p, RayAt(az - Rand(3, 11), reach + Rand(1.4f, 2.7f), -1.7f), width / 2,
+                      width == 3 ? 31 : 17);
+                az += d;
+            }
+        }
+        UnityEngine.Random.state = prior;
+        // Flush interlocking crowns obscure the floor seam. Keep the fight surface level.
+        for (int i = 0; i < 38; i++)
+        {
+            float bearing = 3 + i * 9.45f;
+            float radius = Rand(.91f, 1.55f);
+            Vector3 p = RayAt(bearing, 14.05f + Rand(-.35f, .47f), H + .001f);
+            Shaft(wall, p, p - Vector3.up * 1.25f, radius, 0);
+        }
+        UnityEngine.Random.state = prior;
+        wall.Make(bp, "Basalt", basalt);
+        void Block(Vector3[] cap)
+        {
+            trail.Column(cap, cap.Select(v => V(v.x, -1.45f, v.z)).ToArray());
+        }
+        for (int i = 0; i <= 5; i++)
+        {
+            Vector3 center = Turns[i];
+            for (int j = 0; j < 3; j++)
+            {
+                float l = -1.92f + j * 1.28f, r = l + 1.278f;
+                List<Vector3> cap =
+                    new List<Vector3> { center + V(l, 0, -1.86f), center + V((l + r) / 2, 0, -Rand(1.9f, 2.12f)),
+                                        center + V(r, 0, -1.86f), center + V(r, 0, 1.88f), center + V(l, 0, 1.88f) };
+                foreach (int next in new[] { i - 1, i + 1 })
+                {
+                    if (next < 0 || next > 5)
+                        continue;
+                    Vector3 outward = Turns[next] - center;
+                    outward.y = 0;
+                    outward.Normalize();
+                    List<Vector3> cut = new List<Vector3>();
+                    for (int k = 0; k < cap.Count; k++)
+                    {
+                        Vector3 v = cap[k], u = cap[(k + 1) % cap.Count];
+                        float dv = Vector3.Dot(v - center, outward) - Flat,
+                              du = Vector3.Dot(u - center, outward) - Flat;
+                        if (dv <= 0)
+                            cut.Add(v);
+                        if (dv * du < 0)
+                            cut.Add(Vector3.Lerp(v, u, dv / (dv - du)));
+                    }
+                    cap = cut;
+                }
+                if (cap.Count >= 3)
+                    Block(cap.ToArray());
+            }
+            if (i == 5)
+                break;
+            Vector3 dir = Turns[i + 1] - center;
+            dir.y = 0;
+            float length = dir.magnitude;
+            dir.Normalize();
+            Vector3 side = Vector3.Cross(Vector3.up, dir);
+            for (int j = 0; j < 6; j++)
+            {
+                Vector3 p = center + dir * (Flat + j * (length - 2 * Flat) / 6) + Vector3.up * (j * 2.6f / 6);
+                Vector3 q = p + dir * ((length - 2 * Flat) / 6) + Vector3.up * (2.6f / 6);
+                float r = j == 0 || j == 5 ? 1.09f : Rand(1.22f, 1.45f);
+                Block(new[] { p - side * r, p + side * r, (p + q) * .5f + side * (r + .095f), q + side * r,
+                              q - side * r, (p + q) * .5f - side * (r + .08f) });
+            }
+        }
+        for (int j = 0; j < 6; j++)
+        {
+            float x = 12 + j * 1.52f;
+            Block(new[] { V(x, H, 2.75f), V(x + 1.52f, H, 2.75f), V(x + 1.52f, H, 4.9f), V(x, H, 4.9f) });
+        }
+        // Continue the last flight inwards to close the pocket under the summit.
+        Vector3 along = Turns[5] - Turns[4];
+        along.y = 0;
+        along.Normalize();
+        Vector3 inner = Vector3.Cross(along, Vector3.up);
+        Vector3 lo = Turns[4] + along * Flat, hi = Turns[5] - along * Flat;
+        Block(new[] { lo + inner * 5, lo, hi, hi + inner * 5 });
+        Block(new[] { V(14, 10.4f, -2.4f), V(17.6f, 10.4f, -2.4f), V(17.6f, 10.4f, 1), V(14, 10.4f, 1) });
         trail.Make(bp, "Ascent", basalt);
         for (int row = -1; row <= 1; row++)
             for (int i = -2; i <= 2; i++)
@@ -141,6 +221,7 @@ public static partial class Choosing258
             Vector3 p = V(-9.4f + i * 1.13f, 18.42f - .09f * i, 7.1f + Rand(-.22f, .22f));
             Shaft(horn, p, p - V(2.1f, 4.75f - i * .93f, 0), 1.43f, 6);
         }
+        Shaft(horn, V(-14.05f, 16.35f, 6.9f), V(-14.65f, 12, 6.9f), 1.37f, 6);
         horn.Make(bp, "WestSpur", basalt);
         Child(bp, "WestRoost", V(-6.5f, 18.2f, 7.1f));
         Child(bp, "PerchFlight", Summit + Vector3.up * 5);
@@ -193,7 +274,7 @@ public static partial class Choosing258
                 new Material(Shader.Find("Unlit/Color")) { color = Color.white };
             Shot("main", V(1, 29, -94), V(1, 6.65f, 0), 23.5f);
             Shot("left", V(-75, 26, -6), V(0, 8, 0), 30);
-            Shot("far", V(0, 2, -60), V(0, 9, 0), 38);
+            Shot("far", V(0, 2, -60), V(0, 9, 0), 43);
             plain.color = Color.black;
             plain.SetFloat("_Glossiness", 0);
             sun.enabled = false;

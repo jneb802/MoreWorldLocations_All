@@ -141,11 +141,11 @@ public static partial class Choosing258
                 Vector3 from = p + Vector3.up * (radius + .6f);
                 bool floor = Physics.SphereCast(from, radius, Vector3.down, out RaycastHit h, 1.2f, walkMask, ignore);
                 Vector3 bottom = from - Vector3.up * h.distance + Vector3.up * .006f;
-                if (!floor || (h.collider.name != "Ascent" && !(i < 10 && h.collider.name == "Shore")) ||
+                if (!floor || (h.collider.name != "Ascent" && !(a < 1 && p.y == 0 && h.collider.name == "Shore")) ||
                     h.normal.y < .788f ||
                     Physics.CheckCapsule(bottom, bottom + Vector3.up * (height - 2 * radius), radius, walkMask, ignore))
                 {
-                    if (blocked++ < 8)
+                    if (blocked++ < 28)
                         log.WriteLine($"obstruction {p} {h.point} {h.collider?.name} normal {h.normal.y}");
                 }
             }

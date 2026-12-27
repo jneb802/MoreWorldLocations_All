@@ -299,9 +299,12 @@ public static partial class Choosing258
         log.WriteLine($"Dry strict {all.Count(f=>f.strict)} outside datum {all.Count(f=>f.surface=="Outside")}");
         // A narrow notch can fall between grid points. Re-test unresolved contacts
         // at 3 cm intervals. Require support and swept clearance at every move.
+        log.WriteLine("Unresolved before fine sweep " + all.Count(f => f.inside && !f.safe && Standing(f)));
         bool FineExit(Foot seed)
         {
             Foot[] goals = Neighbors(seed, 8).Where(g => g.safe).ToArray();
+            if (goals.Length == 0)
+                return false;
             Queue<Vector3> pending = new Queue<Vector3>();
             HashSet<Vector3Int> seen = new HashSet<Vector3Int>();
             pending.Enqueue(seed.p);
