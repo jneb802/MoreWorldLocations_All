@@ -36,6 +36,7 @@ namespace More_World_Locations_AIO.Utils
             { "MWL_MeadowsTavern1", "MeadowsCreatures1" },
 
             // Blackforest Pack 1
+            { "MWL_TimberShaft1", "BlackforestCreatures2" },
             { "MWL_RuinsArena2", "BlackforestCreatures3" },
             { "MWL_RuinsCastle1", "BlackforestCreatures2" },
             { "MWL_RuinsCastle3", "BlackforestCreatures2" },

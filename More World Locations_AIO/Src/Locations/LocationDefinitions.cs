@@ -155,6 +155,11 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] BlackForest =
     {
+        new() { Name = "MWL_TimberShaft1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_TimberShaft1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 32, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 10f, MinAltitude = 22f,
+                MinDistance = 512, MaxDistance = 9968, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_TinGrotto1", AssetPath = "Assets/WarpProjects/More World Locations/Blackforest/MWL_TinGrotto1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
             Config = new LocationConfig { Biome = Heightmap.Biome.BlackForest, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 14, InteriorRadius = 23, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },

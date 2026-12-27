@@ -226,7 +226,14 @@ public class LocationManager
         SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
 
         AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softReferencePrefab, null,
+            locationName == "MWL_TimberShaft1" ? SetupTimberShaft :
             locationConfig.Group == "MWL_Ports" ? PortPrefabs.AddBountyAnchor : null);
+
+        void SetupTimberShaft(GameObject prefab)
+        {
+            CreatureDB.SetupCreatures(LocationCreatureMapping.GetCreatureListForLocation(locationName), prefab);
+            LootDB.SetupLoot(locationConfig.Biome, prefab);
+        }
 
         CustomLocation customLocation = new
             CustomLocation(
