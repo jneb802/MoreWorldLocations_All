@@ -585,7 +585,7 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_HighWatch1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_HighWatch1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
-                ExteriorRadius = 28, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 10f, MinAltitude = 8f,
+                ExteriorRadius = 28, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 8f, MinAltitude = 8f, MaxAltitude = 24f,
                 MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
 
         new() { Name = "MWL_MistFort2", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistFort2.prefab",
