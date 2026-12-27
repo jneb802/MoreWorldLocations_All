@@ -375,6 +375,12 @@ asset locations:
 - asset ID: 6764822a6764822a6764822a6764822a
   bundle: mwl_misthut2
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut2.prefab
+- asset ID: 81596004815960048159600481596004
+  bundle: mwl_rustpit1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_RustPit1.prefab
+- asset ID: 70f65cf870f65cf870f65cf870f65cf8
+  bundle: mwl_highwatch1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_HighWatch1.prefab
 - asset ID: 67650689676506896765068967650689
   bundle: mwl_misthut1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_MistHut1.prefab
@@ -939,3 +945,15 @@ asset locations:
 - asset ID: c9dec447c9dec447c9dec447c9dec447
   bundle: mwl_swampchurch1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_SwampChurch1.prefab
+- asset ID: 950cf305950cf305950cf305950cf305
+  bundle: mwl_ironmouthcrypt1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_IronmouthCrypt1.prefab
+- asset ID: 0be6fe070be6fe070be6fe070be6fe07
+  bundle: mwl_wraithcrossing1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_WraithCrossing1.prefab
+- asset ID: 1f0bf3901f0bf3901f0bf3901f0bf390
+  bundle: mwl_stagspring1
+  path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_StagSpring1.prefab
+- asset ID: 70ce594370ce594370ce594370ce5943
+  bundle: mwl_corechamber1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_CoreChamber1.prefab

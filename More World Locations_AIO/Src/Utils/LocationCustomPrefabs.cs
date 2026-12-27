@@ -22,6 +22,22 @@ public class LocationCustomPrefabs
         PrefabManager.Instance.AddPrefab(new CustomPrefab(spawner, false));
     }
 
+    // The game has no spawner for a Deer. Stag's Spring uses this copy of the Boar spawner.
+    // The location prefab holds only the mock JVLmock_MWL_Spawner_Deer, so no network object comes from the bundle.
+    public static void AddDeerSpawnerPrefab()
+    {
+        GameObject deer = PrefabManager.Instance.GetPrefab("Deer");
+        GameObject spawner = PrefabManager.Instance.CreateClonedPrefab("MWL_Spawner_Deer", "Spawner_Boar");
+        if (deer == null || spawner == null)
+        {
+            Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_Spawner_Deer");
+            return;
+        }
+
+        spawner.GetComponent<CreatureSpawner>().m_creaturePrefab = deer;
+        PrefabManager.Instance.AddPrefab(new CustomPrefab(spawner, false));
+    }
+
     public static void AddMarbleJail1Prefabs()
     {
         // Create a custom key cloned from CryptKey.
@@ -106,6 +122,21 @@ public class LocationCustomPrefabs
             rs.m_locationName = "";
         }
         
+    }
+
+    public static void AddStagSpringRunestonePrefab()
+    {
+        GameObject runestone = Prefabs.AddRuneStonePrefab("MWL_StagSpring1_Runestone1", "RuneStone_Meadows");
+        if (runestone == null) return;
+
+        // StaticPhysics would move the stone down to the terrain below the interior.
+        if (runestone.TryGetComponent(out StaticPhysics physics))
+            Object.DestroyImmediate(physics);
+
+        RuneStone rs = runestone.GetComponent<RuneStone>();
+        rs.m_pinName = "";
+        rs.m_pinType = Minimap.PinType.None;
+        rs.m_locationName = "";
     }
 
     public static void AddPortRunestonePrefabs()

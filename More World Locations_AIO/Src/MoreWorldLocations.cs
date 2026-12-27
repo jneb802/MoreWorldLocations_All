@@ -140,9 +140,11 @@ namespace More_World_Locations_AIO
             Prefabs.AddAllPrefabs();
             DungeonPackDB.RegisterAll();
             LocationCustomPrefabs.AddGreylingSpawnerPrefab();
+            LocationCustomPrefabs.AddDeerSpawnerPrefab();
             LocationCustomPrefabs.AddMarbleJail1Prefabs();
             LocationCustomPrefabs.AddMarbleCliffAltar1Prefabs();
             LocationCustomPrefabs.AddPortRunestonePrefabs();
+            LocationCustomPrefabs.AddStagSpringRunestonePrefab();
             PortPrefabs.AddPortPrefabs();
 
             if (BepinexConfigs.EnableTraders.Value == PortInit.Toggle.On ||
