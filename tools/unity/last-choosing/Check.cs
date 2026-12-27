@@ -14,8 +14,8 @@ public static partial class Choosing258
         yield return Summit;
         for (int i = 0; i < 3; i++)
             yield return Grave(i) + (Grave(i) - Summit) * .15f;
-        for (int i = 0; i <= 6; i++)
-            yield return RayAt(First + i * 17, Lane(First + i * 17), i * H / 6);
+        for (int i = 0; i <= 5; i++)
+            yield return Route(i);
         foreach (Vector3 p in Slabs)
             yield return p;
     }
@@ -48,6 +48,11 @@ public static partial class Choosing258
     static void Checks()
     {
         Budget(root);
+        MeshCollider[] hulls =
+            bp.GetComponentsInChildren<MeshCollider>().Where(m => m.transform.parent == bp && m.convex).ToArray();
+        if (hulls.Any(c => !c.sharedMesh || c.sharedMesh.vertexCount == 0))
+            throw new Exception("missing hull");
+        log.WriteLine($"Loaded convex hulls {hulls.Length} material {basalt.name}");
         foreach (string part in new[] { "Ascent", "Table", "WestSpur", "Shore" })
             log.WriteLine($"Bounds {part} {bp.Find(part).GetComponent<MeshFilter>().sharedMesh.bounds}");
         foreach (Transform child in bp)
@@ -59,6 +64,9 @@ public static partial class Choosing258
         U.DestroyImmediate(fort);
         InitWalk();
         Physics.SyncTransforms();
+        Vector3 oldTrap = V(-.6f, 11.94f, -15.45f);
+        log.WriteLine(
+            $"Former trap occupied by solid {Physics.CheckCapsule(oldTrap+Vector3.up*radius,oldTrap+Vector3.up*(height-radius),radius,walkMask,ignore)}");
         // Require direct support from the mesa even with all destructible rocks and the tree gone.
         int supportMask = LayerMask.GetMask("piece", "Default", "static_solid", "Default_small", "terrain");
         foreach (WearNTear w in bp.GetComponentsInChildren<WearNTear>())
@@ -96,7 +104,10 @@ public static partial class Choosing258
                 if (!Physics.Raycast(Summit + V(.1f * i, .04f, .1f * j), Vector3.down, out RaycastHit h, .08f, walkMask,
                                      ignore) ||
                     Mathf.Abs(h.point.y - H) > .002f)
-                    holes++;
+                {
+                    if (holes++ < 6)
+                        log.WriteLine($"floor miss {i} {j} {h.point} {h.collider?.name}");
+                }
                 else
                     flat++;
             }
@@ -124,7 +135,7 @@ public static partial class Choosing258
             for (int j = -10; j <= 10; j++)
             {
                 float a = First + i * (Last - First) / 400;
-                Vector3 p = RayAt(a, Lane(a) + .1f * j, Elevation(a));
+                Vector3 p = Route(a, .1f * j);
                 n++;
                 // Sweep the rounded base of the player onto both triangles at each seam.
                 Vector3 from = p + Vector3.up * (radius + .6f);

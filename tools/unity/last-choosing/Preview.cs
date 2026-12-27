@@ -25,27 +25,25 @@ public static partial class Choosing258
                 float f = Mathf.Abs(Mathf.PerlinNoise(u, v) - .5f) + .18f * Mathf.PerlinNoise(u * 5, v * 5) +
                           .09f * Mathf.PerlinNoise(u * 17, v * 17);
                 tex.SetPixel(x, y,
-                             Color.Lerp(new Color(1, .67f, .12f), new Color(.19f, .045f, .046f),
-                                        Mathf.SmoothStep(0, 1, (f - .045f) * 6.3f)));
+                             Color.Lerp(new Color(1, .67f, .12f), new Color(.049f, .009f, .014f),
+                                        Mathf.SmoothStep(0, 1, (f - .019f) * 5.7f)));
             }
         tex.Apply();
         Material mat = new Material(Shader.Find("Standard")) { name = "preview lava", mainTexture = tex,
                                                                mainTextureScale = Vector2.one * 10 };
         mat.EnableKeyword("_EMISSION");
         mat.SetTexture("_EmissionMap", tex);
-        mat.SetColor("_EmissionColor", new Color(4.25f, 1.7f, .65f));
+        mat.SetColor("_EmissionColor", new Color(2.6f, 1.44f, .45f));
         lava.GetComponent<Renderer>().sharedMaterial = mat;
-        for (int i = 0; i < 22; i++)
+        for (int i = 0; i < 34; i++)
         {
-            GameObject rock = U.Instantiate(Asset("cliff_ashlands5"), V(-135 + i * 13, Rand(-13, -7), Rand(122, 145)),
+            GameObject rock = U.Instantiate(Asset("cliff_ashlands5"), V(-126 + i * 8, Rand(-18, -10), Rand(68, 124)),
                                             Quaternion.Euler(0, i * 43, 0), scene);
-        }
-        foreach (float a in new[] { -74, -47, -22, -4, 34, 68 })
-        {
-            Light l = Child(scene, "bounce", RayAt(a, 21.35f, .68f)).gameObject.AddComponent<Light>();
-            l.color = new Color(1, .3f, .055f);
-            l.range = 8.2f;
-            l.intensity = 2.35f;
+            Material haze = new Material(Shader.Find(
+                "Unlit/Color")) { color = Color.Lerp(new Color(.37f, .16f, .19f), new Color(.6f, .23f, .18f),
+                                                     Mathf.InverseLerp(68, 124, rock.transform.position.z)) };
+            foreach (MeshRenderer r in rock.GetComponentsInChildren<MeshRenderer>())
+                r.sharedMaterial = haze;
         }
     }
     static void Pictures(string label)
@@ -84,8 +82,8 @@ public static partial class Choosing258
             new RenderTexture(width, heightPx, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
         if (save)
         {
-            Shot("far", V(0, 2, -60), V(0, 9, 0), 36);
-            Shot("path", RayAt(9, 18.7f, 1.65f), RayAt(31, 19.1f, 4.8f), 72);
+            Shot("far", V(0, 2, -60), V(0, 9, 0), 40);
+            Shot("path", V(19, 7, -29), Route(1.55f), 65);
             Shot("eye", V(13, H + 1.65f, 1), V(-5, H + 1.5f, 1), 102);
         }
         // Telephoto study needs less foreground haze than the day preset.
@@ -112,21 +110,21 @@ public static partial class Choosing258
         Light rim = Child(scene, "sky fill", Vector3.zero).gameObject.AddComponent<Light>();
         rim.type = LightType.Directional;
         rim.color = new Color(.82f, .75f, 1);
-        rim.intensity = 1.04f;
+        rim.intensity = 1.36f;
         rim.transform.rotation = Quaternion.Euler(57, -56, 0);
-        Shot(label, V(1, 30, -94), V(1, 7.25f, 0), 24);
+        Shot(label, V(1, 29, -94), V(1, 6.65f, 0), 23.5f);
         rim.enabled = false;
         sky.SetActive(false);
         if (save)
         {
             Shot("above", V(0, 60, 0), Vector3.zero, 50, 26);
             Transform t = bp.Find("Soul1");
-            Vector3 eye = t.position + t.forward * 3.65f + t.right * 1.5f + Vector3.up * 1.62f;
-            Shot("whole", eye, t.position + Vector3.up * 1.38f, 49);
+            Vector3 eye = t.position + V(1, 0, -3.8f) + Vector3.up * 1.62f;
+            Shot("whole", eye, t.position + Vector3.up * 1.35f, 49);
             t.Find("Violet").gameObject.SetActive(false);
             t.Find("Intact").gameObject.SetActive(false);
             t.Find("Broken").gameObject.SetActive(true);
-            Shot("broken", eye, t.position + Vector3.up * 1.38f, 49);
+            Shot("broken", eye, t.position + Vector3.up * 1.35f, 49);
         }
         U.DestroyImmediate(scene.gameObject);
         U.DestroyImmediate(cam.gameObject);

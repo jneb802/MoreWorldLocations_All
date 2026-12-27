@@ -22,7 +22,7 @@ public static partial class Choosing258
             {
                 float u = x * .1f, v = y * .11f;
                 float t = Mathf.PerlinNoise(u, v) * .6f + Mathf.PerlinNoise(u * 3, v * 3) * .26f + Rand(-.11f, .14f);
-                limestone.SetPixel(x, y, Color.Lerp(new Color(.46f, .38f, .35f), new Color(1, .94f, .79f), t));
+                limestone.SetPixel(x, y, Color.Lerp(new Color(.27f, .35f, .39f), new Color(.68f, .82f, .85f), t));
             }
         limestone.Apply();
         limestone = Keep(limestone, Folder + "/AshStone.asset");
@@ -34,15 +34,15 @@ public static partial class Choosing258
         Vector3[] Ring(float y, float w, float d) =>
             new[] { V(-w + .08f, y, -d), V(w - .08f, y, -d), V(w, y, -d + .08f), V(w, y, d - .08f),
                     V(w - .08f, y, d),   V(-w + .08f, y, d), V(-w, y, d - .08f), V(-w, y, -d + .08f) };
-        stonework.Column(Ring(1.48f, .53f, .225f), Ring(-.07f, .59f, .26f));
-        stonework.Column(Ring(1.78f, .3f, .185f), Ring(1.479f, .53f, .225f));
+        stonework.Column(Ring(1.12f, .53f, .225f), Ring(-.07f, .59f, .26f));
+        stonework.Column(Ring(1.4f, .3f, .185f), Ring(1.119f, .53f, .225f));
         stonework.Column(Ring(.22f, .63f, .32f), Ring(-.04f, .69f, .37f));
         Transform intact = stonework.Make(stone, "Intact", pale, false);
         BoxCollider c = intact.gameObject.AddComponent<BoxCollider>();
-        c.center = V(0, .88f, 0);
-        c.size = V(1.06f, 1.76f, .47f);
-        float top = 1.78f;
-        Child(stone, "CrackSocket", V(0, 1.13f, .255f));
+        c.center = V(0, .70f, 0);
+        c.size = V(1.06f, 1.40f, .47f);
+        float top = 1.4f;
+        Child(stone, "CrackSocket", V(0, .86f, .255f));
         Rock fragments = new Rock();
         fragments.Column(Ring(.37f, .54f, .25f).Select(p => p + Vector3.up * Rand(-.12f, .16f)).ToArray(),
                          Ring(-.07f, .59f, .26f));
@@ -54,10 +54,10 @@ public static partial class Choosing258
         }
         fragments.Make(stone, "Broken", pale, false).gameObject.SetActive(false);
         Transform glow = Child(stone, "Violet", Vector3.up * (top + .05f));
-        Light l = Child(glow, "GroundGlow", V(0, -1.55f, .34f)).gameObject.AddComponent<Light>();
+        Light l = Child(glow, "GroundGlow", V(0, -1.23f, .53f)).gameObject.AddComponent<Light>();
         l.color = new Color(.68f, .12f, 1);
-        l.intensity = 1.25f;
-        l.range = 2.1f;
+        l.intensity = .58f;
+        l.range = 1.6f;
         Texture2D texture = new Texture2D(64, 64, TextureFormat.RGBA32, true) { name = "Vapour" };
         for (int i = 0; i < 64; i++)
             for (int j = 0; j < 64; j++)
@@ -79,8 +79,8 @@ public static partial class Choosing258
             ParticleSystem.MainModule m = ps.main;
             m.loop = true;
             m.prewarm = true;
-            m.startLifetime = i == 0 ? 2.05f : 1.5f;
-            m.startSize = i == 0 ? .56f : .24f;
+            m.startLifetime = i == 0 ? 1.78f : 1.12f;
+            m.startSize = i == 0 ? .43f : .18f;
             m.startSpeed = 0;
             m.startColor = i == 0 ? new Color(.73f, .26f, 1, .34f) : new Color(1, .78f, 1, .85f);
             ParticleSystem.EmissionModule e = ps.emission;

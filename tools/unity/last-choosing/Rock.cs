@@ -34,6 +34,7 @@ public static partial class Choosing258
     // Use continuous surfaces for the broken basalt. Split vertices for sharp edges and project stone in metres.
     class Rock
     {
+        readonly List<Vector3[]> hulls = new List<Vector3[]>();
         readonly List<Vector3> points = new List<Vector3>();
         readonly List<Vector2> uv = new List<Vector2>();
         public void Tri(Vector3 a, Vector3 b, Vector3 c)
@@ -41,14 +42,19 @@ public static partial class Choosing258
             Vector3 n = Vector3.Cross(b - a, c - a).normalized;
             if (n.sqrMagnitude < .1f)
                 return;
+            Vector3 u = Mathf.Abs(n.y) > .8f ? Vector3.right : Vector3.Cross(Vector3.up, n).normalized;
+            u = Vector3.ProjectOnPlane(u, n).normalized;
+            Vector3 w = Vector3.Cross(n, u);
             foreach (Vector3 v in new[] { a, b, c })
             {
                 points.Add(v);
-                uv.Add((Mathf.Abs(n.y) > .7f              ? new Vector2(v.x, v.z)
-                        : Mathf.Abs(n.x) > Mathf.Abs(n.z) ? new Vector2(v.z, v.y)
-                                                          : new Vector2(v.x, v.y)) /
-                       6);
+                uv.Add(new Vector2(Vector3.Dot(v, u), Vector3.Dot(v, w)) / 6);
             }
+        }
+        public void HeatUV()
+        {
+            for (int i = 0; i < points.Count; i++)
+                uv[i] = new Vector2(uv[i].x * 1.6f, points[i].y / 3.65f);
         }
         public void Quad(Vector3 a, Vector3 b, Vector3 c, Vector3 d)
         {
@@ -81,12 +87,42 @@ public static partial class Choosing258
             t.gameObject.AddComponent<MeshFilter>().sharedMesh = m;
             t.gameObject.AddComponent<MeshRenderer>().sharedMaterial = mat;
             if (solid)
-                t.gameObject.AddComponent<MeshCollider>().sharedMesh = m;
+            {
+                Mesh[] old = save ? AssetDatabase.LoadAllAssetsAtPath(path).OfType<Mesh>().Where(o => o != m).ToArray()
+                                  : Array.Empty<Mesh>();
+                for (int i = 0; i < hulls.Count; i++)
+                {
+                    string id = name + "Hull" + i;
+                    Mesh hull = old.FirstOrDefault(o => o.name == id);
+                    if (!hull)
+                    {
+                        hull = new Mesh { name = id };
+                        if (save)
+                            AssetDatabase.AddObjectToAsset(hull, m);
+                    }
+                    hull.Clear();
+                    hull.vertices = hulls[i];
+                    int count = hulls[i].Length / 2;
+                    List<int> faces = new List<int>();
+                    for (int j = 0; j < count; j++)
+                    {
+                        int k = (j + 1) % count;
+                        faces.AddRange(new[] { j, k, k + count, j, k + count, j + count });
+                    }
+                    hull.triangles = faces.ToArray();
+                    if (save)
+                        EditorUtility.SetDirty(hull);
+                    MeshCollider col = t.gameObject.AddComponent<MeshCollider>();
+                    col.convex = true;
+                    col.sharedMesh = hull;
+                }
+            }
             return t;
         }
         // Rings are counterclockwise in XZ. The outer face normal is tangent cross up.
         public void Column(Vector3[] upper, Vector3[] lower)
         {
+            hulls.Add(upper.Concat(lower).ToArray());
             Vector3 hi = upper.Aggregate(Vector3.zero, (a, b) => a + b) / upper.Length;
             Vector3 lo = lower.Aggregate(Vector3.zero, (a, b) => a + b) / lower.Length;
             for (int i = 0; i < upper.Length; i++)
