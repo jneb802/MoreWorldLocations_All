@@ -7,10 +7,12 @@ using System.Linq;
 using U = UnityEngine.Object;
 public static partial class Fort259
 {
-    static Vector3[] PitProbes() => Hall ? new[] { V(0, .1f, -18), V(0, .1f, -9), V(0, .1f, 9), V(-1.2f, .1f, 12),
-                                                   V(-9, -.44f, 0) }
-                                         : new[] { V(-4, 3.86f, -18), V(-12, 0, -10), V(-7, 0, 10), V(0, 0, 9),
-                                                   V(9, 0, 0) };
+    static Vector3[] PitProbes() => Ships
+                                        ? new[] { V(-7, 0, -9), V(0, 0, 0), V(7, 0, 9), V(10, .1f, -3), V(14, 1, -11) }
+                                    : Hall ? new[] { V(0, .1f, -18), V(0, .1f, -9), V(0, .1f, 9), V(-1.2f, .1f, 12),
+                                                     V(-9, -.44f, 0) }
+                                           : new[] { V(-4, 3.86f, -18), V(-12, 0, -10), V(-7, 0, 10), V(0, 0, 9),
+                                                     V(9, 0, 0) };
     static void PitTest(string label, bool scan)
     {
         log.WriteLine("TEST " + label);
@@ -56,16 +58,20 @@ public static partial class Fort259
                     rest.collider.transform.IsChildOf(t))
                     log.WriteLine("Check base " + t.name + " " + p);
         }
-        foreach (float r in Hall ? new[] { 5f } : new[] { 5f, 9f })
-        {
-            Collider[] hit = Physics.OverlapCapsule(Vector3.zero, Vector3.up * 14, r, walkMask, ignore)
-                                 .Where(c => c.gameObject != ground)
-                                 .ToArray();
-            log.WriteLine(
-                $"Inside radius {r} {hit.Length} " +
-                string.Join(" ", hit.Select(c => c.GetComponentInParent<ZNetView>()?.transform.position).Distinct()));
-        }
-        if (Hall)
+        if (!Ships)
+            foreach (float r in Hall ? new[] { 5f } : new[] { 5f, 9f })
+            {
+                Collider[] hit = Physics.OverlapCapsule(Vector3.zero, Vector3.up * 14, r, walkMask, ignore)
+                                     .Where(c => c.gameObject != ground)
+                                     .ToArray();
+                log.WriteLine(
+                    $"Inside radius {r} {hit.Length} " +
+                    string.Join(" ",
+                                hit.Select(c => c.GetComponentInParent<ZNetView>()?.transform.position).Distinct()));
+            }
+        if (Ships)
+            ShipRoutes();
+        else if (Hall)
             HallRoutes();
         else
         {
@@ -80,6 +86,12 @@ public static partial class Fort259
         if (scan)
             Scan(label, .15f);
     }
+    public static void VerifyShipsWithSeeds()
+    {
+        VerifyShips();
+        SeedCounts();
+    }
+    public static void VerifyShips() => VerifySite("MWL_StrandedShips1");
     public static void VerifyPit() => VerifySite("MWL_BonePit1");
     public static void VerifyHall() => VerifySite("MWL_BurntHall1");
     static void VerifySite(string name)
@@ -90,7 +102,9 @@ public static partial class Fort259
         using (log = new StreamWriter(D + "check.txt"))
         {
             log.AutoFlush = true;
-            if (Hall)
+            if (Ships)
+                Slip();
+            else if (Hall)
                 Feast();
             else
                 Pit();
@@ -151,8 +165,8 @@ public static partial class Fort259
     static void PrefabAsset()
     {
         AssetDatabase.ExportPackage(Dir + "/" + Id + ".prefab", D + Id + ".unitypackage", ExportPackageOptions.Default);
-        Ship260.Build(Id, 20, Hall ? 4 : 5);
-        Water = Hall ? -.14f : -.08f;
+        Ship260.Build(Id, 20, Ships ? 3 : Hall ? 4 : 5);
+        Water = Ships ? -.16f : Hall ? -.14f : -.08f;
         Ground((x, z) => -.58f + .24f * Mathf.PerlinNoise(x * .3f, z * .3f));
         Pictures("main");
         log.WriteLine("DONE");

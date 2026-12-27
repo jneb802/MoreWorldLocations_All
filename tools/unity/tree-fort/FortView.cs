@@ -133,7 +133,9 @@ public static partial class Fort259
         if (!Bone)
             Ferns(scene);
 
-        if (Hall)
+        if (Ships)
+            Man(scene, 1, -.38f, -10, 0);
+        else if (Hall)
             Man(scene, 0, .12f, -16, 0);
         else if (Bone)
             Man(scene, -4, 2, -13, 0);
@@ -155,6 +157,8 @@ public static partial class Fort259
                 continue;
             if (!Bone && pos.z > 0 && Mathf.Abs(pos.x - 1 - .406f * (pos.z + 28)) < 2.4f)
                 continue;
+            if (Ships && pos.z < -12 && Mathf.Abs(pos.x) < 13)
+                continue;
             if (Hall && pos.x < 0 && pos.z < 0)
                 continue;
             if (Bone && pos.x > 17 && Mathf.Abs(pos.z + pos.x * .21f) < 4 || pos.z < -14 && pos.x < 14 && pos.x > -32)
@@ -168,7 +172,7 @@ public static partial class Fort259
             amb = new Color(.29f, .32f, .36f);
         if (Bone)
             fog = new Color(.39f, .41f, .44f);
-        cam = Ore47Game.Setup(root, amb, fog, Hall ? .018f : Bone ? .031f : .012f, log);
+        cam = Ore47Game.Setup(root, amb, fog, Ships ? .015f : Hall ? .018f : Bone ? .031f : .012f, log);
         Ore47Game.Shaders(scene, log);
         cam.backgroundColor = fog;
         cam.nearClipPlane = .2f;
@@ -183,7 +187,7 @@ public static partial class Fort259
         sun.intensity = Hall ? .86f : Bone ? .62f : .94f;
         sun.shadows = LightShadows.Soft;
         sun.shadowBias = .05f;
-        sun.transform.rotation = Quaternion.Euler(32, Hall ? 62 : Bone ? -39 : 14, 0);
+        sun.transform.rotation = Quaternion.Euler(32, Ships ? 20 : Hall ? 62 : Bone ? -39 : 14, 0);
         Vector3 dir = -sun.transform.forward;
         Shader.SetGlobalVector("_SunDir", dir);
         Shader.SetGlobalVector("_SkyboxSunDir", dir);

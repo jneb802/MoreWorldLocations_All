@@ -522,6 +522,9 @@ asset locations:
 - asset ID: a4c3bd4aa4c3bd4aa4c3bd4aa4c3bd4a
   bundle: mwl_burnthall1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_BurntHall1.prefab
+- asset ID: cf8997aacf8997aacf8997aacf8997aa
+  bundle: mwl_strandedships1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_StrandedShips1.prefab
 - asset ID: 670956bd670956bd670956bd670956bd
   bundle: mwl_treefort1
   path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TreeFort1.prefab

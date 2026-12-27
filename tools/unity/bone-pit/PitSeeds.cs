@@ -23,11 +23,13 @@ public static partial class Fort259
                 WorldGenerator g = WorldGenerator.instance;
                 HashSet<Vector2Int> occupied =
                     new HashSet<Vector2Int>(group.Select(r => new Vector2Int(int.Parse(r[2]), int.Parse(r[3]))));
-                foreach (bool pit in new[] { true, false })
+                foreach (string site in new[] { "MWL_BonePit1", "MWL_BurntHall1", "MWL_StrandedShips1" })
                 {
-                    int count = pit ? 10 : 8;
-                    string site = pit ? "MWL_BonePit1" : "MWL_BurntHall1";
-                    UnityEngine.Random.InitState(unchecked(world.m_seed + (pit ? 0x1b59e5c7 : 0x6efec6fc)));
+                    bool pit = site == "MWL_BonePit1", hall = site == "MWL_BurntHall1";
+                    int count = pit ? 10 : hall ? 8 : 6;
+                    UnityEngine.Random.InitState(unchecked(world.m_seed + (pit    ? 0x1b59e5c7
+                                                                           : hall ? 0x6efec6fc
+                                                                                  : (int)0x0b153c7c)));
                     List<Vector3> used = new List<Vector3>();
                     int attempts = 0;
                     for (; attempts < 200000 && used.Count < count; attempts++)
