@@ -9,7 +9,9 @@ using System.Collections.Generic;
 using U = UnityEngine.Object;
 public static partial class Fort259
 {
-    const string Id = "MWL_TreeFort1", Dir = "Assets/WarpProjects/More World Locations/Swamp";
+    static string Id = "MWL_TreeFort1";
+    static bool Bone => Id == "MWL_BonePit1";
+    const string Dir = "Assets/WarpProjects/More World Locations/Swamp";
     static string D;
     static StreamWriter log;
     static Dictionary<string, string> reg;

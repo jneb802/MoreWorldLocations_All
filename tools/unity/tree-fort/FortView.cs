@@ -19,7 +19,7 @@ public static partial class Fort259
         cam.fieldOfView = fov;
         if (n == "above")
             RenderSettings.ambientLight = Color.gray;
-        RenderSettings.fog = ortho <= 0;
+        RenderSettings.fog = ortho <= 0 && !n.EndsWith("plan");
         for (int i = 0; i < 3; i++)
             cam.Render();
         RenderTexture.active = cam.targetTexture;
@@ -62,7 +62,10 @@ public static partial class Fort259
             RaycastHit h;
             if (!gc.Raycast(new Ray(V(x, 60, z), Vector3.down), out h, 200) || h.normal.y < .82f)
                 continue;
-            if (reeds
+            if (Bone ? (reeds ? h.point.y > Water + .08f || h.point.y < Water - .45f || x < 8
+                              : h.point.y < Water || x * x + z * z < 29 || z < -8 && x < 6 && x > -6 ||
+                                    x > -7 && x < 0 && z > -8 && z < 6 && i % 5 != 0 || x < -9 && z < -8)
+                : reeds
                     ? (z > -7 || h.point.y > Water + .12f || h.point.y < Water - .45f || Mathf.Abs(x - 2) < 2)
                     : h.point.y < Water || V(x - 9.5f, 0, z - 12.5f).magnitude < 4 || Mathf.Abs(x - 7) < 1.2f && z < -5)
                 continue;
@@ -121,14 +124,18 @@ public static partial class Fort259
             throw new Exception("linear required");
         Transform scene = new GameObject("preview").transform;
         ground.transform.SetParent(scene);
-        ground.GetComponent<MeshRenderer>().sharedMaterial =
-            new Material(Shader.Find("Standard")) { color = new Color(.16f, .18f, .09f) };
+        ground.GetComponent<MeshRenderer>().sharedMaterial = new Material(
+            Shader.Find("Standard")) { color = Bone ? new Color(.26f, .22f, .18f) : new Color(.16f, .18f, .09f) };
         ground.GetComponent<MeshRenderer>().sharedMaterial.SetFloat("_Glossiness", .03f);
         Grass(scene);
         Grass(scene, true);
-        Ferns(scene);
+        if (!Bone)
+            Ferns(scene);
 
-        Man(scene, 2.04f, 1f, -11.10f, -22.5f);
+        if (Bone)
+            Man(scene, 0, 2, -12, -90);
+        else
+            Man(scene, 2.04f, 1f, -11.10f, -22.5f);
         GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
         water.transform.SetParent(scene);
         water.transform.position = V(0, Water, 0);
@@ -140,16 +147,22 @@ public static partial class Fort259
         {
             float a = i * 2.4f, d = 21 + 22 * (float)rng.NextDouble();
             Vector3 pos = V(Mathf.Cos(a) * d, 0, Mathf.Sin(a) * d);
-            if (pos.x < -8 && pos.z > -12)
+            if (!Bone && pos.x < -8 && pos.z > -12)
                 continue;
-            if (pos.z > 0 && Mathf.Abs(pos.x - 1 - .406f * (pos.z + 28)) < 2.4f)
+            if (!Bone && pos.z > 0 && Mathf.Abs(pos.x - 1 - .406f * (pos.z + 28)) < 2.4f)
                 continue;
-            if (pos.z < -14 && pos.x < 14 && pos.x > -32)
+            if (Bone && pos.x > 17 && Mathf.Abs(pos.z + pos.x * .21f) < 4 || pos.z < -14 && pos.x < 14 && pos.x > -32)
                 continue;
+            if (Bone)
+                pos.y = Gy(pos.x, pos.z);
             U.Instantiate(Asset("SwampTree1"), pos, Quaternion.Euler(0, i * 89, 0), scene);
         }
         Color fog = new Color(.28f, .36f, .40f), amb = new Color(.46f, .50f, .55f);
-        cam = Ore47Game.Setup(root, amb, fog, .012f, log);
+        if (Bone)
+            amb = new Color(.29f, .32f, .36f);
+        if (Bone)
+            fog = new Color(.39f, .41f, .44f);
+        cam = Ore47Game.Setup(root, amb, fog, Bone ? .031f : .012f, log);
         Ore47Game.Shaders(scene, log);
         cam.backgroundColor = fog;
         cam.nearClipPlane = .2f;
@@ -161,10 +174,10 @@ public static partial class Fort259
         Light sun = new GameObject("sun").AddComponent<Light>();
         sun.type = LightType.Directional;
         sun.color = new Color(1, .81f, .62f);
-        sun.intensity = .94f;
+        sun.intensity = Bone ? .62f : .94f;
         sun.shadows = LightShadows.Soft;
         sun.shadowBias = .05f;
-        sun.transform.rotation = Quaternion.Euler(32, 14, 0);
+        sun.transform.rotation = Quaternion.Euler(32, Bone ? -39 : 14, 0);
         Vector3 dir = -sun.transform.forward;
         Shader.SetGlobalVector("_SunDir", dir);
         Shader.SetGlobalVector("_SkyboxSunDir", dir);
@@ -183,7 +196,10 @@ public static partial class Fort259
         heightPx = 1000;
         cam.targetTexture =
             new RenderTexture(width, heightPx, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
-        Shot(label, V(-13.4f, 2.45f, -27.5f), V(-2.6f, 6.9f, 0), 37);
+        if (Bone)
+            BoneShots(scene, sun);
+        else
+            Shot(label, V(-13.4f, 2.45f, -27.5f), V(-2.6f, 6.9f, 0), 37);
         scene.Find("preview player").gameObject.SetActive(false);
         if (label == "fort")
         {
