@@ -132,10 +132,7 @@ internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
         m_randomGreets.Add("$razk_greet");
         m_randomTalk.Add("$razk_prompt");
         m_randomGoodbye.Add("$razk_bye");
-        LookAt look = GetComponentInChildren<Animator>().gameObject.AddComponent<LookAt>();
-        look.m_bodyWeight = 0f;
-        // LookAt starts at the world origin and moves at most 99 m/s. From 5000 m below, it bends Razk to the floor.
-        look.m_lookAtPoint = transform.position + transform.forward * 3f + Vector3.up;
+        // Keep the seated clip in control of the head so the chin stays on the resting hand.
     }
 
     public string GetHoverName() => Localization.instance.Localize("$razk_name");

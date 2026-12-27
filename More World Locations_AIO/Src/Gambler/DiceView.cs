@@ -45,7 +45,7 @@ internal sealed partial class DiceWindow
         float t = Mathf.SmoothStep(0, 1, zoom);
         Transform host = npc.transform;
         Vector3 seat = host.position + host.forward * 3.15f + Vector3.up * .79f;
-        Quaternion look = Quaternion.LookRotation(host.position + Vector3.up * .35f - seat);
+        Quaternion look = Quaternion.LookRotation(host.position + Vector3.up * .70f - seat);
         if (camera == game.m_camera)
         {
             camera.transform.position = Vector3.Lerp(position, seat, t);
