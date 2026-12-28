@@ -139,6 +139,28 @@ public class LocationCustomPrefabs
         rs.m_locationName = "";
     }
 
+    // StaticPhysics looks for terrain even on an elevated deck or inside a cave.
+    // Each name gets a copy "MWL_<name>" that stays in place. A location uses the mock JVLmock_MWL_<name>.
+    private static readonly string[] InteriorCopies = { "Pickable_Mushroom", "Pickable_Dandelion" };
+
+    public static void AddInteriorCopies()
+    {
+        foreach (string vanillaName in InteriorCopies)
+        {
+            GameObject copy = PrefabManager.Instance.CreateClonedPrefab("MWL_" + vanillaName, vanillaName);
+            if (copy == null)
+            {
+                Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_" + vanillaName);
+                continue;
+            }
+
+            StaticPhysics physics = copy.GetComponent<StaticPhysics>();
+            physics.m_fall = false;
+            physics.m_pushUp = false;
+            PrefabManager.Instance.AddPrefab(new CustomPrefab(copy, false));
+        }
+    }
+
     public static void AddPortRunestonePrefabs()
     {
         AddRunestone("MWL_Port1_Runestone1", "$mwl_port1_runestone", "$mwl_port1_runestone_text");
