@@ -1,5 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Unreleased | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
 | 5.4.0     | - Added 7 locations by Sykares, including five trail shelters, a ruined timber house and Crown Tower. Players can dismantle the tower supports. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
