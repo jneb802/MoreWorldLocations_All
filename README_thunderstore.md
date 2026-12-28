@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 216 locations across all biomes. These include 213 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 222 locations across all biomes. These include 219 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 213 custom locations across all biomes.
+- Adds 219 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -22,19 +22,19 @@ More World Locations adds 216 locations across all biomes. These include 213 cus
 The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports.
 
 <details>
-  <summary>Meadows (33 locations)</summary>
+  <summary>Meadows (34 locations)</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Black Forest (50 locations)</summary>
+  <summary>Black Forest (51 locations)</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
 </details>
 <details>
-  <summary>Swamp (38 locations)</summary>
+  <summary>Swamp (40 locations)</summary>
 
   ![Swamp Pack 1](https://i.imgur.com/l62Do90.png)
 
@@ -52,7 +52,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Mistlands (25 locations)</summary>
+  <summary>Mistlands (27 locations)</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
@@ -303,6 +303,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | Location               | Creator     |
 |------------------------|-------------|
 | MWL_CrownTower1 | Sykares |
+| MWL_StagSpring1 | |
 | MWL_TrailShelter1 | Sykares |
 | MWL_TrailShelter2 | Sykares |
 | MWL_TrailShelter3 | Sykares |
@@ -342,6 +343,7 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_ForestForge1       | Aldhari     |
 | MWL_ForestForge2       | Aldhari     |
 | MWL_ForestGreatHouse2  | Aldhari     |
+| MWL_CoreChamber1 | |
 | MWL_ForestHouse2       | Aldhari     |
 | MWL_ForestRuin1        | Aldhari     |
 | MWL_ForestTower2       | Aldhari     |
@@ -404,6 +406,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_PlainsOracle1 | |
 | MWL_PlainsPillar1 | Warpalicious           |
 | MWL_GoblinCave1 | Warpalicious           |
+| MWL_HighWatch1 | |
+| MWL_RustPit1 | |
 | MWL_MistFort2 | HiccupTheHermit               |
 | MWL_MistHut1 | edenekho               |
 | MWL_MistTower1 | HiccupTheHermit               |
@@ -448,6 +452,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_MarbleJail1 | Bryn |
 | MWL_FulingTempleBroken1 | Hilli |
 | MWL_FulingTemple4 | Hilli |
+| MWL_IronmouthCrypt1 | |
+| MWL_WraithCrossing1 | |
 | MWL_StoneCircle1 | Hilli |
 | MWL_ForestGrove1 | Hilli |
 | MWL_MountainDvergrShrine2 | Bryn |
