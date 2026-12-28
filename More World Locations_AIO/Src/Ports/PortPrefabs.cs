@@ -33,6 +33,20 @@ public static class PortPrefabs
         }
     }
 
+    // PraetorisClient registers the network prefab. Other games keep an empty marker.
+    internal static void AddBountyAnchor(GameObject port)
+    {
+        Transform marker = port.transform.Find("MWL_BountyAnchor");
+        if (!marker) return;
+
+        GameObject anchor = JotunnPrefabManager.Instance.GetPrefab("PraetorisBountyNPC");
+        if (!anchor) return;
+
+        GameObject instance = Object.Instantiate(anchor, marker, false);
+        instance.name = anchor.name;
+        instance.SetActive(true);
+    }
+
     // Ports 1-8 reference JVLmock_PortTrader, which Jotunn resolves to this prefab.
     private static void AddPortTrader()
     {

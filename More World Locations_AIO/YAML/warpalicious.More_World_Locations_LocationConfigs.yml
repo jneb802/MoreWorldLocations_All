@@ -6,6 +6,7 @@
 version: 1
 
 Meadows:
+  MWL_StagSpring1: 5
   MWL_TrailShelter1: 18
   MWL_TrailShelter3: 18
   MWL_StoneShrine2: 15
@@ -39,6 +40,7 @@ Meadows:
   MWL_VikingSacrifice1: 10
 
 BlackForest:
+  MWL_CoreChamber1: 5
   MWL_TrailShelter4: 25
   MWL_TimberHouseRuins2: 12
   MWL_StoneTower3: 15
@@ -86,6 +88,8 @@ BlackForest:
   MWL_WoodTower3: 10
 
 Swamp:
+  MWL_IronmouthCrypt1: 5
+  MWL_WraithCrossing1: 5
   MWL_TrailShelter2: 15
   MWL_TrailShelter5: 15
   MWL_StoneBeacon1: 15
@@ -191,6 +195,8 @@ Mistlands:
   MWL_MarbleHome2: 10
   MWL_MarbleJail1: 10
   MWL_MistFort2: 20
+  MWL_HighWatch1: 5
+  MWL_RustPit1: 5
   MWL_MistHut1: 25
   MWL_MistHut2: 15
   MWL_MistPond1: 10
