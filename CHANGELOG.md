@@ -4,6 +4,7 @@
 |           | - Added the Rust Pit and High Watch in the Mistlands. Each has a default quantity of 5. |
 |           | - To add all six locations to an existing world with Upgrade World, run `locations_add MWL_StagSpring1,MWL_CoreChamber1,MWL_IronmouthCrypt1,MWL_WraithCrossing1,MWL_RustPit1,MWL_HighWatch1 start`. |
 |           | - Replaced four blacksmith models with dwarfs and removed unused trade stock from the vendor bundle. |
+|           | - Four ruins in the Meadows and Black Forest now use wood or stone supports. Breaking them no longer gives iron. |
 |           | - Restored four skeletons in the coffins of newly generated crypt rooms 3, 12 and 19. |
 |           | - Removed placement groups with only one member. The shoreline check now uses the location name. |
 |           | - Added a two-level landing and swimmer stairs to newly generated Deep North ports (`MWL_Port7`). Existing ports stay unchanged. |
