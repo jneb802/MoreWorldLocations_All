@@ -43,6 +43,7 @@
     <ItemGroup>
         <EmbeddedResource Include="assets/portbundle" />
         <EmbeddedResource Include="assets/RazkCape.bin" LogicalName="RazkCape.bin" />
+        <EmbeddedResource Include="assets/RazkMapIcon.rgba" LogicalName="RazkMapIcon.rgba" />
         <EmbeddedResource Include="YAML/warpalicious.More_World_Locations_CreatureLists.yml" />
         <EmbeddedResource Include="YAML/warpalicious.More_World_Locations_LootLists.yml" />
         <EmbeddedResource Include="YAML/warpalicious.More_World_Locations_TraderItems.yml" />
