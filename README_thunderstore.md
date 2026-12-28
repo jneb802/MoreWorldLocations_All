@@ -1,10 +1,10 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 222 locations across all biomes. These include 219 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 238 locations across all biomes. These include 235 custom locations and 3 procedurally generated dungeons.
 
 ## Features
-- Adds 219 custom locations across all biomes.
+- Adds 235 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -12,7 +12,7 @@ More World Locations adds 222 locations across all biomes. These include 219 cus
 - Adds Trader NPCs across multiple biomes that sell unique items including Blacksmith Stones and Skill Books.
 - Adds Trainer NPCs across multiple biomes that sell Skill Books for character progression.
 - Adds custom lore and unique events to 2 locations.
-- Location spawn quantities are configurable via YAML (`warpalicious.More_World_Locations_LocationConfigs.yml` in the BepInEx config folder). Customize how many of each location spawns in the world.
+- The Last Choosing has a limit of 3 sites. Other location quantities are configurable via YAML (`warpalicious.More_World_Locations_LocationConfigs.yml` in the BepInEx config folder). Customize how many of each location spawns in the world.
 - Feature toggle configs allow you to disable shipping ports, traders, trainers, shrines, and waystones individually.
 - Improved asset loading performance via Valheim SoftReferenceableAssets system to significantly improve client RAM usage. The assetBundle and assetBundleManifest files are shipped as separate files and they must be included.
 - Anonymous analytics to help improve the mod (opt-out available in config).
@@ -22,43 +22,43 @@ More World Locations adds 222 locations across all biomes. These include 219 cus
 The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports.
 
 <details>
-  <summary>Meadows (34 locations)</summary>
+  <summary>Meadows (35 locations)</summary>
 
   ![Meadows Pack 1](https://i.imgur.com/pPFkrDi.png)
 
 </details>
 <details>
-  <summary>Black Forest (51 locations)</summary>
+  <summary>Black Forest (53 locations)</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
 </details>
 <details>
-  <summary>Swamp (40 locations)</summary>
+  <summary>Swamp (45 locations)</summary>
 
   ![Swamp Pack 1](https://i.imgur.com/l62Do90.png)
 
 </details>
 <details>
-  <summary>Mountains (25 locations)</summary>
+  <summary>Mountains (26 locations)</summary>
 
   ![Mountains Pack 1](https://i.imgur.com/BvdATdc.png)
 
 </details>
 <details>
-  <summary>Plains (31 locations)</summary>
+  <summary>Plains (32 locations)</summary>
 
   ![Plains Pack 1](https://i.imgur.com/APTsEfG.png)
 
 </details>
 <details>
-  <summary>Mistlands (27 locations)</summary>
+  <summary>Mistlands (29 locations)</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
 </details>
 <details>
-  <summary>Ashlands (11 locations)</summary>
+  <summary>Ashlands (15 locations)</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 
@@ -115,6 +115,8 @@ Waystones are single-use, making each discovery a meaningful reward for explorat
 
 ## Traders
 MWL adds 7 unique trader NPCs spread across multiple biomes. Each trader is found at a dedicated location and sells a curated selection of items. Trader locations are unique — only one of each can spawn per world — making finding them a rewarding part of exploration.
+
+Razk is a Fuling in the Plains. You can play dice for coins at his camp.
 
 ### Trader Locations
 

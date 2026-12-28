@@ -1,6 +1,14 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Unreleased | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
+| 5.5.0     | - All players must update to 5.5.0 so empty shipping chests stay at the sending port and cost nothing to ship. |
+|           | - Added 22 locations. The total went from 216 to 238. |
+|           | - Added Flint Hollow in the Meadows, Copper Delve and Tide-Slit Grotto in the Black Forest, Scrap Ruin in the Swamp, Silver Fork in the Mountains and Skull Dig in the Mistlands. Each cave defaults to 5 sites. |
+|           | - Added Bone Pit (10), Burnt Hall (8), Stranded Ships (6) and Tree Fort (5) in the Swamp. |
+|           | - Added Sap Cleft in the Mistlands. It defaults to 5 sites. |
+|           | - Look for the die on the map in the Plains. You can play dice with Razk for coins. |
+|           | - Saved Deep North ports of type `MWL_Port8` keep their original ground. Rocks and flint at new ports of this type now rest on level ground. |
+|           | - Fixed a loose torch and walls at new ports and added support under the black marble at new Mistlands blacksmiths. These repairs apply only to new locations. |
+|           | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
 |           | - Added Stag's Spring in the Meadows, Three Cores in the Black Forest, and Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
 |           | - Added the Rust Pit and High Watch in the Mistlands. Each has a default quantity of 5. |
 |           | - To add all six locations to an existing world with Upgrade World, run `locations_add MWL_StagSpring1,MWL_CoreChamber1,MWL_IronmouthCrypt1,MWL_WraithCrossing1,MWL_RustPit1,MWL_HighWatch1 start`. |
