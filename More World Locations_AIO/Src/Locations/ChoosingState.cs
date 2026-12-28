@@ -28,6 +28,36 @@ internal readonly struct ChoosingState
         Awake && index >= 0 && index < 3 ? new(Bits | (1 << index)) : this;
 
     internal ChoosingState Win() => Vulnerable ? new(All | Dead) : this;
+
+    internal bool TryReward(out ChoosingState next)
+    {
+        next = Win();
+        return !Defeated && next.Defeated;
+    }
+}
+
+// The previous owner may already have sent OnDeath when the server
+// transfers the simulation. Removal of this same bird still has to follow.
+internal sealed class ChoosingDeath<T>
+{
+    private long current, previous;
+    internal bool Reported { get; private set; }
+    internal T Position { get; private set; } = default!;
+
+    internal void Observe(long owner)
+    {
+        if (owner == 0 || current == owner) return;
+        previous = current;
+        current = owner;
+    }
+
+    internal void Report(long sender, long owner, T point)
+    {
+        Observe(owner);
+        if (Reported || sender == 0 || (sender != current && sender != previous)) return;
+        Position = point;
+        Reported = true;
+    }
 }
 
 // Keep spent shots until expiry so a repeated launch cannot rearm one.

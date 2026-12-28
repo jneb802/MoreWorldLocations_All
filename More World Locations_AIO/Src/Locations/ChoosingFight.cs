@@ -51,7 +51,26 @@ internal static class ChoosingFight
     {
         if (Bound(__instance, out ChoosingState state) && state.Vulnerable &&
             __instance.m_nview.IsOwner() && __instance.GetHealth() <= 0)
-            ZRoutedRpc.instance.InvokeRoutedRPC(Victory, __instance.GetZDOID());
+            ZRoutedRpc.instance.InvokeRoutedRPC(Victory, __instance.GetZDOID(), LootPoint(__instance));
+    }
+
+    private static Vector3 LootPoint(Character bird)
+    {
+        // Only the simulator can check the loaded floor under the bird.
+        Vector3 center = bird.m_nview.GetZDO().GetVec3(Home, Vector3.zero);
+        Vector3 point = bird.transform.position;
+        Vector3 summit = center + Vector3.up * ChoosingState.Height;
+        if (global::Utils.DistanceXZ(point, center) > ChoosingState.Summit - 1) return summit;
+        for (int i = -1; i <= 1; i++)
+        {
+            Vector3 p = bird.transform.position + Vector3.right * i;
+            Vector3 floor = p;
+            ZoneSystem.instance.GetGroundData(ref floor, out Vector3 normal, out _, out _, out Heightmap map);
+            if (!map || normal.y < .9f || map.GetLava(floor) > .1f || Mathf.Abs(floor.y - summit.y) > 2 ||
+                !ZoneSystem.instance.FindFloor(p, out float height) || height > floor.y + .5f) return summit;
+            if (i == 0) point.y = floor.y;
+        }
+        return point;
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(Character), "RPC_Damage")]

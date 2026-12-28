@@ -16,7 +16,7 @@ internal static class ChoosingServer
     internal static readonly int Grave = "MWL_258_GraveStone_CharredTwitcherNest".GetStableHashCode();
     internal const string ProjectileName = "fallenvalkyrie_spit_projectile";
     private static readonly Dictionary<ZDOID, ZDOID> Birds = new();
-    private static readonly HashSet<ZDOID> Killed = new();
+    private static readonly Dictionary<ZDOID, ChoosingDeath<Vector3>> Deaths = new();
     private static ChoosingShots<ZDOID> flights = new();
     private static readonly HashSet<Vector2s> Active = new();
 
@@ -25,7 +25,7 @@ internal static class ChoosingServer
     {
         Active.Clear();
         Birds.Clear();
-        Killed.Clear();
+        Deaths.Clear();
         flights = new();
     }
 
@@ -35,7 +35,7 @@ internal static class ChoosingServer
         if (!__instance.IsServer()) return;
         ZRoutedRpc.instance.Register<ZDOID, ZDOID>(Shot, Launch);
         ZRoutedRpc.instance.Register<ZDOID, ZDOID, Vector3>(Impact, Hit);
-        ZRoutedRpc.instance.Register<ZDOID>(Victory, Win);
+        ZRoutedRpc.instance.Register<ZDOID, Vector3>(Victory, Win);
     }
 
     // A dedicated server has world records but no loaded scene at the ridge.
@@ -96,6 +96,9 @@ internal static class ChoosingServer
             if (updated.Bits != state.Bits) rock.Set(State, updated.Bits);
             if (approach && (!Birds.TryGetValue(rock.m_uid, out ZDOID id) || ZDOMan.instance.GetZDO(id) == null))
                 Bind(rock, center);
+            if (updated.Awake && Birds.TryGetValue(rock.m_uid, out ZDOID current) &&
+                ZDOMan.instance.GetZDO(current) is ZDO bird && bird.HasOwner())
+                Death(current).Observe(bird.GetOwner());
         }
     }
 
@@ -125,26 +128,72 @@ internal static class ChoosingServer
         Birds[rock.m_uid] = bird.m_uid;
     }
 
+    private static ChoosingDeath<Vector3> Death(ZDOID uid)
+    {
+        if (!Deaths.TryGetValue(uid, out ChoosingDeath<Vector3> death))
+            Deaths.Add(uid, death = new());
+        return death;
+    }
+
     // OnDeath runs on the simulator before the normal drop and DestroyZDO.
     // World unloading and administrative removal are not victories.
-    private static void Win(long sender, ZDOID uid)
+    private static void Win(long sender, ZDOID uid, Vector3 position)
     {
         ZDO bird = ZDOMan.instance.GetZDO(uid);
-        if (bird == null || bird.GetOwner() != sender || bird.GetPrefab() != Bird ||
+        if (bird == null || bird.GetPrefab() != Bird ||
             !bird.GetVec3(Home, out Vector3 center)) return;
         ZDO? rock = Perch(center);
         if (rock == null || !Birds.TryGetValue(rock.m_uid, out ZDOID current) || current != uid) return;
-        if (Read(rock).Vulnerable) Killed.Add(uid);
+        if (Read(rock).Vulnerable) Death(uid).Report(sender, bird.GetOwner(), position);
     }
 
     [HarmonyPrefix, HarmonyPatch(typeof(ZDOMan), "HandleDestroyedZDO")]
     private static void Removed(ZDOMan __instance, ZDOID uid)
     {
-        if (Killed.Count == 0 || !Killed.Remove(uid)) return;
+        if (Deaths.Count == 0 || !Deaths.TryGetValue(uid, out ChoosingDeath<Vector3> death)) return;
+        Deaths.Remove(uid);
+        if (!death.Reported) return;
         ZDO bird = __instance.GetZDO(uid);
         if (bird == null || !bird.GetVec3(Home, out Vector3 center)) return;
         ZDO? rock = Perch(center);
-        if (rock != null) rock.Set(State, Read(rock).Win().Bits);
+        if (rock == null || !Read(rock).TryReward(out ChoosingState won)) return;
+        rock.Set(State, won.Bits);
+        Reward(center, death.Position);
+    }
+
+    private static void Reward(Vector3 center, Vector3 position)
+    {
+        Vector3 summit = center + Vector3.up * ChoosingState.Height;
+        Vector3 drop = global::Utils.DistanceXZ(position, center) <= ChoosingState.Summit &&
+            Mathf.Abs(position.y - summit.y) <= 2 ? position : summit;
+        drop += Vector3.up;
+        string[] colors = { "Red", "Blue", "Green" };
+        for (int i = 0; i < colors.Length; i++)
+        {
+            GameObject gem = ZNetScene.instance.GetPrefab("Gemstone" + colors[i]);
+            GameObject item = Object.Instantiate(gem, drop + Vector3.right * (i - 1), Quaternion.identity);
+            if (i == 1) item.GetComponent<ZNetView>().GetZDO().Set("mwl258_iolite", true);
+        }
+        Vector3[] graves = { new(-7.94f, 0, -4.24f), new(-6.94f, 0, 5.73f), new(8.43f, 0, -3.16f) };
+        for (int i = 0; i < graves.Length; i++)
+        {
+            Vector3 spot = center + graves[i];
+            Vector3 p = Find(spot, Grave, 1)?.GetPosition() ?? spot + Vector3.up * ChoosingState.Height;
+            GameObject rocket = ZNetScene.instance.GetPrefab("vfx_Firework_Rocket_" + colors[i]);
+            Object.Instantiate(rocket, p + Vector3.up * 1.5f, Quaternion.identity);
+        }
+    }
+
+    // The flat Iolite is thinner than the Ashlands ground detail. Give only
+    // this drop a little more clearance, also after a change of simulator.
+    [HarmonyPostfix, HarmonyPatch(typeof(ItemDrop), "Start")]
+    private static void ShowIolite(ItemDrop __instance)
+    {
+        if (!__instance.m_itemData.m_dropPrefab || __instance.m_itemData.m_dropPrefab.name != "GemstoneBlue") return;
+        ZNetView view = __instance.GetComponent<ZNetView>();
+        if (!view || !view.IsValid() || !view.GetZDO().GetBool("mwl258_iolite")) return;
+        BoxCollider support = __instance.gameObject.AddComponent<BoxCollider>();
+        support.size = Vector3.one * .23f;
     }
 
     private static void Launch(long sender, ZDOID id, ZDOID shot)

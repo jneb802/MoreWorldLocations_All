@@ -102,8 +102,7 @@ internal sealed class ChoosingWard : MonoBehaviour
         Vector3 end = bird.GetCenterPoint();
         if (!state.Shielded)
         {
-            if (state.Vulnerable && bird.m_nview.IsOwner())
-                Protect.m_breakEffects.Create(end, transform.rotation, transform, bird.GetRadius() * 2);
+            if (state.Vulnerable) Break(end);
             Destroy(this);
             return;
         }
@@ -116,11 +115,46 @@ internal sealed class ChoosingWard : MonoBehaviour
                 Destroy(line.gameObject);
                 continue;
             }
-            Vector3 start = flames[i].position;
+            Vector3 start = flames[i].position + Vector3.up * .45f;
             Vector3 delta = end - start;
             line.SetPositionAndRotation(start, delta == Vector3.zero ? Quaternion.identity : Quaternion.LookRotation(delta));
             line.localScale = new Vector3(1, 1, delta.magnitude);
         }
+    }
+
+    private void Break(Vector3 point)
+    {
+        // Each viewer sees the transition locally. Do not broadcast a second,
+        // untinted copy of the shaman effect.
+        bool disabled = ZNetView.m_forceDisableInit;
+        try
+        {
+            ZNetView.m_forceDisableInit = true;
+            foreach (GameObject effect in Protect.m_breakEffects.Create(point, transform.rotation, transform, bird.GetRadius() * 2))
+            {
+                foreach (ParticleSystem particles in effect.GetComponentsInChildren<ParticleSystem>(true))
+                {
+                    ParticleSystem.MainModule main = particles.main;
+                    main.startColor = Violet;
+                    ParticleSystem.ColorOverLifetimeModule fade = particles.colorOverLifetime;
+                    if (fade.enabled && fade.color.gradient is Gradient gradient)
+                    {
+                        gradient.SetKeys(new[] { new GradientColorKey(Color.white, 0), new GradientColorKey(Color.white, 1) }, gradient.alphaKeys);
+                        fade.color = gradient;
+                    }
+                }
+                foreach (Renderer renderer in effect.GetComponentsInChildren<Renderer>(true))
+                {
+                    MaterialPropertyBlock colors = new();
+                    colors.SetColor("_Color", Violet);
+                    colors.SetColor("_EmissionColor", Violet);
+                    renderer.SetPropertyBlock(colors);
+                }
+                foreach (Light light in effect.GetComponentsInChildren<Light>(true)) light.color = Violet;
+                Destroy(effect, 6);
+            }
+        }
+        finally { ZNetView.m_forceDisableInit = disabled; }
     }
 
     private void OnDestroy()
