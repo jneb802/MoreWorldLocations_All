@@ -56,17 +56,108 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
         new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
     private static IEnumerator Generate(IEnumerator __result, ZoneSystem.ZoneLocation location) =>
-        location.m_prefabName == Name ? Grid(__result) : __result;
+        location.m_prefabName == Name ? Grid(__result, location) : __result;
 
-    private static IEnumerator Grid(IEnumerator __result)
+    private static IEnumerator Grid(IEnumerator __result, ZoneSystem.ZoneLocation location)
     {
         while (true)
         {
             choosing = true;
-            try { if (!__result.MoveNext()) yield break; }
+            try { if (!__result.MoveNext()) break; }
             finally { choosing = false; }
             yield return __result.Current;
         }
+        IEnumerator search = Fill(location);
+        while (search.MoveNext()) yield return search.Current;
+    }
+
+    private static float Clearance(ZoneSystem.LocationInstance site) =>
+        40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
+
+    private static bool Clear(IEnumerable<ZoneSystem.LocationInstance> sites, Vector3 p)
+    {
+        foreach (ZoneSystem.LocationInstance site in sites)
+        {
+            float distance = global::Utils.DistanceXZ(site.m_position, p);
+            if (distance < Clearance(site) || (site.m_location.m_prefabName == Name && distance < 150))
+                return false;
+        }
+        return true;
+    }
+
+    // Both generators finish their normal attempts first. Keep their sites and random state.
+    private static IEnumerator Fill(ZoneSystem.ZoneLocation location)
+    {
+        ZoneSystem zones = ZoneSystem.instance;
+        int count = zones.CountNrOfLocation(location);
+        int target = Mathf.Min(3, location.m_quantity);
+        if (count >= 2 || count >= target) yield break;
+
+        WorldGenerator world = WorldGenerator.instance;
+        List<ZoneSystem.LocationInstance> nearby = new();
+        SortedDictionary<int, List<Vector3>> candidates = new();
+        System.Diagnostics.Stopwatch slice = System.Diagnostics.Stopwatch.StartNew();
+        // The Ashlands are south of the origin. Visit the same 4 m grid in a fixed order.
+        for (int z = -157; z < 0; z++)
+        for (int x = -157; x <= 157; x++)
+        {
+            if (slice.ElapsedMilliseconds >= 20)
+            {
+                yield return null;
+                slice.Restart();
+            }
+            Vector2s id = new(x, z);
+            if (zones.m_locationInstances.ContainsKey(id) || zones.IsZoneGenerated(id)) continue;
+            Vector3 center = ZoneSystem.GetZonePos(id);
+            if (center.magnitude > 10040 || world.GetBiome(center) != Heightmap.Biome.AshLands ||
+                (location.m_biomeArea & world.GetBiomeArea(center)) == 0) continue;
+
+            // The farthest grid corner is less than 40 m from this center.
+            nearby.Clear();
+            foreach (ZoneSystem.LocationInstance site in zones.GetLocationList())
+                if (global::Utils.DistanceXZ(center, site.m_position) < 40 + Mathf.Max(150, Clearance(site)))
+                    nearby.Add(site);
+
+            for (int i = -28; i <= 28; i += 4)
+            for (int j = -28; j <= 28; j += 4)
+            {
+                Vector3 p = center + new Vector3(i, 0, j);
+                if (p.magnitude > 10000 || !Clear(nearby, p) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
+                    !Suitable(p, 25, out int dry)) continue;
+                p.y = world.GetHeight(p.x, p.z, out _);
+                Random.State state = Random.state;
+                try
+                {
+                    Random.InitState(world.GetSeed() ^ ((int)p.x << 16) ^ (int)p.z);
+                    world.GetTerrainDelta(p, location.m_exteriorRadius, out float delta, out _);
+                    if (delta > location.m_maxTerrainDelta) continue;
+                }
+                finally { Random.state = state; }
+                if (!candidates.TryGetValue(dry, out List<Vector3> points))
+                    candidates[dry] = points = new();
+                points.Add(p);
+            }
+        }
+
+        // Score once. Exhaust the ordinary limit before considering drier ground.
+        bool extended = false;
+        foreach (KeyValuePair<int, List<Vector3>> group in candidates)
+        {
+            if (!extended && group.Key > 16)
+            {
+                if (count >= 2) break;
+                extended = true;
+            }
+            foreach (Vector3 p in group.Value)
+            {
+                Vector2s id = ZoneSystem.GetZone(p);
+                if (zones.m_locationInstances.ContainsKey(id) || zones.IsZoneGenerated(id) ||
+                    !Clear(zones.GetLocationList(), p)) continue;
+                zones.RegisterLocation(location, p, false);
+                if (++count >= target) yield break;
+            }
+        }
+        if (count < 2) Debug.LogWarning($"The Last Choosing has {count} suitable sites in this world.");
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GetRandomPointInZone")]
@@ -80,30 +171,24 @@ internal static class ChoosingSite
     private static void Check(ZoneSystem __instance, string group, Vector3 p, ref bool __result)
     {
         if (__result || group != Name) return;
-        __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p);
-        if (__result) return;
-        foreach (ZoneSystem.LocationInstance site in __instance.GetLocationList())
-            if (global::Utils.DistanceXZ(site.m_position, p) < 40 + Mathf.Max(20, site.m_location.m_exteriorRadius))
-            {
-                __result = true;
-                return;
-            }
+        __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p, 16, out _) ||
+            !Clear(__instance.GetLocationList(), p);
     }
 
     // Fit a plane to the same 81 samples as the lava survey. Limit both
     // overall grade and local variation about the plane.
-    private static bool Suitable(Vector3 p)
+    private static bool Suitable(Vector3 p, int limit, out int dry)
     {
+        dry = 0;
         WorldGenerator world = WorldGenerator.instance;
         if (world.GetHeight(p.x, p.z, out Color center) <= 33 || center.a <= .8f) return false;
         double sum = 0, squares = 0, dx = 0, dz = 0, xx = 0;
-        int dry = 0;
         for (int x = -32; x <= 32; x += 8)
         for (int z = -32; z <= 32; z += 8)
         {
             float h = world.GetHeight(p.x+x, p.z+z, out Color mask);
             if (h <= 30 || world.GetBiome(p.x+x, p.z+z) != Heightmap.Biome.AshLands) return false;
-            if (mask.a <= .5f && ++dry > 16) return false;
+            if (mask.a <= .5f && ++dry > limit) return false;
             sum += h;
             squares += h*h;
             dx += x*h;
