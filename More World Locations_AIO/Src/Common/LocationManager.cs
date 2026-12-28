@@ -258,6 +258,28 @@ public class LocationManager
                     return;
                 }
 
+                if (locationName == "MWL_FlintHollow1")
+                {
+                    prefab.transform.Find("Exterior/Gateway").GetComponent<Teleport>().m_enterText = "Flint Hollow";
+                }
+                else if (locationName == "MWL_TinGrotto1")
+                {
+                    // ZoneSystem rolls each RandomSpawn with the location seed before creating network objects.
+                    int guaranteed = 2;
+                    foreach (Transform child in prefab.transform.Find("Interior"))
+                    {
+                        if (child.name != "MWL_MineRock_Tin" && child.name != "MWL_MineRock_Tin(Clone)") continue;
+                        if (guaranteed > 0)
+                        {
+                            --guaranteed;
+                            continue;
+                        }
+                        if (!child.TryGetComponent(out RandomSpawn chance))
+                            chance = child.gameObject.AddComponent<RandomSpawn>();
+                        chance.m_chanceToSpawn = 50f;
+                    }
+                }
+
                 if (!string.IsNullOrEmpty(dungeonTheme))
                 {
                     DungeonManager.Instance.RegisterDungeonTheme(prefab, dungeonTheme);
