@@ -225,10 +225,8 @@ public class LocationManager
     {
         SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
 
-        Action<GameObject>? onLoad = locationConfig.Group == "MWL_Ports" ? PortPrefabs.AddBountyAnchor : null;
-        if (locationName is "MWL_HighWatch1" or "MWL_RustPit1")
-            onLoad = prefab => UseFixedCrates(prefab, locationName == "MWL_HighWatch1");
-        AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softReferencePrefab, null, onLoad);
+        AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softReferencePrefab, null,
+            locationConfig.Group == "MWL_Ports" ? PortPrefabs.AddBountyAnchor : null);
 
         CustomLocation customLocation = new
             CustomLocation(
@@ -237,27 +235,6 @@ public class LocationManager
                 locationConfig);
 
         ZoneManager.Instance.AddCustomLocation(customLocation);
-    }
-
-    // Keep the revised Mistlands layouts. Only the High Watch ground crate follows terrain.
-    private static void UseFixedCrates(GameObject prefab, bool highWatch)
-    {
-        GameObject fixedCrate = PrefabManager.Instance.GetPrefab("MWL_dvergrprops_crate");
-        if (!fixedCrate) return;
-        Transform[] children = prefab.GetComponentsInChildren<Transform>(true);
-        for (int i = children.Length - 1; i >= 0; --i)
-        {
-            Transform crate = children[i];
-            if (crate.name != "dvergrprops_crate" && crate.name != "dvergrprops_crate(Clone)") continue;
-            if (crate.parent.name != "Blueprint" || (highWatch && crate.localPosition.y < 1f)) continue;
-            GameObject copy = UnityEngine.Object.Instantiate(fixedCrate, crate.parent, false);
-            copy.name = fixedCrate.name;
-            copy.transform.SetLocalPositionAndRotation(crate.localPosition, crate.localRotation);
-            copy.transform.localScale = crate.localScale;
-            copy.transform.SetSiblingIndex(crate.GetSiblingIndex());
-            copy.SetActive(crate.gameObject.activeSelf);
-            UnityEngine.Object.DestroyImmediate(crate.gameObject);
-        }
     }
 
     // Soft Reference method for locations with an interior.
