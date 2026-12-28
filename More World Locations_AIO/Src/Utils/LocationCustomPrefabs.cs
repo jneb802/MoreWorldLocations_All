@@ -22,6 +22,22 @@ public partial class LocationCustomPrefabs
         PrefabManager.Instance.AddPrefab(new CustomPrefab(spawner, false));
     }
 
+    // The game has no spawner for a Deer. Stag's Spring uses this copy of the Boar spawner.
+    // The location prefab holds only the mock JVLmock_MWL_Spawner_Deer, so no network object comes from the bundle.
+    public static void AddDeerSpawnerPrefab()
+    {
+        GameObject deer = PrefabManager.Instance.GetPrefab("Deer");
+        GameObject spawner = PrefabManager.Instance.CreateClonedPrefab("MWL_Spawner_Deer", "Spawner_Boar");
+        if (deer == null || spawner == null)
+        {
+            Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_Spawner_Deer");
+            return;
+        }
+
+        spawner.GetComponent<CreatureSpawner>().m_creaturePrefab = deer;
+        PrefabManager.Instance.AddPrefab(new CustomPrefab(spawner, false));
+    }
+
     public static void AddMarbleJail1Prefabs()
     {
         // Create a custom key cloned from CryptKey.
@@ -106,6 +122,43 @@ public partial class LocationCustomPrefabs
             rs.m_locationName = "";
         }
         
+    }
+
+    public static void AddStagSpringRunestonePrefab()
+    {
+        GameObject runestone = Prefabs.AddRuneStonePrefab("MWL_StagSpring1_Runestone1", "RuneStone_Meadows");
+        if (runestone == null) return;
+
+        // StaticPhysics would move the stone down to the terrain below the interior.
+        if (runestone.TryGetComponent(out StaticPhysics physics))
+            Object.DestroyImmediate(physics);
+
+        RuneStone rs = runestone.GetComponent<RuneStone>();
+        rs.m_pinName = "";
+        rs.m_pinType = Minimap.PinType.None;
+        rs.m_locationName = "";
+    }
+
+    // StaticPhysics looks for terrain even on an elevated deck or inside a cave.
+    // Each name gets a copy "MWL_<name>" that stays in place. A location uses the mock JVLmock_MWL_<name>.
+    private static readonly string[] InteriorCopies = { "Pickable_Mushroom", "Pickable_Dandelion" };
+
+    public static void AddInteriorCopies()
+    {
+        foreach (string vanillaName in InteriorCopies)
+        {
+            GameObject copy = PrefabManager.Instance.CreateClonedPrefab("MWL_" + vanillaName, vanillaName);
+            if (copy == null)
+            {
+                Debug.LogWarning("LocationCustomPrefabs: Could not create MWL_" + vanillaName);
+                continue;
+            }
+
+            StaticPhysics physics = copy.GetComponent<StaticPhysics>();
+            physics.m_fall = false;
+            physics.m_pushUp = false;
+            PrefabManager.Instance.AddPrefab(new CustomPrefab(copy, false));
+        }
     }
 
     public static void AddPortRunestonePrefabs()

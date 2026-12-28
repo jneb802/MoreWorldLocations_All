@@ -1,6 +1,12 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Unreleased | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
+|           | - Added Stag's Spring in the Meadows, Three Cores in the Black Forest, and Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
+|           | - Added the Rust Pit and High Watch in the Mistlands. Each has a default quantity of 5. |
+|           | - To add all six locations to an existing world with Upgrade World, run `locations_add MWL_StagSpring1,MWL_CoreChamber1,MWL_IronmouthCrypt1,MWL_WraithCrossing1,MWL_RustPit1,MWL_HighWatch1 start`. |
+|           | - Replaced four blacksmith models with dwarfs and removed unused trade stock from the vendor bundle. |
+|           | - Restored four skeletons in the coffins of newly generated crypt rooms 3, 12 and 19. |
+|           | - Removed placement groups with only one member. The shoreline check now uses the location name. |
 | 5.4.0     | - Added 7 locations by Sykares, including five trail shelters, a ruined timber house and Crown Tower. Players can dismantle the tower supports. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
