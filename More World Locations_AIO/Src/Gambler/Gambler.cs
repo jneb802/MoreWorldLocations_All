@@ -57,7 +57,9 @@ internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
         ProtectedLocationPeacefulArea.AddPeacefulArea(room.gameObject,
             new LocationConfig { ExteriorRadius = location.m_interiorRadius });
         Transform model = room.Find("MWL_Razk");
-        if (model && !model.GetComponent<Gambler>()) model.gameObject.AddComponent<Gambler>();
+        if (!model || model.GetComponent<Gambler>()) return;
+        RazkCape.Dress(model);
+        model.gameObject.AddComponent<Gambler>();
     }
 
     private readonly EffectList paid = new(), dice = new(), win = new(), large = new(), seven = new();
