@@ -2,7 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using HarmonyLib;
 using Jotunn.Configs;
-using Jotunn.Managers;
 using UnityEngine;
 
 namespace More_World_Locations_AIO;
@@ -12,11 +11,9 @@ internal static class ChoosingSite
 {
     internal const string Name = "MWL_LastChoosing1";
     private static bool choosing;
-    internal static bool Available => AssetBundles.HasBundle("mwl_lastchoosing1");
 
     internal static void Register()
     {
-        if (!Available || !AssetManager.Instance.GetSoftReference<GameObject>(Name).m_assetID.IsValid) return;
         LocationConfig config = new()
         {
             Biome = Heightmap.Biome.AshLands, Quantity = 3, Priotized = false, Group = Name,

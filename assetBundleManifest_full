@@ -6,6 +6,9 @@ asset locations:
 - asset ID: 000080bc000080bc000080bc000080bc
   bundle: mwl_foresthouse2
   path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_ForestHouse2.prefab
+- asset ID: a233c8ffa233c8ffa233c8ffa233c8ff
+  bundle: mwl_lastchoosing1
+  path in bundle: Assets/MWL_LastChoosing1/MWL_LastChoosing1.prefab
 - asset ID: 01f9e5b601f9e5b601f9e5b601f9e5b6
   bundle: mwl_meadowslighthouse1
   path in bundle: Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsLighthouse1.prefab

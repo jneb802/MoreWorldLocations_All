@@ -49,9 +49,6 @@ public class AssetBundles
         }
     }
 
-    internal static bool HasBundle(string name) =>
-        File.Exists(Path.Combine(bundlesDirectory ?? Path.Combine(Path.GetDirectoryName(manifestPath), "Bundles"), name));
-
     private static string? FindNestedBundlesDirectory(string manifest)
     {
         string modDirectory = Path.GetDirectoryName(manifest);
