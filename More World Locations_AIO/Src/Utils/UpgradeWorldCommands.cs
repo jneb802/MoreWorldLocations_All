@@ -6,7 +6,10 @@ public static class UpgradeWorldCommands
 {
     private static string Names(params MWLLocation[][] packs)
     {
-        return string.Join(",", packs.SelectMany(p => p).Select(l => l.Name));
+        MWLLocation[] locations = packs.SelectMany(p => p).ToArray();
+        string names = string.Join(",", locations.Select(l => l.Name));
+        // The ridge registers separately because its quantity is fixed.
+        return locations.Intersect(LocationDefinitions.Ashlands).Any() ? names + "," + ChoosingSite.Name : names;
     }
 
     public static void AddUpgradeWorldCommands()

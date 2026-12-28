@@ -25,8 +25,12 @@ internal static class ChoosingSite
         System.Type distributor = AccessTools.TypeByName("UpgradeWorld.DistributeLocations");
         if (distributor != null && AccessTools.Method(distributor, "GenerateLocationsTimeSliced") is { } generate
             && generate.ReturnType == typeof(IEnumerator))
-            new Harmony(Name).Patch(generate, postfix: new HarmonyMethod(typeof(ChoosingSite), nameof(Generate)));
+            new Harmony(Name).Patch(generate, postfix: new HarmonyMethod(typeof(ChoosingSite), nameof(Upgrade)));
     }
+
+    // Upgrade World reads the location order before clearing unplaced sites.
+    [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "Start")]
+    private static void Ready(ZoneSystem __instance) => PlaceLast(__instance);
 
     // Vanilla sorts by priority, preserving order within each priority.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "ClearNonPlacedLocations")]
@@ -56,9 +60,21 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
         new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
     private static IEnumerator Generate(IEnumerator __result, ZoneSystem.ZoneLocation location) =>
-        location.m_prefabName == Name ? Grid(__result, location) : __result;
+        location.m_prefabName == Name ? Grid(__result, location, null) : __result;
 
-    private static IEnumerator Grid(IEnumerator __result, ZoneSystem.ZoneLocation location)
+    private static IEnumerator Upgrade(IEnumerator __result, ZoneSystem.ZoneLocation location,
+        System.Reflection.MethodBase __originalMethod, object[] __args)
+    {
+        if (location.m_prefabName != Name) return __result;
+        // Newer versions pass the filtered zones directly. Older ones store them on the distributor.
+        foreach (object arg in __args)
+            if (arg is HashSet<Vector2s> allowed) return Grid(__result, location, allowed);
+        HashSet<Vector2s> zones = AccessTools.Field(__originalMethod.DeclaringType, "AllowedZones")
+            ?.GetValue(null) as HashSet<Vector2s> ?? new();
+        return Grid(__result, location, zones);
+    }
+
+    private static IEnumerator Grid(IEnumerator __result, ZoneSystem.ZoneLocation location, HashSet<Vector2s>? allowed)
     {
         while (true)
         {
@@ -67,7 +83,7 @@ internal static class ChoosingSite
             finally { choosing = false; }
             yield return __result.Current;
         }
-        IEnumerator search = Fill(location);
+        IEnumerator search = Fill(location, allowed);
         while (search.MoveNext()) yield return search.Current;
     }
 
@@ -82,7 +98,7 @@ internal static class ChoosingSite
     }
 
     // Both generators finish their normal attempts first. Keep their sites and random state.
-    private static IEnumerator Fill(ZoneSystem.ZoneLocation location)
+    private static IEnumerator Fill(ZoneSystem.ZoneLocation location, HashSet<Vector2s>? allowed)
     {
         ZoneSystem zones = ZoneSystem.instance;
         int count = zones.CountNrOfLocation(location);
@@ -108,6 +124,7 @@ internal static class ChoosingSite
                 slice.Restart();
             }
             Vector2s id = new(x, z);
+            if (allowed != null && !allowed.Contains(id)) continue;
             if (zones.m_locationInstances.ContainsKey(id) || zones.IsZoneGenerated(id)) continue;
             Vector3 center = ZoneSystem.GetZonePos(id);
             if (center.magnitude > 10040 || world.GetBiome(center) != Heightmap.Biome.AshLands ||
