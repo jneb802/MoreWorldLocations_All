@@ -6,6 +6,7 @@
 |           | - Replaced four blacksmith models with dwarfs and removed unused trade stock from the vendor bundle. |
 |           | - Restored four skeletons in the coffins of newly generated crypt rooms 3, 12 and 19. |
 |           | - Removed placement groups with only one member. The shoreline check now uses the location name. |
+|           | - Added a two-level landing and swimmer stairs to newly generated Deep North ports (`MWL_Port7`). Existing ports stay unchanged. |
 | 5.4.0     | - Added 7 locations by Sykares, including five trail shelters, a ruined timber house and Crown Tower. Players can dismantle the tower supports. |
 |           | - Added `MWL_Port7` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
 |           | - Added `MWL_Port8` in the Deep North with a default spawn quantity of 2 and altitude limits of -1 to 2 m. |
