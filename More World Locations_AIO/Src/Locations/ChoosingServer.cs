@@ -175,12 +175,19 @@ internal static class ChoosingServer
             if (i == 1) item.GetComponent<ZNetView>().GetZDO().Set("mwl258_iolite", true);
         }
         Vector3[] graves = { new(-7.94f, 0, -4.24f), new(-6.94f, 0, 5.73f), new(8.43f, 0, -3.16f) };
+        // A dedicated server unloads its own non-persistent effects outside
+        // its active area. Let a player at the ridge simulate all three.
+        ZNetPeer? viewer = ZNet.instance.IsDedicated()
+            ? ZNet.instance.GetPeers().Find(peer => peer.IsReady() &&
+                global::Utils.DistanceXZ(peer.GetRefPos(), center) <= ChoosingState.Approach)
+            : null;
         for (int i = 0; i < graves.Length; i++)
         {
             Vector3 spot = center + graves[i];
             Vector3 p = Find(spot, Grave, 1)?.GetPosition() ?? spot + Vector3.up * ChoosingState.Height;
             GameObject rocket = ZNetScene.instance.GetPrefab("vfx_Firework_Rocket_" + colors[i]);
-            Object.Instantiate(rocket, p + Vector3.up * 1.5f, Quaternion.identity);
+            GameObject effect = Object.Instantiate(rocket, p + Vector3.up * 1.5f, Quaternion.identity);
+            if (viewer != null) effect.GetComponent<ZNetView>().GetZDO().SetOwner(viewer.m_uid);
         }
     }
 
