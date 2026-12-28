@@ -194,7 +194,10 @@ internal sealed partial class DiceWindow : MonoBehaviour
         npc.ThrowDice();
     }
 
-    private void Step(int delta) => SetBet(delta == 0 ? DiceGame.Limit(Coins) : DiceGame.Step(bet, delta, Coins));
+    private void Step(int delta)
+    {
+        if (DiceGame.Step(bet, delta, Coins) is int next) SetBet(next);
+    }
 
     private void SetBet(int amount)
     {
@@ -218,12 +221,9 @@ internal sealed partial class DiceWindow : MonoBehaviour
         }
         if (Press("JoyButtonB")) current.Close();
         else if (Press("JoyButtonY")) current.ToggleInfo();
-        else if (current.info.activeSelf)
-        {
-            if (ZInput.GetKeyDown(KeyCode.Return)) current.ToggleInfo();
-        }
-        else if (Press("JoyDPadLeft") || !current.stake.isFocused && ZInput.GetKeyDown(KeyCode.LeftArrow)) current.Step(-1);
-        else if (Press("JoyDPadRight") || !current.stake.isFocused && ZInput.GetKeyDown(KeyCode.RightArrow)) current.Step(1);
+        else if (current.info.activeSelf) return;
+        else if (Press("JoyDPadLeft") || !current.stake.isFocused && ZInput.GetKeyDown(KeyCode.LeftArrow)) current.Step(-10);
+        else if (Press("JoyDPadRight") || !current.stake.isFocused && ZInput.GetKeyDown(KeyCode.RightArrow)) current.Step(10);
         else if (Press("JoyTabLeft")) current.Roll(1);
         else if (Press("JoyTabRight")) current.Roll(2);
     }

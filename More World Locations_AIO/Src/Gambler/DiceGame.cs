@@ -24,23 +24,10 @@ internal sealed class DiceGame
     public static bool CanStart(int bet, int coins, bool busy, int lastFrame, int frame) =>
         !busy && lastFrame != frame && Valid(bet, coins);
 
-    private static readonly int[] Steps = { 1, 2, 5 };
-
-    public static int Step(int bet, int direction, int coins)
+    public static int? Step(int bet, int delta, int coins)
     {
-        int limit = Limit(coins);
-        int previous = Math.Min(2, limit);
-        if (bet < 2) return previous;
-        for (long scale = 10; scale <= limit; scale *= 10)
-        foreach (int factor in Steps)
-        {
-            long step = scale * factor;
-            if (step >= bet && direction < 0) return previous;
-            if (step > limit) return limit;
-            if (step > bet) return (int)step;
-            previous = (int)step;
-        }
-        return direction < 0 ? previous : limit;
+        long next = (long)bet + delta;
+        return next >= 2 && next <= Limit(coins) ? (int)next : null;
     }
 
     public static bool FirstVisit(Dictionary<string, string> data)

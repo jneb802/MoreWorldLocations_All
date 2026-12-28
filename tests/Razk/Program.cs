@@ -13,14 +13,25 @@ Check(DiceGame.FirstVisit(character) && !DiceGame.FirstVisit(new(character)) &&
     character["MWL_Razk_42"] == "paid:test" && DiceGame.FirstVisit(new()), "rules once per character, independent of payment");
 Check(DiceGame.Limit(int.MaxValue) == max && DiceGame.Limit(501) == 500 && DiceGame.Limit(1) == 0,
     "all in rounds down to the largest affordable safe even bet");
-int[] ladder = { 2, 10, 20, 50, 100, 200, 500, 1000, 1134 };
-for (int i = 0; i < ladder.Length; ++i)
+static void CheckSteps(int bet, int coins, int? minus100, int? minus10, int? plus10, int? plus100)
 {
-    Check(DiceGame.Step(ladder[i], 1, 1135) == ladder[Math.Min(i+1, ladder.Length-1)] &&
-          DiceGame.Step(ladder[i], -1, 1135) == ladder[Math.Max(i-1, 0)], $"step at {ladder[i]}");
+    Check(DiceGame.Step(bet, -100, coins) == minus100 && DiceGame.Step(bet, -10, coins) == minus10 &&
+          DiceGame.Step(bet, 10, coins) == plus10 && DiceGame.Step(bet, 100, coins) == plus100,
+          $"exact steps at {bet} with {coins} coins");
 }
-Check(DiceGame.Step(42, -1, 100) == 20 && DiceGame.Step(42, 1, 100) == 50 &&
-      DiceGame.Step(max, -1, int.MaxValue) == 1000000000, "typed bets between steps");
+CheckSteps(2, 200, null, null, 12, 102);
+CheckSteps(10, 200, null, null, 20, 110);
+CheckSteps(20, 200, null, 10, 30, 120);
+CheckSteps(100, 201, null, 90, 110, 200);
+CheckSteps(102, 201, 2, 92, 112, null);
+CheckSteps(200, 201, 100, 190, null, null);
+CheckSteps(12, 13, null, 2, null, null);
+CheckSteps(2, 11, null, null, null, null);
+CheckSteps(0, 1, null, null, null, null);
+CheckSteps(21, 121, null, 11, 31, null);
+CheckSteps(max, int.MaxValue, max - 100, max - 10, null, null);
+CheckSteps(int.MaxValue, int.MaxValue, null, null, null, null);
+Check(!DiceGame.Valid(21, 121), "odd typed bet cannot start a roll");
 foreach (int bet in bets)
 foreach (int side in new[] { 1, 2 })
 {
