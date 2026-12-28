@@ -72,8 +72,8 @@ label_in_transit: In Transit
 label_delivered: Delivered
 label_expired: Expired
 label_open: Open
-msg_successfully_sent: "Successfully sent shipment!"
-msg_failed_to_send: Manifest is invalid
+msg_successfully_sent: "Shipment sent. Empty chests stay here."
+msg_failed_to_send: "Put an item in a chest before shipping."
 msg_failed_to_load_delivery: Containers are not empty!
 label_current_shipments: Current shipments
 label_cost: Cost
