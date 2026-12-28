@@ -72,16 +72,12 @@ internal static class ChoosingSite
     }
 
     private static float Clearance(ZoneSystem.LocationInstance site) =>
-        40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
+        site.m_location.m_prefabName == Name ? 150 : 40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
 
     private static bool Clear(IEnumerable<ZoneSystem.LocationInstance> sites, Vector3 p)
     {
         foreach (ZoneSystem.LocationInstance site in sites)
-        {
-            float distance = global::Utils.DistanceXZ(site.m_position, p);
-            if (distance < Clearance(site) || (site.m_location.m_prefabName == Name && distance < 150))
-                return false;
-        }
+            if (global::Utils.DistanceXZ(site.m_position, p) < Clearance(site)) return false;
         return true;
     }
 
@@ -94,6 +90,11 @@ internal static class ChoosingSite
         if (count >= 2 || count >= target) yield break;
 
         WorldGenerator world = WorldGenerator.instance;
+        float reach = 0;
+        foreach (ZoneSystem.LocationInstance site in zones.GetLocationList())
+            reach = Mathf.Max(reach, Clearance(site));
+        // Each point and its neighbour can be up to half a zone from their zone centers.
+        int range = Mathf.CeilToInt(reach / 64);
         List<ZoneSystem.LocationInstance> nearby = new();
         SortedDictionary<int, List<Vector3>> candidates = new();
         System.Diagnostics.Stopwatch slice = System.Diagnostics.Stopwatch.StartNew();
@@ -114,8 +115,10 @@ internal static class ChoosingSite
 
             // The farthest grid corner is less than 40 m from this center.
             nearby.Clear();
-            foreach (ZoneSystem.LocationInstance site in zones.GetLocationList())
-                if (global::Utils.DistanceXZ(center, site.m_position) < 40 + Mathf.Max(150, Clearance(site)))
+            for (int u = x - range; u <= x + range; u++)
+            for (int v = z - range; v <= z + range; v++)
+                if (zones.m_locationInstances.TryGetValue(new Vector2s(u, v), out ZoneSystem.LocationInstance site) &&
+                    global::Utils.DistanceXZ(center, site.m_position) < 40 + Clearance(site))
                     nearby.Add(site);
 
             for (int i = -28; i <= 28; i += 4)
