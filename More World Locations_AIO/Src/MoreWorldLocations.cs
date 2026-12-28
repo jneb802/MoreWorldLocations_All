@@ -145,7 +145,6 @@ namespace More_World_Locations_AIO
             LocationCustomPrefabs.AddMarbleCliffAltar1Prefabs();
             LocationCustomPrefabs.AddPortRunestonePrefabs();
             LocationCustomPrefabs.AddStagSpringRunestonePrefab();
-            LocationCustomPrefabs.AddInteriorCopies();
             PortPrefabs.AddPortPrefabs();
 
             if (BepinexConfigs.EnableTraders.Value == PortInit.Toggle.On ||
