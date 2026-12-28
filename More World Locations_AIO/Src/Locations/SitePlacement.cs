@@ -61,8 +61,29 @@ internal static class SitePlacement
         }
         if (!UsesRule(name)) return;
         Coast? coast = Profile(name);
-        __result = !FindHeading(name, p, out Quaternion heading) ||
+        __result = ((coast != null || IsPort(name)) && TooCloseToHarbour(__instance, p, coast == null)) ||
+                   !FindHeading(name, p, out Quaternion heading) ||
                    (coast != null && !ChannelFree(__instance, p, heading, coast));
+    }
+
+    // A shared group would also apply the larger same-type distances.
+    // Search only the zones that intersect the bounding box of the circle.
+    private static bool TooCloseToHarbour(ZoneSystem zones, Vector3 p, bool placingPort)
+    {
+        const float distance = 200f;
+        Vector3 extent = new Vector3(distance, 0, distance);
+        Vector2s min = ZoneSystem.GetZone(p - extent);
+        Vector2s max = ZoneSystem.GetZone(p + extent);
+        for (int x = min.x; x <= max.x; ++x)
+        for (int z = min.y; z <= max.y; ++z)
+        {
+            if (!zones.m_locationInstances.TryGetValue(new Vector2s(x, z), out ZoneSystem.LocationInstance site)) continue;
+            string other = site.m_location.m_prefabName;
+            if (Profile(other) == null && (placingPort || !IsPort(other))) continue;
+            Vector3 delta = site.m_position - p;
+            if (delta.x * delta.x + delta.z * delta.z < distance * distance) return true;
+        }
+        return false;
     }
 
     // ZoneSystem.ClearArea is private in the game assembly.
@@ -87,12 +108,15 @@ internal static class SitePlacement
         return false;
     }
 
+    // A rotated bend can reach 335 m from the towers, plus clearance.
+    private const int ChannelZones = 6;
+
     private static bool ChannelFree(ZoneSystem zones, Vector3 origin, Quaternion heading, Coast coast)
     {
         if (coast == Towers)
         {
-            for (int x = -5; x <= 5; ++x)
-            for (int z = -5; z <= 5; ++z)
+            for (int x = -ChannelZones; x <= ChannelZones; ++x)
+            for (int z = -ChannelZones; z <= ChannelZones; ++z)
             {
                 Vector3 center = origin + new Vector3(x * 64, 0, z * 64);
                 if (zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(center), out ZoneSystem.LocationInstance site) &&
@@ -123,8 +147,8 @@ internal static class SitePlacement
             channelWorld = WorldGenerator.instance;
         }
         Vector3 center = ZoneSystem.GetZonePos(ZoneSystem.GetZone(point));
-        for (int x = -5; x <= 5; ++x)
-        for (int z = -5; z <= 5; ++z)
+        for (int x = -ChannelZones; x <= ChannelZones; ++x)
+        for (int z = -ChannelZones; z <= ChannelZones; ++z)
         {
             Vector3 neighbour = center + new Vector3(x * 64, 0, z * 64);
             if (!zones.m_locationInstances.TryGetValue(ZoneSystem.GetZone(neighbour), out ZoneSystem.LocationInstance site)) continue;
@@ -194,9 +218,11 @@ internal static class SitePlacement
     };
 
     private static bool UsesRule(string name) =>
-        name == Ferry || name == Cave || Profile(name) != null ||
-        (name is { Length: 9 } && name.StartsWith("MWL_Port", System.StringComparison.Ordinal) &&
-         name[8] >= '1' && name[8] <= '8');
+        name == Ferry || name == Cave || Profile(name) != null || IsPort(name);
+
+    private static bool IsPort(string name) =>
+        name is { Length: 9 } && name.StartsWith("MWL_Port", System.StringComparison.Ordinal) &&
+        name[8] >= '1' && name[8] <= '8';
 
     private static float ScorePort(WorldGenerator world, Vector3 origin, Quaternion rotation, int index)
     {
@@ -314,7 +340,15 @@ internal static class SitePlacement
         heading = Quaternion.identity;
         for (int i = 0; i < 16; ++i)
         {
-            Quaternion rotation = Quaternion.Euler(0f, i * 22.5f, 0f);
+            // Keep every valid cardinal heading. Only the two curved exits
+            // support intermediate angles when all four cardinal checks fail.
+            float angle = i * 22.5f;
+            if (coast != null)
+            {
+                if (i == 4 && (best > 0 || coast != Towers)) break;
+                angle = (i % 4) * 90f + (i / 4) * 22.5f;
+            }
+            Quaternion rotation = Quaternion.Euler(0f, angle, 0f);
             float Drop(float x, float z)
             {
                 Vector3 point = origin + rotation * new Vector3(x, 0f, z);
@@ -329,7 +363,6 @@ internal static class SitePlacement
             }
             else if (coast != null)
             {
-                if (i % 4 != 0) continue;
                 score = ScoreCoast(coast, world, origin, rotation);
                 if (score <= best) continue;
             }
