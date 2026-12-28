@@ -177,7 +177,7 @@ internal static class ChoosingSite
                 if (++count >= target) yield break;
             }
         }
-        if (count < 2) Debug.LogWarning($"The Last Choosing has {count} suitable sites in this world.");
+        if (count < 2) Debug.LogWarning($"The Last Choosing placed {count} of {target} sites after searching unused zones.");
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GetRandomPointInZone")]
