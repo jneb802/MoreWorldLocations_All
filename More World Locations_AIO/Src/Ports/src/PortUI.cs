@@ -107,7 +107,7 @@ public static class PlayerTakeInput_Patch
     [UsedImplicitly]
     private static void Postfix(ref bool __result)
     {
-        __result &= !PortUI.IsVisible();
+        __result &= !PortUI.IsVisible() && !DiceWindow.Visible;
     } 
 }
 
@@ -117,7 +117,7 @@ public static class PlayerController_InInventoryEtc_Patch
     [UsedImplicitly]
     private static void Postfix(ref bool __result)
     {
-        __result |= PortUI.IsVisible();
+        __result |= PortUI.IsVisible() || DiceWindow.Visible;
     }
 }
 
@@ -127,7 +127,7 @@ public static class InventoryGui_IsVisible_Patch
     [UsedImplicitly]
     private static void Postfix(ref bool __result)
     {
-        __result |= PortUI.IsVisible();
+        __result |= PortUI.IsVisible() || DiceWindow.Visible;
     }
 }
 
@@ -141,6 +141,7 @@ public static class InventoryGui_Update_Patch
     private static void Prefix()
     {
         PortUI.instance?.HandleGamepadInput();
+        DiceWindow.HandleInput();
     }
 }
 

@@ -149,5 +149,7 @@ public static class ProtectedLocationPeacefulAwakePatch
         }
 
         ProtectedLocationPeacefulArea.AddPeacefulArea(__instance.gameObject);
+        if (Helpers.GetNormalizedName(__instance.name) == Gambler.LocationName)
+            Gambler.Attach(__instance);
     }
 }

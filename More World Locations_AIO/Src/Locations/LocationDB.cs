@@ -80,7 +80,7 @@ public static class LocationDB
 
     private static void Register(MWLLocation[] pack)
     {
-        foreach (var loc in pack)
+        foreach (MWLLocation loc in pack)
             loc.Register();
     }
 }

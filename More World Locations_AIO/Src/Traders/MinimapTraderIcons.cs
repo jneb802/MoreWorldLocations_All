@@ -1,3 +1,4 @@
+using System.IO;
 using HarmonyLib;
 using UnityEngine;
 
@@ -8,6 +9,7 @@ public class MinimapTraderIcons
     public static Sprite anvilSprite;
     public static Sprite tankardSprite;
     public static Sprite coinSprite;
+    private static Sprite razkSprite = null!;
     public static Sprite achorSprite;
 
     // Traders
@@ -44,6 +46,15 @@ public class MinimapTraderIcons
         tankardSprite = assetBundle.LoadAsset<Sprite>("Assets/WarpProjects/MoreWorldTraders/LocationsIcons/Tankard.png");
         coinSprite = assetBundle.LoadAsset<Sprite>("Assets/WarpProjects/MoreWorldTraders/LocationsIcons/Coin.png");
         achorSprite = portIconAssetBundle.LoadAsset<Sprite>("Assets/WarpProjects/MoreWorldTraders/LocationsIcons/Anchor.png");
+
+        // Unity reads RGBA32 rows from the bottom up.
+        using BinaryReader reader = new(typeof(MinimapTraderIcons).Assembly.GetManifestResourceStream("RazkMapIcon.rgba")!);
+        const int size = 128;
+        Texture2D texture = new(size, size, TextureFormat.RGBA32, true);
+        texture.wrapMode = TextureWrapMode.Clamp;
+        texture.SetPixelData(reader.ReadBytes(size * size * 4), 0);
+        texture.Apply(true, true);
+        razkSprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(.5f, .5f));
     }
 
     public static void BuildLocationSpriteData()
@@ -199,6 +210,10 @@ public class MinimapTraderIcons
             if (__instance.GetLocationIcon(plainsCamp1Icon.m_name) == null)
             {
                 __instance.m_locationIcons.Add(plainsCamp1Icon);
+            }
+            if (__instance.GetLocationIcon(Gambler.LocationName) == null)
+            {
+                __instance.m_locationIcons.Add(new Minimap.LocationSpriteData { m_name = Gambler.LocationName, m_icon = razkSprite });
             }
             if (__instance.GetLocationIcon(meadowsTrainer1Icon.m_name) == null)
             {

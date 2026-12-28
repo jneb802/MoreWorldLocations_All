@@ -1,4 +1,33 @@
 # Trader / Trainer names
+razk_name: Razk
+razk_play: Play dice
+razk_bet: Bet
+razk_help: How to play
+razk_all: All in
+razk_even: Enter a positive even bet within your balance.
+razk_wallet: "You have {0}"
+razk_close: Close
+razk_greet: "Come closer. Try your luck!"
+razk_prompt: "Low or high? You say, I roll."
+razk_bye: "Bring more coins next time!"
+razk_low: "Low"
+razk_high: "High"
+razk_lowrange: "2 to 6"
+razk_highrange: "8 to 12"
+razk_info: "Razk’s dice"
+razk_rules: "Choose your bet. Pick either low roll or high roll. Roll the dice.\nIf the sum of dice is below 7 (i.e. low) and you picked low, then double your money.\nIf the sum of dice is above 7 (i.e. high) and you picked high, then double your money.\nIf you picked wrong lose your money.\nIf dice rolls 7, then you lose half your money."
+razk_examples: "Three examples"
+razk_example: "Bet {0} on low"
+razk_get: "Get {0} coins"
+razk_listen: "Listen to the bones!"
+razk_flat: "Your pouch is flat. The smallest bet is {0} {1}."
+razk_short: "You do not have {0} {1}. Bet less."
+razk_right: "You win! You get {0} {1}."
+razk_seven: "A 7! You get half back ({0})."
+razk_wrong: "You lose {0} {1}."
+razk_refund: "No roll. You get {0} {1} back."
+razk_retry: "Close and talk to Razk again."
+razk_off: "No bets today."
 mwl_plainstavern1_trader: Torvin
 mwl_plainscamp1_trader: Ragnir
 mwl_blackforestblacksmith1_trader: Volund

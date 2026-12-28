@@ -373,7 +373,7 @@ public class ShipmentManager : MonoBehaviour
         UpdateShipments();
     }
 
-    private static long GetSenderPlayerID(long sender)
+    internal static long GetSenderPlayerID(long sender)
     {
         if (!ZNet.instance || !ZNet.instance.IsServer()) return 0L;
         ZNetPeer peer = ZNet.instance.GetPeer(sender);
