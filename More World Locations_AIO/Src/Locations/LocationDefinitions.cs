@@ -659,6 +659,18 @@ public static class LocationDefinitions
 
     // ── Ashlands ──────────────────────────────────────────────────────
 
+    public static readonly MWLLocation[] Coast =
+    {
+        new() { Name = SitePlacement.Vinefall, AssetPath = "Assets/MWL_VinefallLanding1/MWL_VinefallLanding1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 32, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 512, MaxDistance = 9600, MaxTerrainDelta = 16f, MinAltitude = 0.2f, MaxAltitude = 3f, SnapToWater = true, SlopeRotation = false, InForest = false } },
+
+        new() { Name = SitePlacement.CinderCut, AssetPath = "Assets/MWL_CinderCut1/MWL_CinderCut1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 32, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 512, MaxDistance = 9600, MaxTerrainDelta = 16f, MinAltitude = 0.2f, MaxAltitude = 3f, SnapToWater = true, SlopeRotation = false, InForest = false } },
+
+        new() { Name = SitePlacement.Wardens, AssetPath = "Assets/MWL_TwinWardens1/MWL_TwinWardens1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 32, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 768, MaxDistance = 9900, MaxTerrainDelta = 20f, MinAltitude = -10f, MaxAltitude = -0.2f, SnapToWater = true, SlopeRotation = false, InForest = false } },
+    };
+
     public static readonly MWLLocation[] Ashlands =
     {
         new() { Name = "MWL_SunkenTower1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_SunkenTower1.prefab",

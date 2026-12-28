@@ -3,6 +3,8 @@
 | Unreleased | - Added Stag's Spring in the Meadows, Three Cores in the Black Forest, and Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
 |           | - Added the Rust Pit and High Watch in the Mistlands. Each has a default quantity of 5. |
 |           | - To add all six locations to an existing world with Upgrade World, run `locations_add MWL_StagSpring1,MWL_CoreChamber1,MWL_IronmouthCrypt1,MWL_WraithCrossing1,MWL_RustPit1,MWL_HighWatch1 start`. |
+|           | - Added Vinefall Landing, The Cinder Cut and The Twin Wardens on the Ashlands coast. Each has a default quantity of 3. |
+|           | - To add these three locations to an existing world with Upgrade World, run `locations_add MWL_VinefallLanding1,MWL_CinderCut1,MWL_TwinWardens1 start`. |
 |           | - Replaced four blacksmith models with dwarfs and removed unused trade stock from the vendor bundle. |
 |           | - Four ruins in the Meadows and Black Forest now use wood or stone supports. Breaking them no longer gives iron. |
 |           | - Restored four skeletons in the coffins of newly generated crypt rooms 3, 12 and 19. |

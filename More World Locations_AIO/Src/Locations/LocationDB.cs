@@ -24,6 +24,7 @@ public static class LocationDB
             .Concat(LocationDefinitions.Traders)
             .Concat(LocationDefinitions.Trainers)
             .Concat(LocationDefinitions.Dungeons)
+            .Concat(LocationDefinitions.Coast)
             .ToArray();
 
         _byName = All.ToDictionary(l => l.Name);
@@ -49,6 +50,8 @@ public static class LocationDB
         if (BepinexConfigs.EnableTrainers.Value != PortInit.Toggle.Off)
             Register(LocationDefinitions.Trainers);
 
+        // Earlier priority locations must have first choice of their zones.
+        Register(LocationDefinitions.Coast);
         ZoneManager.OnVanillaLocationsAvailable -= RegisterAll;
     }
 
