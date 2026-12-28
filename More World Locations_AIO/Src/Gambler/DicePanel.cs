@@ -171,9 +171,7 @@ internal sealed partial class DiceWindow
         RectTransform rules = Box(root, "Rules", 1040, 540, true);
         info = rules.gameObject;
         Label(rules, 0, 212, 920, 58, 43, Text("info")).color = Gold;
-        Label(rules, 0, 149, 958, 70, 28, Text("rules"));
-        Label(rules, 0, 82, 955, 60, 29, Text("double"));
-        Label(rules, 0, 28, 950, 48, 27, Text("half"));
+        Label(rules, 0, 91, 980, 184, 26, Text("rules"));
         Label(rules, 0, -24, 940, 45, 27, Text("example", 20)).color = Gold;
         Example(-315, 2, 3, "low");
         Example(0, 3, 4, "seven");
@@ -215,7 +213,7 @@ internal sealed partial class DiceWindow
         all.interactable = !Busy && !failed && DiceGame.Limit(lastCoins) > 0;
         half.text = DiceGame.Valid(bet, lastCoins) ? Text("payseven", bet / 2) : Text("even");
         betTitle.text = Hint(ControllerHints.DPadLeft, "←") + "  " + Text("bet") + "  " + Hint(ControllerHints.DPadRight, "→");
-        help.text = Hint(ControllerHints.ButtonY, "F1") + "  " + Text("help");
+        help.text = (pad ? Hint(ControllerHints.ButtonY, "") + "  " : "") + Text("help");
         exit.text = Hint(ControllerHints.ButtonB, "Esc") + "  " + Text("close");
         dismiss.text = Hint(ControllerHints.ButtonY, "Enter") + "  " + Text("close");
         string pay = !DiceGame.Valid(bet, lastCoins) ? "" : "\n<size=65%><color=white>" + Text("payright", 2L * bet) + "</color></size>";

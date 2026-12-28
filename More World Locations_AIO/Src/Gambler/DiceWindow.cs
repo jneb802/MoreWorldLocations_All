@@ -217,7 +217,7 @@ internal sealed partial class DiceWindow : MonoBehaviour
             return true;
         }
         if (Press("JoyButtonB")) current.Close();
-        else if (Press("JoyButtonY") || ZInput.GetKeyDown(KeyCode.F1)) current.ToggleInfo();
+        else if (Press("JoyButtonY")) current.ToggleInfo();
         else if (current.info.activeSelf)
         {
             if (ZInput.GetKeyDown(KeyCode.Return)) current.ToggleInfo();
