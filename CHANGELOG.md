@@ -1,6 +1,7 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Unreleased | - Added Stag's Spring in the Meadows, Three Cores in the Black Forest, and Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
+| Unreleased | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
+|           | - Added Stag's Spring in the Meadows, Three Cores in the Black Forest, and Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
 |           | - Added the Rust Pit and High Watch in the Mistlands. Each has a default quantity of 5. |
 |           | - To add all six locations to an existing world with Upgrade World, run `locations_add MWL_StagSpring1,MWL_CoreChamber1,MWL_IronmouthCrypt1,MWL_WraithCrossing1,MWL_RustPit1,MWL_HighWatch1 start`. |
 |           | - Added Vinefall Landing, The Cinder Cut and The Twin Wardens on the Ashlands coast. Each has a default quantity of 3. |

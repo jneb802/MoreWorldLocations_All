@@ -30,7 +30,7 @@ public class AssetBundles
         {
             string manifestPathFull = GetManifest();
             
-            if (manifestPathFull != null)
+            if (File.Exists(manifestPathFull))
             {
                 bundlesDirectory = FindNestedBundlesDirectory(manifestPathFull);
                 Runtime.AddManifest(manifestPathFull);

@@ -141,6 +141,7 @@ namespace More_World_Locations_AIO
             DungeonPackDB.RegisterAll();
             LocationCustomPrefabs.AddGreylingSpawnerPrefab();
             LocationCustomPrefabs.AddDeerSpawnerPrefab();
+            LocationCustomPrefabs.AddLastChoosingPrefabs();
             LocationCustomPrefabs.AddMarbleJail1Prefabs();
             LocationCustomPrefabs.AddMarbleCliffAltar1Prefabs();
             LocationCustomPrefabs.AddPortRunestonePrefabs();
