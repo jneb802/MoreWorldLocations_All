@@ -35,7 +35,7 @@ public static class PortMap
 
     private static bool s_open;
     private static Dictionary<string, BridgeJob>? s_jobs;
-    private static float s_previousZoom;
+    private static float s_previousZoom, s_previousMinimum;
     private static BridgePanel? s_board;
     private static Minimap.PinData? s_builder;
     private static readonly Dictionary<GameObject, bool> JobHints = new();
@@ -125,6 +125,8 @@ public static class PortMap
         {
             Minimap map = Minimap.instance;
             s_previousZoom = map.m_largeZoom;
+            s_previousMinimum = map.m_minZoom;
+            if (jobs.Count == 1) map.m_minZoom = Mathf.Min(.002f, map.m_minZoom);
             float radius = jobs.Max(job => global::Utils.DistanceXZ(position, job.Center));
             map.m_largeZoom = Mathf.Clamp(2.6f * radius / (map.m_textureSize * map.m_pixelSize), map.m_minZoom, map.m_maxZoom);
         }
@@ -171,7 +173,11 @@ public static class PortMap
     {
         if (!s_open) return;
         s_open = false;
-        if (s_jobs != null && Minimap.instance) Minimap.instance.m_largeZoom = s_previousZoom;
+        if (s_jobs != null && Minimap.instance)
+        {
+            Minimap.instance.m_largeZoom = s_previousZoom;
+            Minimap.instance.m_minZoom = s_previousMinimum;
+        }
         if (s_builder != null && Minimap.instance) Minimap.instance.RemovePin(s_builder);
         s_builder = null;
         s_board?.Dispose();
@@ -760,8 +766,9 @@ public static class PortMap
                 if (s_jobs != null && s_jobs[entry.Info.portID.GUID].Mine && entry.Pin.m_uiElement
                     && !entry.Pin.m_uiElement.Find("Job ring"))
                 {
-                    Image ring = DiceWindow.Picture(entry.Pin.m_uiElement, 0, 0, 105, __instance.m_selectedIcon0.sprite);
-                    ring.name = "Job ring";
+                    RectTransform circle = DiceWindow.Box(entry.Pin.m_uiElement, "Job ring", 86, 86);
+                    BridgeRing ring = circle.gameObject.AddComponent<BridgeRing>();
+                    ring.raycastTarget = false;
                     ring.color = HighlightColor;
                     ring.transform.SetAsFirstSibling();
                 }
@@ -772,6 +779,7 @@ public static class PortMap
                 if (entry.Pin.m_doubleSize && name.PinNameRectTransform != null)
                 {
                     float extra = (entry.Pin.m_uiElement.rect.height - __instance.m_pinSizeLarge) * 0.5f;
+                    if (s_jobs != null && s_jobs[entry.Info.portID.GUID].Mine) extra += 20;
                     if (extra > 0f) name.PinNameRectTransform.anchoredPosition = entry.Pin.m_uiElement.anchoredPosition + new Vector2(0f, -extra);
                 }
             }

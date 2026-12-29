@@ -14,7 +14,7 @@ internal sealed class BridgeSign : MonoBehaviour
     private string id = "";
     private bool failed;
     private Material? red;
-    private readonly List<TextMeshPro> labels = new();
+    private readonly List<Transform> labels = new();
 
     private static void Postfix()
     {
@@ -83,16 +83,13 @@ internal sealed class BridgeSign : MonoBehaviour
 
     private void Caption(GameObject parent, Vector3 point, string text, Color color)
     {
-        TextMeshPro label = new GameObject("Bridge label").AddComponent<TextMeshPro>();
-        label.transform.SetParent(parent.transform, false);
-        label.transform.position = point;
-        label.font = ZNetScene.instance.GetPrefab("sign").GetComponent<Sign>().m_textWidget.font;
-        label.alignment = TextAlignmentOptions.Center;
-        label.fontSize = 6;
+        RectTransform canvas = DiceWindow.Box(parent.transform, "Bridge label", 440, 70);
+        canvas.gameObject.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
+        canvas.position = point;
+        TMP_Text label = DiceWindow.Label(canvas, 0, 0, 440, 70, 48, text);
         label.color = color;
-        label.outlineWidth = .24f;
-        label.text = text;
-        labels.Add(label);
+        label.outlineWidth = .28f;
+        labels.Add(canvas);
     }
 
     private void LateUpdate()
@@ -102,9 +99,9 @@ internal sealed class BridgeSign : MonoBehaviour
         for (int i = labels.Count - 1; i >= 0; i--)
         {
             if (!labels[i]) { labels.RemoveAt(i); continue; }
-            Transform label = labels[i].transform;
+            Transform label = labels[i];
             label.rotation = camera.rotation;
-            label.localScale = Vector3.one * Mathf.Clamp(Vector3.Distance(camera.position, label.position) / 15, .5f, 2);
+            label.localScale = Vector3.one * Mathf.Clamp(Vector3.Distance(camera.position, label.position) / 950, .006f, .035f);
         }
     }
 

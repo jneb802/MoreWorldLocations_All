@@ -234,7 +234,7 @@ internal static class DiceKeyHints
 {
     private static bool Prefix(KeyHints __instance)
     {
-        if (!DiceWindow.Visible) return true;
+        if (!DiceWindow.Visible && !BridgePanel.Visible) return true;
         __instance.DisableAll();
         return false;
     }

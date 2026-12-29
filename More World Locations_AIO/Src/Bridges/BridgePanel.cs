@@ -198,3 +198,23 @@ internal sealed class BridgeScroll : MonoBehaviour, IScrollHandler
         data.Use();
     }
 }
+
+// The built-in map selection sprite is square. Trace a circular border in the same UI canvas.
+internal sealed class BridgeRing : MaskableGraphic
+{
+    protected override void OnPopulateMesh(VertexHelper mesh)
+    {
+        mesh.Clear();
+        for (int i = 0; i <= 64; i++)
+        {
+            float angle = i * Mathf.PI / 32;
+            Vector3 direction = new(Mathf.Cos(angle), Mathf.Sin(angle), 0);
+            mesh.AddVert(direction * 40, color, Vector2.zero);
+            mesh.AddVert(direction * 43, color, Vector2.zero);
+            if (i == 0) continue;
+            int k = i * 2;
+            mesh.AddTriangle(k - 2, k, k - 1);
+            mesh.AddTriangle(k - 1, k, k + 1);
+        }
+    }
+}
