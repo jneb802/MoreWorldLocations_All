@@ -46,6 +46,10 @@
             <HintPath>$(VALHEIM_MANAGED)/UnityEngine.CoreModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
+        <Reference Include="UnityEngine.UIModule">
+            <HintPath>$(VALHEIM_MANAGED)/UnityEngine.UIModule.dll</HintPath>
+            <Private>false</Private>
+        </Reference>
         <Reference Include="UnityEngine.UI">
             <HintPath>$(VALHEIM_MANAGED)/UnityEngine.UI.dll</HintPath>
             <Private>false</Private>
