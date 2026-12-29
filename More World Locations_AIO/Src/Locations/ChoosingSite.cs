@@ -195,6 +195,27 @@ internal static class ChoosingSite
             !Clear(__instance.GetLocationList(), p);
     }
 
+    // Keep the shared fort spacing. Only the Window Ring needs a dry approach.
+    [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
+    private static void CheckRing(ZoneSystem __instance, SoftReferenceableAssets.AssetID assetID,
+        string group, Vector3 p, bool maxGroup, ref bool __result)
+    {
+        if (__result || maxGroup || group != "Ashlands_Fort") return;
+        ZoneSystem.ZoneLocation ring = __instance.GetLocation("MWL_WindowRing1".GetStableHashCode());
+        if (ring == null || !ring.m_prefab.m_assetID.Equals(assetID)) return;
+
+        // Cover the 24 m radius and the south approach with a one metre margin.
+        for (int z = -25; z <= 25; z++)
+        for (int x = -25; x <= 25; x++)
+        {
+            if (x*x + z*z > 625 && !(z < 0 && Mathf.Abs(x) <= 4)) continue;
+            WorldGenerator.instance.GetHeight(p.x + x, p.z + z, out Color mask);
+            if (mask.a <= .5f) continue;
+            __result = true;
+            return;
+        }
+    }
+
     // Fit a plane to the same 81 samples as the lava survey. Limit both
     // overall grade and local variation about the plane.
     private static bool Suitable(Vector3 p, int limit, out int dry)
