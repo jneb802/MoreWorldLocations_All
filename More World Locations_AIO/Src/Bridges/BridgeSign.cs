@@ -77,8 +77,8 @@ internal sealed class BridgeSign : MonoBehaviour
         hit.center = Vector3.up * 1.6f;
         hit.size = new Vector3(2, 3.2f, .32f);
         board.AddComponent<BankPrompt>().Owner = this;
-        Caption(board, board.transform.position + Vector3.up * 4.5f, "TEST BRIDGE", new Color(1, .78f, .2f));
         board.SetActive(true);
+        Caption(board, board.transform.position + Vector3.up * 4.5f, "TEST BRIDGE", new Color(1, .78f, .2f));
     }
 
     private void Caption(GameObject parent, Vector3 point, string text, Color color)
@@ -86,9 +86,9 @@ internal sealed class BridgeSign : MonoBehaviour
         RectTransform canvas = DiceWindow.Box(parent.transform, "Bridge label", 440, 70);
         canvas.gameObject.AddComponent<Canvas>().renderMode = RenderMode.WorldSpace;
         canvas.position = point;
+        canvas.gameObject.AddComponent<UnityEngine.UI.Image>().color = new Color(0, 0, 0, .75f);
         TMP_Text label = DiceWindow.Label(canvas, 0, 0, 440, 70, 48, text);
         label.color = color;
-        label.outlineWidth = .28f;
         labels.Add(canvas);
     }
 
@@ -135,7 +135,7 @@ internal sealed class BridgeSign : MonoBehaviour
             strip.transform.SetPositionAndRotation(center + Vector3.up * .04f, Quaternion.LookRotation(end - start));
             strip.transform.localScale = new Vector3(2, .06f, length);
             strip.GetComponent<Renderer>().sharedMaterial = red;
-            Caption(marks, center + Vector3.up * 1.5f, $"{length:0.#} m missing", new Color(1, .26f, .18f));
+            Caption(marks, center + Vector3.up * 1.5f, $"{length:0.#} m missing", new Color(1, .48f, .4f));
         }
     }
 
