@@ -125,7 +125,9 @@ internal sealed class PracticeBridges : BridgeJobs
                 global::Utils.DistanceXZ(p.GetPosition(), point) < .95f && Mathf.Abs(p.GetPosition().y - point.y) < 2))
                 gaps.Add(point);
         }
-        return new BridgeTest { Passed = gaps.Count == 0, Missing = gaps.ToArray(), Message = $"Missing {gaps.Count} wood floors (2 m)." };
+        string message = gaps.Count == 1 ? "Place a 2 m wood floor at the red mark." :
+            $"Place a 2 m wood floor at each red mark ({gaps.Count} left).";
+        return new BridgeTest { Passed = gaps.Count == 0, Missing = gaps.ToArray(), Message = gaps.Count == 0 ? "" : message };
     }
 }
 #endif
