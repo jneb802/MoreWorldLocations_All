@@ -14,7 +14,7 @@ internal static class BridgeServer
     private static BridgeJobs source = null!;
     private static BridgeLedger? ledger;
     private static string path = "";
-    private static readonly Dictionary<long, float> next = new();
+    private static readonly Dictionary<(long, string), float> next = new();
     internal static event Action<string, List<BridgeJob>, BridgeTest>? Received;
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZNetScene), nameof(ZNetScene.Awake))]
@@ -62,11 +62,9 @@ internal static class BridgeServer
                 }
                 return;
             }
-            if (action != "sync")
-            {
-                if (next.TryGetValue(sender, out float until) && Time.unscaledTime < until) return;
-                next[sender] = Time.unscaledTime + .2f;
-            }
+            // A browse request must never suppress the following confirmation.
+            if (next.TryGetValue((sender, action), out float until) && Time.unscaledTime < until) return;
+            next[(sender, action)] = Time.unscaledTime + .2f;
             bool ready = source.Ready;
             List<BridgeJob> jobs = ready && (action != "sync" || ledger.Active.ContainsKey(player)) ? source.List().ToList() : new();
             BridgeTest result = new();
@@ -83,7 +81,7 @@ internal static class BridgeServer
                 {
                     ledger.Active[player] = id;
                     ledger.Save(path);
-                    result.Message = "Job taken. Use the sign on the bank to test the bridge.";
+                    result.Message = "Job taken. Follow the bridge mark. Use the bank sign to check your work.";
                 }
                 else if (job != null && ledger.Assigned(player, id))
                 {

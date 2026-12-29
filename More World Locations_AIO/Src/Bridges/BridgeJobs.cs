@@ -100,9 +100,11 @@ internal sealed class PracticeBridges : BridgeJobs
     private readonly List<BridgeJob> jobs = new();
     internal PracticeBridges(Vector3 origin)
     {
-        for (int i = 0; i < 4; ++i)
+        Vector3[] offsets = { new(0, 0, 6), new(100, 0, 60), new(-95, 0, 35), new(65, 0, -100) };
+        for (int i = 0; i < offsets.Length; ++i)
         {
-            Vector3 from = origin + Vector3.forward * 6 + Vector3.right * (i * 20);
+            Vector3 from = origin + offsets[i];
+            if (i > 0) from.y = WorldGenerator.instance.GetHeight(from.x, from.z);
             int span = 8 + i * 6;
             jobs.Add(new BridgeJob { Id = "practice-" + i, From = from, To = from + Vector3.forward * span, Span = span });
         }

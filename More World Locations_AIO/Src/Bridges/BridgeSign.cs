@@ -73,7 +73,7 @@ internal sealed class BridgeSign : MonoBehaviour
         block.transform.localPosition = position;
         block.transform.localScale = size;
         Renderer renderer = block.GetComponent<Renderer>();
-        timber ??= new Material(renderer.sharedMaterial) { color = new Color(.36f, .18f, .08f) };
+        timber ??= new Material(Shader.Find("Sprites/Default")) { color = new Color(.36f, .18f, .08f) };
         red ??= new Material(Shader.Find("Sprites/Default")) { color = Color.red };
         renderer.sharedMaterial = highlight ? red : timber;
     }
@@ -86,7 +86,12 @@ internal sealed class BridgeSign : MonoBehaviour
         if (test.Missing.Length == 0) return;
         marks = new GameObject("Missing bridge points");
         foreach (Vector3 point in test.Missing)
-            Block(marks, point + Vector3.up * .6f, new Vector3(.18f, 1.2f, .18f), true);
+        {
+            Vector3 bottom = point;
+            if (ZoneSystem.instance.GetGroundHeight(point, out float terrain))
+                bottom.y = Mathf.Max(terrain, bottom.y);
+            Block(marks, bottom + Vector3.up * .55f, new Vector3(.16f, 1.1f, .16f), true);
+        }
     }
 
     private sealed class BankPrompt : MonoBehaviour, Hoverable, Interactable

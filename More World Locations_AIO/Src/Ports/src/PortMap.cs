@@ -35,6 +35,7 @@ public static class PortMap
 
     private static bool s_open;
     private static Dictionary<string, BridgeJob>? s_jobs;
+    private static float s_previousZoom;
     internal static void OpenJobs(Vector3 builder, List<BridgeJob> jobs) =>
         OpenFrom(builder, "Builder", null, null, null, null, jobs);
     /// <summary>The port the map was opened from; null when another mod's travel opened it (PortApi.OpenTravelMap).</summary>
@@ -117,6 +118,13 @@ public static class PortMap
         s_cycleIndex = -1;
 
         s_jobs = jobs?.ToDictionary(j => j.Id);
+        if (jobs != null)
+        {
+            Minimap map = Minimap.instance;
+            s_previousZoom = map.m_largeZoom;
+            float radius = jobs.Max(job => global::Utils.DistanceXZ(position, job.Center));
+            map.m_largeZoom = Mathf.Clamp(2.6f * radius / (map.m_textureSize * map.m_pixelSize), map.m_minZoom, map.m_maxZoom);
+        }
         AddPins(ports, approve, jobs != null);
         ApplyIconFilters();
         MapHints.Show(true);
@@ -141,6 +149,7 @@ public static class PortMap
     {
         if (!s_open) return;
         s_open = false;
+        if (s_jobs != null && Minimap.instance) Minimap.instance.m_largeZoom = s_previousZoom;
         s_jobs = null;
 
         if (Minimap.instance != null)
@@ -222,7 +231,8 @@ public static class PortMap
             }
             s_entries.Add(new PortEntry { Info = info, Pin = pin, Adopted = adopted, Approve = approve, External = external });
         }
-        s_entries.Sort((a, b) => string.Compare(a.Info.portID.Name, b.Info.portID.Name, StringComparison.OrdinalIgnoreCase));
+        if (s_jobs == null)
+            s_entries.Sort((a, b) => string.Compare(a.Info.portID.Name, b.Info.portID.Name, StringComparison.OrdinalIgnoreCase));
         RefreshFavorites();
     }
 
@@ -1098,8 +1108,8 @@ public static class PortMap
             m_root.transform.SetAsLastSibling();
             m_scroll = 0;
             m_title.text = s_jobs == null ? ControllerHints.Localize(LocalKeys.PortMap) : "Bridge jobs";
-            m_from.text = s_jobs != null ? "Choose a bridge to take or give up." : ControllerHints.Localize($"{LocalKeys.From}: <color=orange>{s_originName}</color>");
-            m_favoritesHeader.text = s_jobs == null ? ControllerHints.Localize(LocalKeys.Favorites) : "Length       Distance       Pay";
+            m_from.text = s_jobs != null ? (s_jobs.Values.Any(j => j.Mine) ? "Select your job to give it up." : "Select a row or bridge to take a job.") : ControllerHints.Localize($"{LocalKeys.From}: <color=orange>{s_originName}</color>");
+            m_favoritesHeader.text = s_jobs == null ? ControllerHints.Localize(LocalKeys.Favorites) : "Length<pos=85>Distance<pos=185>Coins";
             m_detailEntry = null;
             m_detailTimer = 1f;
             RefreshFavorites();
