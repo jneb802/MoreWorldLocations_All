@@ -18,7 +18,7 @@ internal static class ChoosingSite
 
     private static bool UsesLavaGrid(string name) => name is Name or Standard or Talon or Widow;
 
-    internal static void Register()
+    internal static MWLLocation Register()
     {
         LocationConfig config = new()
         {
@@ -32,25 +32,28 @@ internal static class ChoosingSite
         if (distributor != null && AccessTools.Method(distributor, "GenerateLocationsTimeSliced") is { } generate
             && generate.ReturnType == typeof(IEnumerator))
             new Harmony(Name).Patch(generate, postfix: new HarmonyMethod(typeof(ChoosingSite), nameof(Upgrade)));
+        return new MWLLocation { Name = Name, Config = config };
     }
 
     // Upgrade World reads the location order before clearing unplaced sites.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "Start")]
-    private static void Ready(ZoneSystem __instance) => PlaceLast(__instance);
+    private static void Ready(ZoneSystem __instance) => OrderSearches(__instance);
 
     // Vanilla sorts by priority, preserving order within each priority.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "ClearNonPlacedLocations")]
-    private static void PlaceLast(ZoneSystem __instance)
+    private static void OrderSearches(ZoneSystem __instance)
     {
         List<ZoneSystem.ZoneLocation> locations = __instance.m_locations;
         // Reserve the original encounter before the three new sites compete for its lava fields.
-        foreach (string name in new[] { Name, Widow, Talon, Standard })
+        int slot = 0;
+        foreach (string name in new[] { Name, Talon, Widow, Standard, "MWL_WindowRing1" })
         {
             int index = locations.FindIndex(l => l.m_prefabName == name);
             if (index < 0) continue;
             ZoneSystem.ZoneLocation ridge = locations[index];
             locations.RemoveAt(index);
-            locations.Add(ridge);
+            if (name == "MWL_WindowRing1") locations.Add(ridge);
+            else locations.Insert(slot++, ridge);
         }
     }
 
@@ -115,7 +118,7 @@ internal static class ChoosingSite
         string name = location.m_prefabName;
         int count = zones.CountNrOfLocation(location);
         int target = Mathf.Min(3, location.m_quantity);
-        if (count >= 2 || count >= target) yield break;
+        if (count >= target || (count >= 2 && name != Standard)) yield break;
 
         WorldGenerator world = WorldGenerator.instance;
         float reach = 0;
@@ -177,7 +180,7 @@ internal static class ChoosingSite
         {
             if (!extended && group.Key > 16)
             {
-                if (count >= 2) break;
+                if (count >= 2 && name != Standard) break;
                 extended = true;
             }
             foreach (Vector3 p in group.Value)
