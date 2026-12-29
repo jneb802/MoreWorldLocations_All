@@ -20,6 +20,18 @@ internal sealed class BridgeTest
 {
     internal bool Passed;
     internal string Message = "";
+    internal int FailedRules;
+    internal float Length
+    {
+        get
+        {
+            float length = 0;
+            for (int i = 1; i < Missing.Length; i += 2)
+                length += Vector3.Distance(Missing[i - 1], Missing[i]);
+            return length;
+        }
+    }
+    // Start and end of each contiguous failed section, in world space.
     internal Vector3[] Missing = Array.Empty<Vector3>();
 }
 
@@ -55,15 +67,17 @@ internal class BridgeJobs
 
     internal virtual BridgeTest Test(BridgeJob job, List<ZDO> pieces)
     {
+        bool detailed = api!.GetMethod("TryInspectBridge") != null;
         bool points = api!.GetMethod("TryEvaluatePlayerBridgeWithPoints") != null;
-        object?[] data = new object?[points ? 7 : 6];
+        object?[] data = new object?[detailed ? 9 : points ? 7 : 6];
         data[0] = job.Id;
-        bool valid = (bool)Call(points ? "TryEvaluatePlayerBridgeWithPoints" : "TryEvaluatePlayerBridge", data);
+        bool valid = (bool)Call(detailed ? "TryInspectBridge" : points ? "TryEvaluatePlayerBridgeWithPoints" : "TryEvaluatePlayerBridge", data);
         return new BridgeTest
         {
             Passed = valid && data[1] is true,
             Message = (string)data[5]!,
-            Missing = points && data[6] is Vector3[] missing ? missing : Array.Empty<Vector3>()
+            FailedRules = detailed && valid ? (int)data[8]! : 0,
+            Missing = detailed && valid ? (Vector3[])data[7]! : Array.Empty<Vector3>()
         };
     }
 
@@ -121,13 +135,28 @@ internal sealed class PracticeBridges : BridgeJobs
         for (int i = 1; i < job.Span; i += 2)
         {
             Vector3 point = job.From + Vector3.forward * i;
-            if (!pieces.Any(p => p.GetPrefab() == "wood_floor".GetStableHashCode() &&
-                global::Utils.DistanceXZ(p.GetPosition(), point) < .95f && Mathf.Abs(p.GetPosition().y - point.y) < 2))
-                gaps.Add(point);
+            bool covered = pieces.Any(piece =>
+            {
+                if (piece.GetPrefab() != "wood_floor".GetStableHashCode()) return false;
+                Vector3 center = piece.GetPosition();
+                Quaternion rotation = piece.GetRotation();
+                if ((rotation * Vector3.up).y < .995f || Mathf.Abs(center.y - point.y) > 2) return false;
+                if (!ZoneSystem.instance.GetGroundHeight(center, out float ground) || center.y + .06f <= ground) return false;
+                foreach (float x in new[] { -.9f, .9f })
+                foreach (float z in new[] { -.9f, .9f })
+                {
+                    Vector3 local = Quaternion.Inverse(rotation) * (point + new Vector3(x, center.y - point.y, z) - center);
+                    if (Mathf.Abs(local.x) > 1 || Mathf.Abs(local.z) > 1) return false;
+                }
+                return true;
+            });
+            if (covered) continue;
+            Vector3 start = point - Vector3.forward;
+            if (gaps.Count > 0 && gaps[gaps.Count - 1] == start) gaps.RemoveAt(gaps.Count - 1);
+            else gaps.Add(start);
+            gaps.Add(point + Vector3.forward);
         }
-        string message = gaps.Count == 1 ? "Place a 2 m wood floor at the red mark." :
-            $"Place a 2 m wood floor at each red mark ({gaps.Count} left).";
-        return new BridgeTest { Passed = gaps.Count == 0, Missing = gaps.ToArray(), Message = gaps.Count == 0 ? "" : message };
+        return new BridgeTest { Passed = gaps.Count == 0, Missing = gaps.ToArray(), FailedRules = gaps.Count == 0 ? 0 : 1 };
     }
 }
 #endif

@@ -139,6 +139,7 @@ internal static class BridgeServer
         ZPackage data = new();
         data.Write(result.Passed);
         data.Write(result.Message);
+        data.Write(result.FailedRules);
         data.Write(result.Missing.Length);
         foreach (Vector3 point in result.Missing) data.Write(point);
         data.Write(jobs.Count);
@@ -156,7 +157,7 @@ internal static class BridgeServer
     private static void Answer(long sender, string action, ZPackage data)
     {
         if (sender != ZRoutedRpc.instance.GetServerPeerID() || !Player.m_localPlayer) return;
-        BridgeTest result = new() { Passed = data.ReadBool(), Message = data.ReadString(), Missing = new Vector3[data.ReadInt()] };
+        BridgeTest result = new() { Passed = data.ReadBool(), Message = data.ReadString(), FailedRules = data.ReadInt(), Missing = new Vector3[data.ReadInt()] };
         for (int i = 0; i < result.Missing.Length; ++i) result.Missing[i] = data.ReadVector3();
         List<BridgeJob> jobs = new();
         for (int n = data.ReadInt(); n > 0; --n)
@@ -189,7 +190,7 @@ internal static class BridgeServer
                     dropped = true;
                     ItemDrop.DropItem(stack, left, player.transform.position + Vector3.up * .5f, Quaternion.identity);
                 }), () => dropped);
-            player.Message(MessageHud.MessageType.Center, $"Bridge complete! +{amount} coins");
+            BridgePanel.Passed(amount);
         }
         Send("receipt", id);
     }

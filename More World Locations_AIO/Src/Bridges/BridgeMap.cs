@@ -12,7 +12,6 @@ internal static class BridgeMap
     private static Minimap.PinData? pin;
     private static Sprite? icon;
     internal static Sprite Icon => icon ? icon! : icon = DrawBridge();
-    internal const string Rules = "No gaps. Build a 2 m wide floor at least 0.3 m above water. Leave 2.2 m clear above it.";
     internal static BridgeJob? Active { get; private set; }
 
     private static Sprite DrawBridge()
@@ -30,12 +29,6 @@ internal static class BridgeMap
         texture.Apply();
         return Sprite.Create(texture, new Rect(0, 0, 40, 40), new Vector2(.5f, .5f));
     }
-
-    internal static string Row(BridgeJob job, float distance) =>
-        $"{job.Span:0} m<pos=85>{distance:0} m<pos=185><color=yellow>{job.Pay}</color>";
-
-    internal static string Detail(BridgeJob job) =>
-        $"{job.Span:0} m • {job.Pay} coins • {(job.Mine ? "Give up job" : "Take job")}\n{Rules}\nPlace at least one fifth of the pieces for pay.";
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZNetScene), nameof(ZNetScene.Awake))]
     private static void Setup()
@@ -93,7 +86,7 @@ internal static class BridgeMap
             else player.Message(MessageHud.MessageType.Center, jobs.Count == 0 ? "I have no bridge work." :
                 !PortMap.Available ? "The map is disabled." : "Explore the river banks to find work.");
         }
-        else if (action != "sync" && result.Message.Length > 0)
+        else if (action != "sync" && !(action == "test" && (result.Passed || result.FailedRules != 0)) && result.Message.Length > 0)
             player.Message(MessageHud.MessageType.Center, result.Message);
     }
 }

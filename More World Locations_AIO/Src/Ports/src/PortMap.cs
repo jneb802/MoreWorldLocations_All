@@ -36,6 +36,9 @@ public static class PortMap
     private static bool s_open;
     private static Dictionary<string, BridgeJob>? s_jobs;
     private static float s_previousZoom;
+    private static BridgePanel? s_board;
+    private static Minimap.PinData? s_builder;
+    private static readonly Dictionary<GameObject, bool> JobHints = new();
     internal static void OpenJobs(Vector3 builder, List<BridgeJob> jobs) =>
         OpenFrom(builder, "Builder", null, null, null, null, jobs);
     /// <summary>The port the map was opened from; null when another mod's travel opened it (PortApi.OpenTravelMap).</summary>
@@ -128,7 +131,26 @@ public static class PortMap
         AddPins(ports, approve, jobs != null);
         ApplyIconFilters();
         MapHints.Show(true);
-        EnsureSidebar().Show();
+        if (jobs == null) EnsureSidebar().Show();
+        else
+        {
+            Minimap map = Minimap.instance;
+            s_builder = map.AddPin(position, s_entries[0].Pin.m_type, "Builder", false, false);
+            s_builder.m_icon = ZNetScene.instance.GetPrefab("Hammer").GetComponent<ItemDrop>().m_itemData.GetIcon();
+            s_favoriteIndex = 0;
+            s_board = BridgePanel.Browse(map.m_largeRoot.transform, jobs, position,
+                index => s_favoriteIndex = index, CommitJob);
+            Transform keyboard = map.m_largeRoot.transform.Find("KeyHints/keyboard_hints");
+            if (keyboard)
+            {
+                foreach (Transform hint in keyboard)
+                    if (hint.name == "CrossOffPin" || hint.name == "RemovePin")
+                    {
+                        JobHints[hint.gameObject] = hint.gameObject.activeSelf;
+                        hint.gameObject.SetActive(false);
+                    }
+            }
+        }
         if (EventSystem.current != null) EventSystem.current.SetSelectedGameObject(null);
         if (sources) PortApi.PortMapOpened(originZdo!, position);
     }
@@ -150,6 +172,13 @@ public static class PortMap
         if (!s_open) return;
         s_open = false;
         if (s_jobs != null && Minimap.instance) Minimap.instance.m_largeZoom = s_previousZoom;
+        if (s_builder != null && Minimap.instance) Minimap.instance.RemovePin(s_builder);
+        s_builder = null;
+        s_board?.Dispose();
+        s_board = null;
+        foreach (KeyValuePair<GameObject, bool> hint in JobHints)
+            if (hint.Key) hint.Key.SetActive(hint.Value);
+        JobHints.Clear();
         s_jobs = null;
 
         if (Minimap.instance != null)
@@ -273,7 +302,7 @@ public static class PortMap
             if (s_jobs != null || entry.Favorite) s_favorites.Add(entry);
         }
         if (s_favoriteIndex >= s_favorites.Count) s_favoriteIndex = s_favorites.Count - 1;
-        s_sidebar?.RefreshFavorites();
+        if (s_jobs == null) s_sidebar?.RefreshFavorites();
     }
 
     // The port map is a picker: player-placed pins only get in the way of the port pins, so they
@@ -331,22 +360,22 @@ public static class PortMap
     /// </summary>
     internal static bool Confirming => UnifiedPopup.IsAvailable() && UnifiedPopup.WasVisibleThisFrame();
 
+    private static void CommitJob()
+    {
+        PortEntry? entry = CurrentTarget();
+        if (!s_open || s_jobs == null || entry == null) return;
+        BridgeJob job = s_jobs[entry.Info.portID.GUID];
+        Close(false);
+        Minimap.instance.SetMapMode(Minimap.MapMode.Small);
+        BridgeServer.Send(job.Mine ? "leave" : "take", job.Id);
+    }
+
     private static void Choose(PortEntry? entry)
     {
         if (entry == null || Minimap.instance == null) return;
         if (s_jobs != null)
         {
-            BridgeJob job = s_jobs[entry.Info.portID.GUID];
-            if (Confirming || !UnifiedPopup.IsAvailable()) return;
-            UnifiedPopup.Push(new YesNoPopup(job.Mine ? "Give up job?" : "Take job?", BridgeMap.Detail(job),
-                () =>
-                {
-                    UnifiedPopup.Pop();
-                    if (!s_open || s_jobs == null) return;
-                    Close(false);
-                    Minimap.instance.SetMapMode(Minimap.MapMode.Small);
-                    BridgeServer.Send(job.Mine ? "leave" : "take", job.Id);
-                }, UnifiedPopup.Pop, localizeText: false, coverBackground: false));
+            s_favoriteIndex = s_favorites.IndexOf(entry);
             return;
         }
         RequestTeleport(entry.Info, () => ExecuteTeleport(entry));
@@ -469,11 +498,16 @@ public static class PortMap
         if (s_favoriteIndex < 0) s_favoriteIndex = direction > 0 ? 0 : s_favorites.Count - 1;
         else s_favoriteIndex = (s_favoriteIndex + direction + s_favorites.Count) % s_favorites.Count;
         CenterOn(s_favorites[s_favoriteIndex]);
-        s_sidebar?.EnsureFavoriteVisible(s_favoriteIndex);
+        if (s_jobs == null) s_sidebar?.EnsureFavoriteVisible(s_favoriteIndex);
     }
 
     private static void CyclePorts(int direction)
     {
+        if (s_jobs != null)
+        {
+            MoveFavoriteHighlight(direction);
+            return;
+        }
         if (s_entries.Count == 0) return;
         s_favoriteIndex = -1;
         if (s_cycleIndex < 0) s_cycleIndex = direction > 0 ? 0 : s_entries.Count - 1;
@@ -588,7 +622,8 @@ public static class PortMap
         if (ZInput.GetButtonDown("JoyButtonA"))
         {
             ControllerHints.Consume("JoyButtonA");
-            Choose(target);
+            if (s_jobs != null) CommitJob();
+            else Choose(target);
         }
         else if (ZInput.GetButtonDown("JoyButtonY"))
         {
@@ -615,7 +650,7 @@ public static class PortMap
             ControllerHints.Consume("JoyTabLeft");
             CyclePorts(-1);
         }
-        else if (Mathf.Abs(ZInput.GetJoyLeftStickX()) > 0.1f || Mathf.Abs(ZInput.GetJoyLeftStickY()) > 0.1f) ClearHighlight();
+        else if (s_jobs == null && (Mathf.Abs(ZInput.GetJoyLeftStickX()) > 0.1f || Mathf.Abs(ZInput.GetJoyLeftStickY()) > 0.1f)) ClearHighlight();
     }
 
     private static void FrameUpdate()
@@ -639,7 +674,13 @@ public static class PortMap
 
         if (!s_open) return;
         PortEntry? current = CurrentTarget();
-        s_sidebar?.Update(Time.deltaTime, current);
+        if (s_board != null)
+        {
+            foreach (GameObject hint in JobHints.Keys) if (hint && hint.activeSelf) hint.SetActive(false);
+            s_board.Select(s_favoriteIndex);
+            if (s_builder?.m_NamePinData?.PinNameGameObject is GameObject label && label) label.SetActive(true);
+        }
+        else s_sidebar?.Update(Time.deltaTime, current);
         MapHints.SetFavorite(current?.Favorite ?? false);
         MapHints.Tick();
     }
@@ -716,6 +757,14 @@ public static class PortMap
             if (!s_open || __instance.m_mode != Minimap.MapMode.Large) return;
             foreach (PortEntry entry in s_entries)
             {
+                if (s_jobs != null && s_jobs[entry.Info.portID.GUID].Mine && entry.Pin.m_uiElement
+                    && !entry.Pin.m_uiElement.Find("Job ring"))
+                {
+                    Image ring = DiceWindow.Picture(entry.Pin.m_uiElement, 0, 0, 105, __instance.m_selectedIcon0.sprite);
+                    ring.name = "Job ring";
+                    ring.color = HighlightColor;
+                    ring.transform.SetAsFirstSibling();
+                }
                 Minimap.PinNameData? name = entry.Pin.m_NamePinData;
                 GameObject? label = name?.PinNameGameObject;
                 if (name == null || label == null || entry.Pin.m_uiElement == null) continue;
@@ -740,7 +789,7 @@ public static class PortMap
         private static bool Prefix()
         {
             PortEntry? entry = EntryUnderPointer();
-            if (entry == null) return true;
+            if (entry == null) return s_jobs == null;
             if (!Confirming) Choose(entry);
             return false;
         }
@@ -775,14 +824,14 @@ public static class PortMap
     private static class NoPinOnPortByDoubleClick
     {
         [UsedImplicitly]
-        private static bool Prefix() => EntryUnderPointer() == null;
+        private static bool Prefix() => s_jobs == null && EntryUnderPointer() == null;
     }
 
     [HarmonyPatch(typeof(Minimap), nameof(Minimap.ShowPinNameInput))]
     private static class NoPinOnPort
     {
         [UsedImplicitly]
-        private static bool Prefix(Vector3 __0) => !s_open || EntryNear(__0) == null;
+        private static bool Prefix(Vector3 __0) => !s_open || (s_jobs == null && EntryNear(__0) == null);
     }
 
     // Right click and RB remove the closest pin; a port pin must survive that.
@@ -794,7 +843,7 @@ public static class PortMap
         {
             if (!s_open) return true;
             Minimap.PinData? closest = __instance.GetClosestPin(pos, radius);
-            if (closest == null || !s_entries.Any(entry => entry.Pin == closest)) return true;
+            if (s_jobs == null && (closest == null || !s_entries.Any(entry => entry.Pin == closest))) return true;
             __result = false;
             return false;
         }
@@ -822,6 +871,9 @@ public static class PortMap
         {
             s_open = false;
             s_jobs = null;
+            s_builder = null;
+            s_board = null;
+            JobHints.Clear();
             s_origin = null;
             s_originZdo = null;
             s_originName = "";
@@ -994,7 +1046,9 @@ public static class PortMap
                         slot.Root.SetActive(false);
                         continue;
                     }
-                    labelKey = labelKey == LocalKeys.Teleport ? "Choose job" : "Browse jobs";
+                    if (labelKey != LocalKeys.Teleport) labelKey = "Browse jobs";
+                    else if (slot.Glyphs.Length == 0) labelKey = "Select job";
+                    else labelKey = s_jobs.Values.Any(j => j.Mine) ? "Give up job" : "Take job";
                 }
                 string template = slot.Glyphs.Length > 0 ? ControllerHints.Format(slot.Glyphs, labelKey) : labelKey;
                 Localization.instance.textMeshStrings.TryGetValue(slot.Text, out string? current);
@@ -1107,9 +1161,9 @@ public static class PortMap
             m_root.SetActive(true);
             m_root.transform.SetAsLastSibling();
             m_scroll = 0;
-            m_title.text = s_jobs == null ? ControllerHints.Localize(LocalKeys.PortMap) : "Bridge jobs";
-            m_from.text = s_jobs != null ? (s_jobs.Values.Any(j => j.Mine) ? "Select your job to give it up." : "Select a row or bridge to take a job.") : ControllerHints.Localize($"{LocalKeys.From}: <color=orange>{s_originName}</color>");
-            m_favoritesHeader.text = s_jobs == null ? ControllerHints.Localize(LocalKeys.Favorites) : "Length<pos=85>Distance<pos=185>Coins";
+            m_title.text = ControllerHints.Localize(LocalKeys.PortMap);
+            m_from.text = ControllerHints.Localize($"{LocalKeys.From}: <color=orange>{s_originName}</color>");
+            m_favoritesHeader.text = ControllerHints.Localize(LocalKeys.Favorites);
             m_detailEntry = null;
             m_detailTimer = 1f;
             RefreshFavorites();
@@ -1142,7 +1196,7 @@ public static class PortMap
                 if (!shown) continue;
                 PortEntry entry = s_favorites[index];
                 float distance = Player.m_localPlayer != null ? entry.Info.GetDistance(Player.m_localPlayer) : 0f;
-                m_favoriteRows[i].SetText(s_jobs != null ? BridgeMap.Row(s_jobs[entry.Info.portID.GUID], distance) : $"★ {entry.Info.portID.Name}  <color=#bbbbbb>({(int)distance}m)</color>");
+                m_favoriteRows[i].SetText($"★ {entry.Info.portID.Name}  <color=#bbbbbb>({(int)distance}m)</color>");
                 m_favoriteRows[i].Transform.SetSiblingIndex(2 + i);
             }
             m_scrollDown.SetActive(m_scroll + MaxRows < count);
@@ -1212,7 +1266,6 @@ public static class PortMap
 
         private static string DetailText(PortEntry? entry)
         {
-            if (s_jobs != null) return entry == null ? BridgeMap.Rules : BridgeMap.Detail(s_jobs[entry.Info.portID.GUID]);
             if (entry == null || Player.m_localPlayer == null)
             {
                 return ControllerHints.Localize($"<color=#bbbbbb>{LocalKeys.AimAtPort}</color>");

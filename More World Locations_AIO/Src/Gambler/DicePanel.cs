@@ -41,7 +41,7 @@ internal sealed partial class DiceWindow
         return Faces[value - 1] = Sprite.Create(texture, new Rect(0, 0, 64, 64), new Vector2(.5f, .5f));
     }
 
-    private static void Place(Transform item, float x, float y, float width, float height)
+    internal static void Place(Transform item, float x, float y, float width, float height)
     {
         RectTransform rect = (RectTransform)item;
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(.5f, .5f);
@@ -49,7 +49,7 @@ internal sealed partial class DiceWindow
         rect.anchoredPosition = new Vector2(x, y);
     }
 
-    private static RectTransform Box(Transform parent, string name, float width, float height, bool wood = false)
+    internal static RectTransform Box(Transform parent, string name, float width, float height, bool wood = false)
     {
         RectTransform box = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
         box.SetParent(parent, false);
@@ -71,7 +71,7 @@ internal sealed partial class DiceWindow
         return box;
     }
 
-    private static TMP_Text Label(Transform parent, float x, float y, float width, float height, float size, string text = "")
+    internal static TMP_Text Label(Transform parent, float x, float y, float width, float height, float size, string text = "")
     {
         TMP_Text label = ControllerHints.CreateText(parent, "Label", size, TextAlignmentOptions.Center, true);
         Place(label.transform, x, y, width, height);
@@ -82,7 +82,7 @@ internal sealed partial class DiceWindow
         return label;
     }
 
-    private static Image Picture(Transform parent, float x, float y, float size, Sprite sprite)
+    internal static Image Picture(Transform parent, float x, float y, float size, Sprite sprite)
     {
         Image image = Box(parent, "Icon", size, size).gameObject.AddComponent<Image>();
         Place(image.transform, x, y, size, size);
@@ -91,7 +91,7 @@ internal sealed partial class DiceWindow
         return image;
     }
 
-    private static Button ActionButton(Transform parent, float x, float y, float width, float height,
+    internal static Button ActionButton(Transform parent, float x, float y, float width, float height,
         UnityAction action, out TMP_Text caption, float size = 30)
     {
         Button button = Instantiate(StoreGui.instance.m_buyButton, parent, false);
