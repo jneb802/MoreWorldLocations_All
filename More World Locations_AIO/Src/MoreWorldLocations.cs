@@ -142,6 +142,7 @@ namespace More_World_Locations_AIO
             LocationCustomPrefabs.AddGreylingSpawnerPrefab();
             LocationCustomPrefabs.AddDeerSpawnerPrefab();
             LocationCustomPrefabs.AddLastChoosingPrefabs();
+            JanuaryLocations.Register();
             LocationCustomPrefabs.AddMarbleJail1Prefabs();
             LocationCustomPrefabs.AddMarbleCliffAltar1Prefabs();
             LocationCustomPrefabs.AddPortRunestonePrefabs();

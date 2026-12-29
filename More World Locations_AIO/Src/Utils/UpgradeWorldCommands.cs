@@ -56,6 +56,9 @@ public static class UpgradeWorldCommands
         UpgradeWorld.Upgrade.Register("mwl_ashlands", "Adds MWL locations to the Ashlands biome.",
             "locations_add " + Names(LocationDefinitions.Ashlands, LocationDefinitions.Coast) + " start");
 
+        UpgradeWorld.Upgrade.Register("mwl_deepnorth", "Adds MWL locations to the Deep North biome.",
+            "locations_add " + Names(LocationDefinitions.DeepNorth) + " start");
+
         // Ports command
         UpgradeWorld.Upgrade.Register("mwl_ports", "Adds MWL shipping port locations to corresponding biomes.",
             "locations_add " + Names(LocationDefinitions.Ports) + " start");

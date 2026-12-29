@@ -9,7 +9,7 @@ namespace More_World_Locations_AIO;
 [HarmonyPatch(typeof(Chair))]
 internal sealed class Gambler : TalkingNpc, Hoverable, Interactable
 {
-    // Networked furniture loads separately from the trader, in either order.
+    // Only Razk's occupied throne blocks seating.
     private static readonly HashSet<Gambler> seated = new();
     private void OnEnable() => seated.Add(this);
     private void OnDisable() => seated.Remove(this);
