@@ -131,7 +131,7 @@ public static class LocationDefinitions
                 MinDistanceFromSimilar = 1024, MaxTerrainDelta = 1.5f, MinAltitude = 1, MinDistance = LocationRings.Ring3.MinDistance, InForest = false } },
 
         new() { Name = "MWL_MeadowsSawmill1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsSawmill1.prefab",
-            Config = new LocationConfig { ExteriorRadius = 24, Biome = Heightmap.Biome.Meadows, BiomeArea = Heightmap.BiomeArea.Median, Priotized = false, RandomRotation = false,
+            Config = new LocationConfig { ExteriorRadius = 24, Biome = Heightmap.Biome.Meadows, BiomeArea = Heightmap.BiomeArea.Median, Priotized = true, RandomRotation = false,
                 MinDistanceFromSimilar = 1024, MaxTerrainDelta = 2f, MinAltitude = 1, MinDistance = LocationRings.Ring4.MinDistance, InForest = false } },
 
         new() { Name = "MWL_MeadowsWall1", AssetPath = "Assets/WarpProjects/More World Locations/Meadows/MWL_MeadowsWall1.prefab",

@@ -20,8 +20,10 @@ internal static class LocationClearance
         {
             float limit = site.m_prefabName switch
             {
-                "MWL_RootRuins1" or "MWL_MistPond1" => 3f,
-                "MWL_Port2" => 4f,
+                "MWL_MarbleCliffAltar1" or "MWL_MeadowsLighthouse1" => 3f,
+                "MWL_Port2" or "MWL_RootRuins1" or "MWL_ForestRuin3" or
+                "MWL_MistPond1" or "MWL_MountainCultShrine1" => 4f,
+                "MWL_FulingStoneOpen1" or "MWL_FulingStoneOpen2" or "MWL_FulingTemple5" => 6f,
                 "MWL_MeadowsSawmill1" or "MWL_MeadowsWall1" or
                 "MWL_MeadowsTavern1" or "MWL_StoreHouseStone1" => 5f,
                 _ => 0f
@@ -33,8 +35,13 @@ internal static class LocationClearance
             bool priority = site.m_prioritized;
             try
             {
-                // Later ruins in the same group leave too few gaps at 1024 m.
-                if (site.m_prefabName == "MWL_RootRuins1") site.m_minDistanceFromSimilar = 768f;
+                // Other places in the same group leave too few gaps at 1024 m.
+                site.m_minDistanceFromSimilar = site.m_prefabName switch
+                {
+                    "MWL_RootRuins1" or "MWL_FulingTemple5" => 768f,
+                    "MWL_FulingStoneOpen1" or "MWL_FulingStoneOpen2" => 896f,
+                    _ => spacing
+                };
                 site.m_maxTerrainDelta = limit;
                 site.m_prioritized = true; // Use the larger attempt budget without changing placement order.
                 IEnumerator retry = zones.GenerateLocationsTimeSliced(site, timer, new ZPackage());
