@@ -78,6 +78,16 @@ internal static class SitePlacement
         int radius = Mathf.CeilToInt(definition.Config.ExteriorRadius);
         float height = world.GetHeight(p.x, p.z, out _);
         bool pool = name == "MWL_TheBait1";
+        // A swamp can occupy only part of a zone. Check the pool rim as well as the interior.
+        if (pool)
+        {
+            for (int i = 0; i < 48; ++i)
+            {
+                float angle = i * Mathf.PI / 24;
+                if (world.GetBiome(p.x + radius * Mathf.Cos(angle), p.z + radius * Mathf.Sin(angle)) != definition.Config.Biome)
+                    return false;
+            }
+        }
         for (int x = -radius; x <= radius; x += 3)
         for (int z = -radius; z <= radius; z += 3)
         {

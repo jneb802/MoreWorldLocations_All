@@ -44,8 +44,9 @@ internal static class ChoosingSite
     private static void PlaceLast(ZoneSystem __instance)
     {
         List<ZoneSystem.ZoneLocation> locations = __instance.m_locations;
-        // Reserve the original encounter before the other sites compete for its lava fields.
-        foreach (string name in new[] { Name, Widow, Talon, Standard, Breach })
+        // Even other biomes can change which zones are free. Place all five after the original four.
+        foreach (string name in new[] { Name, Widow, Talon, Standard, Breach,
+                     "MWL_ShipThatStayed1", "MWL_TheBait1", "MWL_OneStoneLeft1", "MWL_MissingTooth1" })
         {
             int index = locations.FindIndex(l => l.m_prefabName == name);
             if (index < 0) continue;
