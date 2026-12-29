@@ -269,16 +269,17 @@ internal static class ChoosingSite
     private static bool HasShore(WorldGenerator world, Vector3 p)
     {
         float center = world.GetHeight(p.x, p.z, out _);
+        // The last round patch levels through Z -33. Require a dry landing
+        // inside the clear area, without demanding a straight path beyond it.
         for (int x = -13; x <= -11; x++)
         {
             float previous = center + .18f;
-            for (int z = -34; z >= -44; z--)
+            for (int z = -34; z >= -37; z--)
             {
                 float h = world.GetHeight(p.x + x, p.z + z, out Color mask);
-                if (h <= 30 || (z >= -37 && Mathf.Abs(h - center) >= 1.5f)) return false;
+                if (h <= 30 || Mathf.Abs(h - center) >= 1.5f) return false;
                 if (z <= -35 && mask.a > .5f) return false;
-                // The last round patch levels the path at +0.18 m through Z -33.
-                // Its 4.2 m smoothing radius blends the last steps into the shore.
+                // The 4.2 m smoothing radius blends the last steps into the shore.
                 int distanceSquared = (x + 12) * (x + 12) + (z + 32) * (z + 32);
                 h = distanceSquared <= 4 ? center + .18f :
                     Mathf.Lerp(center + .18f, h, distanceSquared / (4.2f * 4.2f));
