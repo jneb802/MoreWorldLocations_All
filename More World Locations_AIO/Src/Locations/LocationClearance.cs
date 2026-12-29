@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
 using System.Reflection.Emit;
@@ -9,6 +10,45 @@ namespace More_World_Locations_AIO;
 [HarmonyPatch]
 internal static class LocationClearance
 {
+    // The Last Choosing runs last. Finish it before using any remaining zones.
+    // Changing the first pass displaced other locations, including ports.
+    internal static IEnumerator RetryShortfalls()
+    {
+        System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
+        ZoneSystem zones = ZoneSystem.instance;
+        foreach (ZoneSystem.ZoneLocation site in zones.m_locations)
+        {
+            float limit = site.m_prefabName switch
+            {
+                "MWL_RootRuins1" or "MWL_MistPond1" => 3f,
+                "MWL_Port2" => 4f,
+                "MWL_MeadowsSawmill1" or "MWL_MeadowsWall1" or
+                "MWL_MeadowsTavern1" or "MWL_StoreHouseStone1" => 5f,
+                _ => 0f
+            };
+            if (limit == 0 || !site.m_enable || zones.CountNrOfLocation(site) >= site.m_quantity) continue;
+
+            float spacing = site.m_minDistanceFromSimilar;
+            float terrain = site.m_maxTerrainDelta;
+            bool priority = site.m_prioritized;
+            try
+            {
+                // Later ruins in the same group leave too few gaps at 1024 m.
+                if (site.m_prefabName == "MWL_RootRuins1") site.m_minDistanceFromSimilar = 768f;
+                site.m_maxTerrainDelta = limit;
+                site.m_prioritized = true; // Use the larger attempt budget without changing placement order.
+                IEnumerator retry = zones.GenerateLocationsTimeSliced(site, timer, new ZPackage());
+                while (retry.MoveNext()) yield return retry.Current;
+            }
+            finally
+            {
+                site.m_minDistanceFromSimilar = spacing;
+                site.m_maxTerrainDelta = terrain;
+                site.m_prioritized = priority;
+            }
+        }
+    }
+
     private static MethodBase TargetMethod() => AccessTools.EnumeratorMoveNext(
         AccessTools.Method(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
             new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) }));

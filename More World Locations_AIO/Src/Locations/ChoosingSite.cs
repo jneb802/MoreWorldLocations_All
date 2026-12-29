@@ -85,6 +85,10 @@ internal static class ChoosingSite
         }
         IEnumerator search = Fill(location, allowed);
         while (search.MoveNext()) yield return search.Current;
+
+        // Upgrade World supplies a restricted set of zones. Leave its search alone.
+        if (allowed == null && location.m_prefabName == Name)
+            yield return LocationClearance.RetryShortfalls();
     }
 
     private static float Clearance(ZoneSystem.LocationInstance site) =>
