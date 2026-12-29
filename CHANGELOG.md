@@ -1,5 +1,13 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 5.6.0     | - All players and the server must update to 5.6.0. |
+|           | - Added 9 locations. The total went from 238 to 247. Each defaults to 5 sites. |
+|           | - Added five ruins by Sykares: Stilt House Ruins and Beam House Ruin in the Black Forest, and Tall Tavern Ruin, Broken Keep and Castle Corner with Keep in the Mountains. |
+|           | - Added Chained Gate, Weigh House and the sunken Rib Hall in the Mistlands, and Window Ring in the Ashlands. |
+|           | - To add these nine locations to an existing world with Upgrade World, run `locations_add MWL_StiltHouseRuins1,MWL_BeamHouseRuin1,MWL_TallTavernRuin1,MWL_BrokenKeep1,MWL_CastleCornerKeep1,MWL_ChainedGate1,MWL_WeighHouse1,MWL_RibHall1,MWL_WindowRing1 start`. |
+|           | - Fixed large locations that could overlap other locations in new worlds. |
+|           | - Fixed port travel taking coins when the game refuses a second teleport during the cooldown. |
+|           | - Other mods can now offer travel to shipping ports and add destinations to the port map. |
 | 5.5.0     | - All players must update to 5.5.0 so empty shipping chests stay at the sending port and cost nothing to ship. |
 |           | - Added 22 locations. The total went from 216 to 238. |
 |           | - Added Flint Hollow in the Meadows, Copper Delve and Tide-Slit Grotto in the Black Forest, Scrap Ruin in the Swamp, Silver Fork in the Mountains and Skull Dig in the Mistlands. Each cave defaults to 5 sites. |

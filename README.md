@@ -1,7 +1,7 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 238 locations across all biomes. These include 235 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 247 locations across all biomes. These include 244 custom locations and 3 procedurally generated dungeons.
 
 ## Table of Contents
 - [Features](#features)
@@ -31,7 +31,7 @@ More World Locations adds 238 locations across all biomes. These include 235 cus
 - [Credit & Thanks](#credit--thanks)
 
 ## Features
-- Adds 235 custom locations across all biomes.
+- Adds 244 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -55,7 +55,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Black Forest (53 locations)</summary>
+  <summary>Black Forest (55 locations)</summary>
 
   ![Blackforest Pack 1](https://i.imgur.com/5lKv9F0.png)
 
@@ -67,7 +67,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Mountains (26 locations)</summary>
+  <summary>Mountains (29 locations)</summary>
 
   ![Mountains Pack 1](https://i.imgur.com/BvdATdc.png)
 
@@ -79,13 +79,13 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Mistlands (29 locations)</summary>
+  <summary>Mistlands (32 locations)</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
 </details>
 <details>
-  <summary>Ashlands (15 locations)</summary>
+  <summary>Ashlands (16 locations)</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 
