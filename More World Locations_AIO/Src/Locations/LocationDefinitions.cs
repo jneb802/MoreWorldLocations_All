@@ -764,7 +764,7 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
         new() { Name = "MWL_WindowRing1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_WindowRing1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 24, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, ExteriorRadius = 24, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 192, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
         new() { Name = "MWL_CharredCloister1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredCloister1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 22, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },

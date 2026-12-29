@@ -12,7 +12,7 @@ internal static class ChoosingSite
     internal const string Name = "MWL_LastChoosing1";
     private static bool choosing;
 
-    internal static void Register()
+    internal static MWLLocation Register()
     {
         LocationConfig config = new()
         {
@@ -26,22 +26,29 @@ internal static class ChoosingSite
         if (distributor != null && AccessTools.Method(distributor, "GenerateLocationsTimeSliced") is { } generate
             && generate.ReturnType == typeof(IEnumerator))
             new Harmony(Name).Patch(generate, postfix: new HarmonyMethod(typeof(ChoosingSite), nameof(Upgrade)));
+        return new MWLLocation { Name = Name, Config = config };
     }
 
     // Upgrade World reads the location order before clearing unplaced sites.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "Start")]
-    private static void Ready(ZoneSystem __instance) => PlaceLast(__instance);
+    private static void Ready(ZoneSystem __instance) => OrderSearches(__instance);
 
     // Vanilla sorts by priority, preserving order within each priority.
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "ClearNonPlacedLocations")]
-    private static void PlaceLast(ZoneSystem __instance)
+    private static void OrderSearches(ZoneSystem __instance)
     {
         List<ZoneSystem.ZoneLocation> locations = __instance.m_locations;
-        int index = locations.FindIndex(l => l.m_prefabName == Name);
-        if (index < 0) return;
-        ZoneSystem.ZoneLocation ridge = locations[index];
-        locations.RemoveAt(index);
-        locations.Add(ridge);
+        // Reserve scarce lava before searching for the dry ring.
+        int slot = 0;
+        foreach (string name in new[] { Name, "MWL_WindowRing1" })
+        {
+            int index = locations.FindIndex(l => l.m_prefabName == name);
+            if (index < 0) continue;
+            ZoneSystem.ZoneLocation site = locations[index];
+            locations.RemoveAt(index);
+            if (name == "MWL_WindowRing1") locations.Add(site);
+            else locations.Insert(slot++, site);
+        }
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "RegisterLocation")]
@@ -203,6 +210,19 @@ internal static class ChoosingSite
         if (__result || maxGroup || group != "Ashlands_Fort") return;
         ZoneSystem.ZoneLocation ring = __instance.GetLocation("MWL_WindowRing1".GetStableHashCode());
         if (ring == null || !ring.m_prefab.m_assetID.Equals(assetID)) return;
+
+        // The Ring runs late, so check the footprints of previously placed sites.
+        Vector2s zone = ZoneSystem.GetZone(p);
+        for (int x = zone.x - 2; x <= zone.x + 2; x++)
+        for (int z = zone.y - 2; z <= zone.y + 2; z++)
+        {
+            if (__instance.m_locationInstances.TryGetValue(new Vector2s(x, z), out ZoneSystem.LocationInstance site)
+                && global::Utils.DistanceXZ(site.m_position, p) < 24 + site.m_location.m_exteriorRadius)
+            {
+                __result = true;
+                return;
+            }
+        }
 
         // Cover the 24 m radius and the south approach with a one metre margin.
         for (int z = -25; z <= 25; z++)
