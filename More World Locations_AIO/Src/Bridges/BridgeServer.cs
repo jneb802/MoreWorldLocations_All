@@ -46,7 +46,8 @@ internal static class BridgeServer
 
     private static void Handle(long sender, string action, string id)
     {
-        if (!ZNet.instance.IsServer() || sender == 0 || id.Length > 512) return;
+        if (!ZNet.instance.IsServer() || sender == 0 || id.Length > 512 ||
+            action is not ("browse" or "take" or "leave" or "test" or "receipt" or "sync")) return;
         long player = PlayerId(sender);
         if (player == 0) return;
         try
@@ -61,11 +62,15 @@ internal static class BridgeServer
                 }
                 return;
             }
-            if (next.TryGetValue(sender, out float until) && Time.unscaledTime < until) return;
-            next[sender] = Time.unscaledTime + .25f;
-            List<BridgeJob> jobs = source.Ready ? source.List().ToList() : new();
+            if (action != "sync")
+            {
+                if (next.TryGetValue(sender, out float until) && Time.unscaledTime < until) return;
+                next[sender] = Time.unscaledTime + .2f;
+            }
+            bool ready = source.Ready;
+            List<BridgeJob> jobs = ready && (action != "sync" || ledger.Active.ContainsKey(player)) ? source.List().ToList() : new();
             BridgeTest result = new();
-            if (source.Ready && ledger.Active.TryGetValue(player, out string current) && !jobs.Any(j => j.Id == current))
+            if (ready && ledger.Active.TryGetValue(player, out string current) && !jobs.Any(j => j.Id == current))
             {
                 ledger.Clear(current);
                 ledger.Save(path);

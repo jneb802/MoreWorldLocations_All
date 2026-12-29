@@ -46,6 +46,26 @@ internal static class BridgeMap
         BridgeServer.Received += Receive;
     }
 
+    [HarmonyPostfix, HarmonyPatch(typeof(Player), nameof(Player.OnSpawned))]
+    private static void Restore(Player __instance)
+    {
+        if (__instance == Player.m_localPlayer) __instance.StartCoroutine(RestoreAfterJoin(__instance));
+    }
+
+    private static System.Collections.IEnumerator RestoreAfterJoin(Player player)
+    {
+        yield return new WaitForSeconds(2);
+        if (player && player == Player.m_localPlayer && ZRoutedRpc.instance != null) BridgeServer.Send("sync");
+    }
+
+    private static bool Discovered(Minimap map, BridgeJob job)
+    {
+        int steps = Mathf.CeilToInt(job.Span / 2);
+        for (int i = 0; i <= steps; ++i)
+            if (!map.IsExplored(Vector3.Lerp(job.From, job.To, (float)i / steps))) return false;
+        return true;
+    }
+
     internal static void Browse(Vector3 position)
     {
         builder = position;
@@ -59,7 +79,7 @@ internal static class BridgeMap
         if (pin != null) map.RemovePin(pin);
         pin = null;
         Active = jobs.Find(j => j.Mine);
-        if (Active != null && map.IsExplored(Active.Center))
+        if (Active != null && Discovered(map, Active))
         {
             pin = map.AddPin(Active.Center, Minimap.PinType.Icon4, "Your job", false, false);
             pin.m_icon = Icon;
@@ -68,8 +88,7 @@ internal static class BridgeMap
         Player player = Player.m_localPlayer;
         if (action == "browse")
         {
-            List<BridgeJob> visible = jobs.Where(j => (Active == null || j.Mine) && map.IsExplored(j.Center)
-                && map.IsExplored(j.From) && map.IsExplored(j.To)).OrderBy(j => global::Utils.DistanceXZ(j.Center, builder)).ToList();
+            List<BridgeJob> visible = jobs.Where(j => (Active == null || j.Mine) && Discovered(map, j)).OrderBy(j => global::Utils.DistanceXZ(j.Center, builder)).ToList();
             if (visible.Count > 0 && PortMap.Available) PortMap.OpenJobs(builder, visible);
             else player.Message(MessageHud.MessageType.Center, jobs.Count == 0 ? "I have no bridge work." :
                 !PortMap.Available ? "The map is disabled." : "Explore the river banks to find work.");
