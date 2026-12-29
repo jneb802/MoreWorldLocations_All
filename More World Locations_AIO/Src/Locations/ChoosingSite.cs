@@ -67,7 +67,15 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
         new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
     private static IEnumerator Generate(IEnumerator __result, ZoneSystem.ZoneLocation location) =>
+        location.m_prefabName == "MWL_WindowRing1" ? Finish(__result) :
         location.m_prefabName == Name ? Grid(__result, location, null) : __result;
+
+    // Retry shortfalls only after the final ordinary search.
+    private static IEnumerator Finish(IEnumerator original)
+    {
+        while (original.MoveNext()) yield return original.Current;
+        yield return LocationClearance.RetryShortfalls();
+    }
 
     private static IEnumerator Upgrade(IEnumerator __result, ZoneSystem.ZoneLocation location,
         System.Reflection.MethodBase __originalMethod, object[] __args)
