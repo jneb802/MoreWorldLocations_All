@@ -115,7 +115,7 @@ internal sealed class BridgeSign : MonoBehaviour
         failed = !test.Passed;
         if (test.Passed)
         {
-            BridgePanel.Passed(0);
+            BridgePanel.Passed(0, test.Message);
             return;
         }
         if (test.FailedRules == 0 || !board || BridgeMap.Active?.Id != id) return;

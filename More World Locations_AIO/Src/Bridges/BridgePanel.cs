@@ -155,7 +155,7 @@ internal sealed class BridgePanel
         result.ButtonAtBottom("Test again", () => { Close(); retry(); });
     }
 
-    internal static void Passed(int amount)
+    internal static void Passed(int amount, string reason = "")
     {
         Close();
         result = new BridgePanel(StoreGui.instance.m_rootPanel.transform.parent, "Test passed", 560, 334, Green);
@@ -166,7 +166,8 @@ internal sealed class BridgePanel
             Label(box, -31, 44, 250, 70, 58, "+" + amount).color = Yellow;
             Coin(box, 100, 44, 56);
         }
-        Label(box, 0, amount > 0 ? -27 : 10, 505, 50, 31, "The road is open again.");
+        if (amount == 0 && reason.Length > 0) Label(box, 0, 44, 505, 54, 27, reason).color = Gold;
+        Label(box, 0, -27, 505, 50, 31, "The road is open again.");
         result.ButtonAtBottom("Close", Close);
     }
 

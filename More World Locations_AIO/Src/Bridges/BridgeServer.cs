@@ -104,7 +104,8 @@ internal static class BridgeServer
                                 ledger.Complete(id, job.Pay, pieces.Select(p => p.GetLong(ZDOVars.s_creator)).ToList());
                                 ledger.Save(path);
                                 jobs.Remove(job);
-                                result.Message = "Test passed. The road is open again.";
+                                result.Message = ledger.Paid[id].Contains(player) ? "You already received pay for this bridge." :
+                                    ledger.Due[id].ContainsKey(player) ? "" : "You built too little of this bridge.";
                                 foreach (ZNetPeer peer in ZNet.instance.GetPeers().ToArray())
                                     if (peer.m_uid != sender && peer.IsReady()) Notify(peer.m_uid, "sync", jobs, result);
                                 if (Player.m_localPlayer && sender != ZNet.GetUID()) Notify(ZNet.GetUID(), "sync", jobs, result);
