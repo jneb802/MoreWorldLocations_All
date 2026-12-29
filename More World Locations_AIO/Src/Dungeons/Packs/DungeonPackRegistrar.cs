@@ -36,7 +36,7 @@ public static class DungeonPackRegistrar
         VerifyRegisteredPrefabs(pack);
     }
 
-    private static void RegisterKitClone(KitClone clone)
+    internal static void RegisterKitClone(KitClone clone)
     {
         if (string.IsNullOrEmpty(clone.Name) || string.IsNullOrEmpty(clone.VanillaSource))
         {
