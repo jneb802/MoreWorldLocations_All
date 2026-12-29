@@ -1023,3 +1023,18 @@ asset locations:
 - asset ID: b2de809cb2de809cb2de809cb2de809c
   bundle: mwl_widowtree1
   path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_WidowTree1.prefab
+- asset ID: 2ad928652ad928652ad928652ad92865
+  bundle: mwl_walkthebreach1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_WalkTheBreach1.prefab
+- asset ID: 28abded828abded828abded828abded8
+  bundle: mwl_shipthatstayed1
+  path in bundle: Assets/WarpProjects/More World Locations/DeepNorth/MWL_ShipThatStayed1.prefab
+- asset ID: 94981fa794981fa794981fa794981fa7
+  bundle: mwl_thebait1
+  path in bundle: Assets/WarpProjects/More World Locations/Swamp/MWL_TheBait1.prefab
+- asset ID: b9425a83b9425a83b9425a83b9425a83
+  bundle: mwl_onestoneleft1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_OneStoneLeft1.prefab
+- asset ID: 024c09e1024c09e1024c09e1024c09e1
+  bundle: mwl_missingtooth1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_MissingTooth1.prefab

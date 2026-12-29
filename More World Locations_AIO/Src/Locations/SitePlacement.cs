@@ -59,11 +59,45 @@ internal static class SitePlacement
             __result = NearChannel(__instance, p, ruins, null);
             return;
         }
+        if (name is "MWL_ShipThatStayed1" or "MWL_TheBait1" or "MWL_OneStoneLeft1" or "MWL_MissingTooth1")
+        {
+            __result = !FitsGround(name, p);
+            return;
+        }
         if (!UsesRule(name)) return;
         Coast? coast = Profile(name);
         __result = ((coast != null || IsPort(name)) && TooCloseToHarbour(__instance, p, coast == null)) ||
                    !FindHeading(name, p, out Quaternion heading) ||
                    (coast != null && !ChannelFree(__instance, p, heading, coast));
+    }
+
+    private static bool FitsGround(string name, Vector3 p)
+    {
+        WorldGenerator world = WorldGenerator.instance;
+        MWLLocation definition = LocationDB.GetLocation(name);
+        int radius = Mathf.CeilToInt(definition.Config.ExteriorRadius);
+        float height = world.GetHeight(p.x, p.z, out _);
+        bool pool = name == "MWL_TheBait1";
+        for (int x = -radius; x <= radius; x += 3)
+        for (int z = -radius; z <= radius; z += 3)
+        {
+            if (x*x + z*z > radius*radius) continue;
+            if (world.GetBiome(p.x+x, p.z+z) != definition.Config.Biome) return false;
+            float y = world.GetHeight(p.x+x, p.z+z, out _);
+            if (pool)
+            {
+                if (Mathf.Abs(y - 30) > 3.5f) return false;
+            }
+            else if (y < 30.5f || Mathf.Abs(y - height) > (name == "MWL_OneStoneLeft1" ? 12 : 6))
+                return false;
+        }
+        if (name != "MWL_ShipThatStayed1") return true;
+        // Leave a dry approach south of the open gunwale and sea beyond the mast.
+        for (int z = -16; z <= -4; z += 4)
+            if (world.GetHeight(p.x, p.z+z, out _) < 30.5f) return false;
+        for (int z = 24; z <= 96; z += 8)
+            if (world.GetHeight(p.x, p.z+z, out _) < 30) return true;
+        return false;
     }
 
     // A shared group would also apply the larger same-type distances.
@@ -205,7 +239,13 @@ internal static class SitePlacement
     private static void OrientSite(ZoneSystem.ZoneLocation location, Vector3 pos,
         ZoneSystem.SpawnMode mode, ref Quaternion rot)
     {
-        if (mode != ZoneSystem.SpawnMode.Client && UsesRule(location.m_prefabName) &&
+        if (mode == ZoneSystem.SpawnMode.Client) return;
+        if (location.m_prefabName == ChoosingSite.Breach)
+        {
+            if (ChoosingSite.BreachHeading(pos, out Quaternion shore)) rot = shore;
+            return;
+        }
+        if (UsesRule(location.m_prefabName) &&
             FindHeading(location.m_prefabName, pos, out Quaternion heading))
             rot = heading;
     }

@@ -308,6 +308,11 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Swamp =
     {
+        new() { Name = "MWL_TheBait1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TheBait1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 16, ClearArea = true, BiomeArea = Heightmap.BiomeArea.Median,
+                MinAltitude = -1, MaxAltitude = 2, MaxTerrainDelta = 6, SnapToWater = true, MinDistanceFromSimilar = 512 } },
+
         new() { Name = "MWL_ScrapRuin1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_ScrapRuin1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 27, InteriorRadius = 23, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 0.5f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
@@ -447,6 +452,11 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Mountains =
     {
+        new() { Name = "MWL_OneStoneLeft1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_OneStoneLeft1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 32, ClearArea = true, BiomeArea = Heightmap.BiomeArea.Median,
+                MinAltitude = 50, MaxTerrainDelta = 18, MinDistanceFromSimilar = 512 } },
+
         new() { Name = "MWL_SilverFork1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_SilverFork1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 14, InteriorRadius = 23, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 80f, MinDistance = LocationRings.Ring2.MinDistance } },
@@ -531,6 +541,11 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Plains =
     {
+        new() { Name = "MWL_MissingTooth1", AssetPath = "Assets/WarpProjects/More World Locations/Plains/MWL_MissingTooth1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 21, ClearArea = true, BiomeArea = Heightmap.BiomeArea.Median,
+                MinAltitude = 6, MaxTerrainDelta = 10, MinDistanceFromSimilar = 512 } },
+
         new() { Name = "MWL_TakenBarn1", AssetPath = "Assets/WarpProjects/More World Locations/Plains/MWL_TakenBarn1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Group = "PlainsCamp", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
@@ -727,6 +742,11 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Ashlands =
     {
+        new() { Name = "MWL_WalkTheBreach1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_WalkTheBreach1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 39, ClearArea = true,
+                MinAltitude = 3, MaxTerrainDelta = 20, Group = ChoosingSite.Breach, MinDistanceFromSimilar = ChoosingSite.IslandSpacing } },
+
         new() { Name = "MWL_SunkenTower1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_SunkenTower1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, BiomeArea = Heightmap.BiomeArea.Median, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "Ashlands_Tower", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = -3f, MaxAltitude = 1f, InForest = false } },
 
@@ -774,6 +794,11 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] DeepNorth =
     {
+        new() { Name = "MWL_ShipThatStayed1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_ShipThatStayed1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 18, ClearArea = true, BiomeArea = Heightmap.BiomeArea.Median,
+                MinAltitude = 1, MaxAltitude = 15, MaxTerrainDelta = 9, MinDistanceFromSimilar = 512 } },
+
         new() { Name = "MWL_SailShelter1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_SailShelter1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, RandomRotation = false, SlopeRotation = false,
                 ExteriorRadius = 18, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 3f,

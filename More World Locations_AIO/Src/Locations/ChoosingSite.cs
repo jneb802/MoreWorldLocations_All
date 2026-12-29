@@ -12,11 +12,12 @@ internal static class ChoosingSite
     internal const string Name = "MWL_LastChoosing1";
     internal const string Standard = "MWL_LastStandard1";
     internal const string Talon = "MWL_SunderedTalon1";
+    internal const string Breach = "MWL_WalkTheBreach1";
     internal const string Widow = "MWL_WidowTree1";
     internal const int IslandSpacing = 512;
     private static bool choosing;
 
-    private static bool UsesLavaGrid(string name) => name is Name or Standard or Talon or Widow;
+    private static bool UsesLavaGrid(string name) => name is Name or Standard or Talon or Widow or Breach;
 
     internal static void Register()
     {
@@ -43,8 +44,8 @@ internal static class ChoosingSite
     private static void PlaceLast(ZoneSystem __instance)
     {
         List<ZoneSystem.ZoneLocation> locations = __instance.m_locations;
-        // Reserve the original encounter before the three new sites compete for its lava fields.
-        foreach (string name in new[] { Name, Widow, Talon, Standard })
+        // Reserve the original encounter before the other sites compete for its lava fields.
+        foreach (string name in new[] { Name, Widow, Talon, Standard, Breach })
         {
             int index = locations.FindIndex(l => l.m_prefabName == name);
             if (index < 0) continue;
@@ -98,7 +99,7 @@ internal static class ChoosingSite
     }
 
     private static float Clearance(ZoneSystem.LocationInstance site, string name) =>
-        (name is Talon or Widow) && (site.m_location.m_prefabName is Talon or Widow) ? IslandSpacing :
+        (name is Talon or Widow or Breach) && (site.m_location.m_prefabName is Talon or Widow or Breach) ? IslandSpacing :
         UsesLavaGrid(site.m_location.m_prefabName) ? 150 : 40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
 
     private static bool Clear(IEnumerable<ZoneSystem.LocationInstance> sites, Vector3 p, string name)
@@ -214,7 +215,7 @@ internal static class ChoosingSite
         dry = 0;
         WorldGenerator world = WorldGenerator.instance;
         if (world.GetHeight(p.x, p.z, out Color center) <= 33 || center.a <= .8f) return false;
-        // Fixed orientation. Sample the open bowl and its southern outlet before either density pass.
+        // The Talon has a fixed direction. The breach can face any cardinal shore.
         if (name == Talon)
         {
             for (int z = -24; z <= 4; z += 4)
@@ -262,11 +263,32 @@ internal static class ChoosingSite
         double roughness = limit > 25 ? 1.65 : 1.25;
         if (tilt > grade * grade * xx || squares - sum*sum/81 - tilt > 81 * roughness * roughness)
             return false;
-        return name is not (Talon or Widow) || HasShore(world, p);
+        if (name == Breach) return BreachHeading(p, out _);
+        return name is not (Talon or Widow) || HasShore(world, p, Quaternion.identity);
     }
 
-    // The two prefabs clear a path to the south-west. Test the natural ground at its outer end.
-    private static bool HasShore(WorldGenerator world, Vector3 p)
+    internal static bool BreachHeading(Vector3 p, out Quaternion heading)
+    {
+        WorldGenerator world = WorldGenerator.instance;
+        for (int yaw = 0; yaw < 360; yaw += 90)
+        {
+            heading = Quaternion.Euler(0, yaw, 0);
+            if (!HasShore(world, p, heading)) continue;
+            bool wet = true;
+            for (int z = -12; z <= 8 && wet; z += 4)
+            for (int x = -4; x <= 4 && wet; x += 4)
+            {
+                Vector3 q = p + heading * new Vector3(x, 0, z);
+                wet = world.GetHeight(q.x, q.z, out Color mask) > 30 && mask.a > .65f;
+            }
+            if (wet) return true;
+        }
+        heading = Quaternion.identity;
+        return false;
+    }
+
+    // These prefabs clear a path to the south-west. Test the natural ground at its outer end.
+    private static bool HasShore(WorldGenerator world, Vector3 p, Quaternion heading)
     {
         float center = world.GetHeight(p.x, p.z, out _);
         for (int x = -13; x <= -11; x++)
@@ -274,7 +296,8 @@ internal static class ChoosingSite
             float previous = center + .18f;
             for (int z = -34; z >= -44; z--)
             {
-                float h = world.GetHeight(p.x + x, p.z + z, out Color mask);
+                Vector3 q = p + heading * new Vector3(x, 0, z);
+                float h = world.GetHeight(q.x, q.z, out Color mask);
                 if (h <= 30 || (z >= -37 && Mathf.Abs(h - center) >= 1.5f)) return false;
                 if (z <= -35 && mask.a > .5f) return false;
                 // The last round patch levels the path at +0.18 m through Z -33.

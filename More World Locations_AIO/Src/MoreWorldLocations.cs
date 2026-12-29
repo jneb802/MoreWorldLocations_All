@@ -147,6 +147,7 @@ namespace More_World_Locations_AIO
             LocationCustomPrefabs.AddPortRunestonePrefabs();
             LocationCustomPrefabs.AddStagSpringRunestonePrefab();
             LocationCustomPrefabs.AddInteriorCopies();
+            JanuaryLocations.Register();
             PortPrefabs.AddPortPrefabs();
 
             if (BepinexConfigs.EnableTraders.Value == PortInit.Toggle.On ||

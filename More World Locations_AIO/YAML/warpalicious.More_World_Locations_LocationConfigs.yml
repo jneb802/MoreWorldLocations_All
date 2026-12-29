@@ -91,6 +91,7 @@ BlackForest:
   MWL_WoodTower3: 10
 
 Swamp:
+  MWL_TheBait1: 5
   MWL_IronmouthCrypt1: 5
   MWL_WraithCrossing1: 5
   MWL_ScrapRuin1: 5
@@ -135,6 +136,7 @@ Swamp:
   MWL_TreeTowers1: 20
 
 Mountains:
+  MWL_OneStoneLeft1: 5
   MWL_SilverFork1: 5
   MWL_MountainsAedicule1: 15
   MWL_MountainCultShrine1: 15
@@ -162,6 +164,7 @@ Mountains:
   MWL_WoodHouse1: 5
 
 Plains:
+  MWL_MissingTooth1: 5
   MWL_TakenBarn1: 5
   MWL_FulingWalkways1: 15
   MWL_FulingStoneHouse1: 15
@@ -221,6 +224,7 @@ Mistlands:
   MWL_SecretRoom1: 15
 
 Ashlands:
+  MWL_WalkTheBreach1: 2
   MWL_SunkenTower1: 5
   MWL_CharredTower1: 5
   MWL_VinefallLanding1: 3
@@ -239,6 +243,7 @@ Ashlands:
   MWL_AshlandsFort3: 5
 
 DeepNorth:
+  MWL_ShipThatStayed1: 5
   MWL_SailShelter1: 5
 
 Ports:

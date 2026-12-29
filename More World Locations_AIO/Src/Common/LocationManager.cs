@@ -226,7 +226,8 @@ public class LocationManager
         SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
 
         AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softReferencePrefab, null,
-            locationConfig.Group == "MWL_Ports" ? PortPrefabs.AddBountyAnchor : null);
+            locationConfig.Group == "MWL_Ports" ? PortPrefabs.AddBountyAnchor :
+            JanuaryLocations.OnResolved(locationName, locationConfig.Biome));
 
         CustomLocation customLocation = new
             CustomLocation(
