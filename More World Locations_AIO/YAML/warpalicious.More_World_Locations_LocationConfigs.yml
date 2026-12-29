@@ -43,6 +43,8 @@ Meadows:
 BlackForest:
   MWL_CoreChamber1: 5
   MWL_TinGrotto1: 5
+  MWL_StiltHouseRuins1: 5
+  MWL_BeamHouseRuin1: 5
   MWL_CopperCave1: 5
   MWL_TrailShelter4: 25
   MWL_TimberHouseRuins2: 12
@@ -135,6 +137,9 @@ Swamp:
   MWL_TreeTowers1: 20
 
 Mountains:
+  MWL_TallTavernRuin1: 5
+  MWL_BrokenKeep1: 5
+  MWL_CastleCornerKeep1: 5
   MWL_SilverFork1: 5
   MWL_MountainsAedicule1: 15
   MWL_MountainCultShrine1: 15
@@ -208,6 +213,9 @@ Mistlands:
   MWL_MistFort2: 20
   MWL_HighWatch1: 5
   MWL_LampRoad1: 5
+  MWL_ChainedGate1: 5
+  MWL_WeighHouse1: 5
+  MWL_RibHall1: 5
   MWL_RustPit1: 5
   MWL_SapCleft1: 5
   MWL_MistHut1: 25
@@ -230,6 +238,7 @@ Ashlands:
   MWL_SunderedTalon1: 2
   MWL_WidowTree1: 2
   MWL_LastStandard1: 3
+  MWL_WindowRing1: 5
   MWL_CharredCloister1: 5
   MWL_AshWallPost1: 5
   MWL_AshlandsFort4: 5

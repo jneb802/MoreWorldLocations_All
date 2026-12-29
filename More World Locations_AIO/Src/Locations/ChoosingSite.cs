@@ -73,7 +73,15 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
         new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
     private static IEnumerator Generate(IEnumerator __result, ZoneSystem.ZoneLocation location) =>
+        location.m_prefabName == "MWL_WindowRing1" ? Finish(__result) :
         UsesLavaGrid(location.m_prefabName) ? Grid(__result, location, null) : __result;
+
+    // Retry shortfalls only after the final ordinary search.
+    private static IEnumerator Finish(IEnumerator original)
+    {
+        while (original.MoveNext()) yield return original.Current;
+        yield return LocationClearance.RetryShortfalls();
+    }
 
     private static IEnumerator Upgrade(IEnumerator __result, ZoneSystem.ZoneLocation location,
         System.Reflection.MethodBase __originalMethod, object[] __args)
@@ -208,6 +216,40 @@ internal static class ChoosingSite
         if (__result || !UsesLavaGrid(group)) return;
         __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p, group, 16, out _) ||
             !Clear(__instance.GetLocationList(), p, group);
+    }
+
+    // Keep the shared fort spacing. Only the Window Ring needs a dry approach.
+    [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
+    private static void CheckRing(ZoneSystem __instance, SoftReferenceableAssets.AssetID assetID,
+        string group, Vector3 p, bool maxGroup, ref bool __result)
+    {
+        if (__result || maxGroup || group != "Ashlands_Fort") return;
+        ZoneSystem.ZoneLocation ring = __instance.GetLocation("MWL_WindowRing1".GetStableHashCode());
+        if (ring == null || !ring.m_prefab.m_assetID.Equals(assetID)) return;
+
+        // The Ring runs late, so check the footprints of previously placed sites.
+        Vector2s zone = ZoneSystem.GetZone(p);
+        for (int x = zone.x - 2; x <= zone.x + 2; x++)
+        for (int z = zone.y - 2; z <= zone.y + 2; z++)
+        {
+            if (__instance.m_locationInstances.TryGetValue(new Vector2s(x, z), out ZoneSystem.LocationInstance site)
+                && global::Utils.DistanceXZ(site.m_position, p) < 24 + site.m_location.m_exteriorRadius)
+            {
+                __result = true;
+                return;
+            }
+        }
+
+        // Cover the 24 m radius and the south approach with a one metre margin.
+        for (int z = -25; z <= 25; z++)
+        for (int x = -25; x <= 25; x++)
+        {
+            if (x*x + z*z > 625 && !(z < 0 && Mathf.Abs(x) <= 4)) continue;
+            WorldGenerator.instance.GetHeight(p.x + x, p.z + z, out Color mask);
+            if (mask.a <= .5f) continue;
+            __result = true;
+            return;
+        }
     }
 
     // Fit a plane to the same 81 samples as the lava survey. Limit both
