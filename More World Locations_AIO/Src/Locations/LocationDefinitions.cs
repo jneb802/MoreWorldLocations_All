@@ -677,6 +677,11 @@ public static class LocationDefinitions
                 ExteriorRadius = 22, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
                 MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
 
+        new() { Name = "MWL_RibHall1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_RibHall1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 24, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 6f,
+                MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
+
         new() { Name = "MWL_RustPit1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_RustPit1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
                 ExteriorRadius = 22, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
