@@ -43,11 +43,15 @@ internal static class ChoosingSite
     private static void PlaceLast(ZoneSystem __instance)
     {
         List<ZoneSystem.ZoneLocation> locations = __instance.m_locations;
-        int index = locations.FindIndex(l => l.m_prefabName == Name);
-        if (index < 0) return;
-        ZoneSystem.ZoneLocation ridge = locations[index];
-        locations.RemoveAt(index);
-        locations.Add(ridge);
+        // Reserve the original encounter before the three new sites compete for its lava fields.
+        foreach (string name in new[] { Name, Widow, Talon, Standard })
+        {
+            int index = locations.FindIndex(l => l.m_prefabName == name);
+            if (index < 0) continue;
+            ZoneSystem.ZoneLocation ridge = locations[index];
+            locations.RemoveAt(index);
+            locations.Add(ridge);
+        }
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "RegisterLocation")]
@@ -151,7 +155,7 @@ internal static class ChoosingSite
             {
                 Vector3 p = center + new Vector3(i, 0, j);
                 if (p.magnitude > 10000 || !Clear(nearby, p, name) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
-                    !Suitable(p, name, 25, out int dry)) continue;
+                    !Suitable(p, name, name == Name ? 25 : 40, out int dry)) continue;
                 p.y = world.GetHeight(p.x, p.z, out _);
                 Random.State state = Random.state;
                 try
@@ -238,7 +242,7 @@ internal static class ChoosingSite
             dz += z*h;
             xx += x*x;
         }
-        // Require at least seven wet samples on each of the four island edges.
+        // Keep a wet majority on every side even in the extended search.
         if (name == Widow)
         {
             for (int edge = 0; edge < 4; edge++)
@@ -250,10 +254,38 @@ internal static class ChoosingSite
                     world.GetHeight(p.x + (edge < 2 ? offset : i), p.z + (edge < 2 ? i : offset), out Color lava);
                     if (lava.a > .5f) wet++;
                 }
-                if (wet < 7) return false;
+                if (wet < (limit > 25 ? 5 : 7)) return false;
             }
         }
         double tilt = (dx*dx + dz*dz) / xx;
-        return tilt <= .01 * xx && squares - sum*sum/81 - tilt <= 81*1.25*1.25;
+        double grade = limit > 25 ? .15 : .10;
+        double roughness = limit > 25 ? 1.65 : 1.25;
+        if (tilt > grade * grade * xx || squares - sum*sum/81 - tilt > 81 * roughness * roughness)
+            return false;
+        return name is not (Talon or Widow) || HasShore(world, p);
+    }
+
+    // The two prefabs clear a path to the south-west. Test the natural ground at its outer end.
+    private static bool HasShore(WorldGenerator world, Vector3 p)
+    {
+        float center = world.GetHeight(p.x, p.z, out _);
+        for (int x = -13; x <= -11; x++)
+        {
+            float previous = center + .18f;
+            for (int z = -34; z >= -44; z--)
+            {
+                float h = world.GetHeight(p.x + x, p.z + z, out Color mask);
+                if (h <= 30 || (z >= -37 && Mathf.Abs(h - center) >= 1.5f)) return false;
+                if (z <= -35 && mask.a > .5f) return false;
+                // The last round patch levels the path at +0.18 m through Z -33.
+                // Its 4.2 m smoothing radius blends the last steps into the shore.
+                int distanceSquared = (x + 12) * (x + 12) + (z + 32) * (z + 32);
+                h = distanceSquared <= 4 ? center + .18f :
+                    Mathf.Lerp(center + .18f, h, distanceSquared / (4.2f * 4.2f));
+                if (Mathf.Abs(h - previous) > .45f) return false;
+                previous = h;
+            }
+        }
+        return true;
     }
 }
