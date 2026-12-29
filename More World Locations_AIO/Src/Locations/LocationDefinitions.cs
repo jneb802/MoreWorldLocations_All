@@ -465,7 +465,7 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_CastleCornerKeep1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_CastleCornerKeep1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 23, ClearArea = true,
-                MinDistanceFromSimilar = 512, MaxTerrainDelta = 2f, MinAltitude = 80f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
+                MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 80f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
 
         new() { Name = "MWL_SilverFork1", AssetPath = "Assets/WarpProjects/More World Locations/Mountain/MWL_SilverFork1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mountain, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 14, InteriorRadius = 23, ClearArea = true,
