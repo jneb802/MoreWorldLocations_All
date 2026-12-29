@@ -1005,3 +1005,15 @@ asset locations:
 - asset ID: 42d6302c42d6302c42d6302c42d6302c
   bundle: mwl_skulldig1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_SkullDig1.prefab
+- asset ID: 73daffe773daffe773daffe773daffe7
+  bundle: mwl_lamproad1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_LampRoad1.prefab
+- asset ID: 8569b0038569b0038569b0038569b003
+  bundle: mwl_takenbarn1
+  path in bundle: Assets/WarpProjects/More World Locations/Plains/MWL_TakenBarn1.prefab
+- asset ID: 2c5469072c5469072c5469072c546907
+  bundle: mwl_laststandard1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_LastStandard1.prefab
+- asset ID: 5866e9b55866e9b55866e9b55866e9b5
+  bundle: mwl_sailshelter1
+  path in bundle: Assets/WarpProjects/More World Locations/DeepNorth/MWL_SailShelter1.prefab

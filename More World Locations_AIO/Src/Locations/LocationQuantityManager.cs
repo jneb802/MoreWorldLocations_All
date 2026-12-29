@@ -27,7 +27,7 @@ public static class LocationQuantityManager
     private static readonly string[] BiomeOrder =
     {
         "Meadows", "BlackForest", "Swamp", "Mountains", "Plains",
-        "Mistlands", "Ashlands", "Ports", "Traders", "Trainers"
+        "Mistlands", "Ashlands", "DeepNorth", "Ports", "Traders", "Trainers"
     };
 
     // Exact BepInEx section names from the old GenerateConfigs() method.

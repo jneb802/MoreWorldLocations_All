@@ -10,7 +10,10 @@ namespace More_World_Locations_AIO;
 internal static class ChoosingSite
 {
     internal const string Name = "MWL_LastChoosing1";
+    internal const string Standard = "MWL_LastStandard1";
     private static bool choosing;
+
+    private static bool UsesLavaGrid(string name) => name is Name or Standard;
 
     internal static void Register()
     {
@@ -60,12 +63,12 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
         new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
     private static IEnumerator Generate(IEnumerator __result, ZoneSystem.ZoneLocation location) =>
-        location.m_prefabName == Name ? Grid(__result, location, null) : __result;
+        UsesLavaGrid(location.m_prefabName) ? Grid(__result, location, null) : __result;
 
     private static IEnumerator Upgrade(IEnumerator __result, ZoneSystem.ZoneLocation location,
         System.Reflection.MethodBase __originalMethod, object[] __args)
     {
-        if (location.m_prefabName != Name) return __result;
+        if (!UsesLavaGrid(location.m_prefabName)) return __result;
         // Newer versions pass the filtered zones directly. Older ones store them on the distributor.
         foreach (object arg in __args)
             if (arg is HashSet<Vector2s> allowed) return Grid(__result, location, allowed);
@@ -88,7 +91,7 @@ internal static class ChoosingSite
     }
 
     private static float Clearance(ZoneSystem.LocationInstance site) =>
-        site.m_location.m_prefabName == Name ? 150 : 40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
+        UsesLavaGrid(site.m_location.m_prefabName) ? 150 : 40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
 
     private static bool Clear(IEnumerable<ZoneSystem.LocationInstance> sites, Vector3 p)
     {
@@ -143,7 +146,7 @@ internal static class ChoosingSite
             {
                 Vector3 p = center + new Vector3(i, 0, j);
                 if (p.magnitude > 10000 || !Clear(nearby, p) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
-                    !Suitable(p, 25, out int dry)) continue;
+                    !Suitable(p, location.m_prefabName, 25, out int dry)) continue;
                 p.y = world.GetHeight(p.x, p.z, out _);
                 Random.State state = Random.state;
                 try
@@ -177,7 +180,7 @@ internal static class ChoosingSite
                 if (++count >= target) yield break;
             }
         }
-        if (count < 2) Debug.LogWarning($"The Last Choosing placed {count} of {target} sites after searching unused zones.");
+        if (count < 2) Debug.LogWarning($"{location.m_prefabName} placed {count} of {target} sites after searching unused zones.");
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GetRandomPointInZone")]
@@ -190,14 +193,14 @@ internal static class ChoosingSite
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "HaveLocationInRange")]
     private static void Check(ZoneSystem __instance, string group, Vector3 p, ref bool __result)
     {
-        if (__result || group != Name) return;
-        __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p, 16, out _) ||
+        if (__result || !UsesLavaGrid(group)) return;
+        __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p, group, 16, out _) ||
             !Clear(__instance.GetLocationList(), p);
     }
 
     // Fit a plane to the same 81 samples as the lava survey. Limit both
     // overall grade and local variation about the plane.
-    private static bool Suitable(Vector3 p, int limit, out int dry)
+    private static bool Suitable(Vector3 p, string name, int limit, out int dry)
     {
         dry = 0;
         WorldGenerator world = WorldGenerator.instance;
@@ -208,7 +211,12 @@ internal static class ChoosingSite
         {
             float h = world.GetHeight(p.x+x, p.z+z, out Color mask);
             if (h <= 30 || world.GetBiome(p.x+x, p.z+z) != Heightmap.Biome.AshLands) return false;
-            if (mask.a <= .5f && ++dry > limit) return false;
+            if (mask.a <= .5f)
+            {
+                // The fallen column faces east. Keep the ground below it in lava even on the extended search.
+                if (name == Standard && x >= 24 && Mathf.Abs(z) <= 8) return false;
+                if (++dry > limit) return false;
+            }
             sum += h;
             squares += h*h;
             dx += x*h;

@@ -531,6 +531,9 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Plains =
     {
+        new() { Name = "MWL_TakenBarn1", AssetPath = "Assets/WarpProjects/More World Locations/Plains/MWL_TakenBarn1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Group = "PlainsCamp", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_FulingWalkways1", AssetPath = "Assets/WarpProjects/More World Locations/Plains/MWL_FulingWalkways1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Group = "PlainsCamp", Priotized = true, RandomRotation = false, ExteriorRadius = 22, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
@@ -647,6 +650,11 @@ public static class LocationDefinitions
         new() { Name = "MWL_MistTower2", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistTower2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 15, ClearArea = true, RandomRotation = false, Group = "Mist3", MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 15f, MinAltitude = -2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Everything } },
 
+        new() { Name = "MWL_LampRoad1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_LampRoad1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
+                MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
+
         new() { Name = "MWL_RustPit1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_RustPit1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
                 ExteriorRadius = 22, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
@@ -728,6 +736,10 @@ public static class LocationDefinitions
         new() { Name = "MWL_AshlandsShrine1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsShrine1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
+        new() { Name = "MWL_LastStandard1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_LastStandard1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Standard,
+                ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = 150 } },
+
         new() { Name = "MWL_CharredCloister1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_CharredCloister1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 22, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
@@ -748,6 +760,16 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_AshWallPost1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshWallPost1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
+    };
+
+    // ── Deep North ───────────────────────────────────────────────────────
+
+    public static readonly MWLLocation[] DeepNorth =
+    {
+        new() { Name = "MWL_SailShelter1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_SailShelter1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 18, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 4f, MinAltitude = 3f,
+                BiomeArea = Heightmap.BiomeArea.Median } },
     };
 
     // ── Ports ────────────────────────────────────────────────────────────

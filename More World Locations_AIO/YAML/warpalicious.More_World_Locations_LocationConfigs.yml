@@ -162,6 +162,7 @@ Mountains:
   MWL_WoodHouse1: 5
 
 Plains:
+  MWL_TakenBarn1: 5
   MWL_FulingWalkways1: 15
   MWL_FulingStoneHouse1: 15
   MWL_FulingStoneHouse2: 15
@@ -206,6 +207,7 @@ Mistlands:
   MWL_MarbleJail1: 10
   MWL_MistFort2: 20
   MWL_HighWatch1: 5
+  MWL_LampRoad1: 5
   MWL_RustPit1: 5
   MWL_SapCleft1: 5
   MWL_MistHut1: 25
@@ -225,6 +227,7 @@ Ashlands:
   MWL_CinderCut1: 3
   MWL_TwinWardens1: 3
   MWL_AshlandsShrine1: 5
+  MWL_LastStandard1: 3
   MWL_CharredCloister1: 5
   MWL_AshWallPost1: 5
   MWL_AshlandsFort4: 5
@@ -232,6 +235,9 @@ Ashlands:
   MWL_AshlandsFort1: 5
   MWL_AshlandsFort2: 5
   MWL_AshlandsFort3: 5
+
+DeepNorth:
+  MWL_SailShelter1: 5
 
 Ports:
   MWL_Port1: 8
