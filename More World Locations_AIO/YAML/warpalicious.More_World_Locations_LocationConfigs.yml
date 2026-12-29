@@ -211,6 +211,8 @@ Mistlands:
   MWL_MarbleJail1: 10
   MWL_MistFort2: 20
   MWL_HighWatch1: 5
+  MWL_ChainedGate1: 5
+  MWL_WeighHouse1: 5
   MWL_RustPit1: 5
   MWL_SapCleft1: 5
   MWL_MistHut1: 25
@@ -230,6 +232,7 @@ Ashlands:
   MWL_CinderCut1: 3
   MWL_TwinWardens1: 3
   MWL_AshlandsShrine1: 5
+  MWL_WindowRing1: 5
   MWL_CharredCloister1: 5
   MWL_AshWallPost1: 5
   MWL_AshlandsFort4: 5

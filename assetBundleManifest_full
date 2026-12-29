@@ -1020,3 +1020,12 @@ asset locations:
 - asset ID: e6f5c957e6f5c957e6f5c957e6f5c957
   bundle: mwl_castlecornerkeep1
   path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_CastleCornerKeep1.prefab
+- asset ID: 8350679c8350679c8350679c8350679c
+  bundle: mwl_chainedgate1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_ChainedGate1.prefab
+- asset ID: 74793fff74793fff74793fff74793fff
+  bundle: mwl_weighhouse1
+  path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_WeighHouse1.prefab
+- asset ID: dc47584edc47584edc47584edc47584e
+  bundle: mwl_windowring1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_WindowRing1.prefab
