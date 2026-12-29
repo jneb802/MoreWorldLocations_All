@@ -1005,3 +1005,18 @@ asset locations:
 - asset ID: 42d6302c42d6302c42d6302c42d6302c
   bundle: mwl_skulldig1
   path in bundle: Assets/WarpProjects/More World Locations/Mistlands/MWL_SkullDig1.prefab
+- asset ID: d32a18afd32a18afd32a18afd32a18af
+  bundle: mwl_stilthouseruins1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_StiltHouseRuins1.prefab
+- asset ID: e045908de045908de045908de045908d
+  bundle: mwl_beamhouseruin1
+  path in bundle: Assets/WarpProjects/More World Locations/Blackforest/MWL_BeamHouseRuin1.prefab
+- asset ID: 3808363c3808363c3808363c3808363c
+  bundle: mwl_talltavernruin1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_TallTavernRuin1.prefab
+- asset ID: 83db485383db485383db485383db4853
+  bundle: mwl_brokenkeep1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_BrokenKeep1.prefab
+- asset ID: e6f5c957e6f5c957e6f5c957e6f5c957
+  bundle: mwl_castlecornerkeep1
+  path in bundle: Assets/WarpProjects/More World Locations/Mountain/MWL_CastleCornerKeep1.prefab
