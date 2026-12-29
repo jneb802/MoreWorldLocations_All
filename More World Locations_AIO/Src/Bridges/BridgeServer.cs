@@ -81,7 +81,7 @@ internal static class BridgeServer
                 {
                     ledger.Active[player] = id;
                     ledger.Save(path);
-                    result.Message = "Job taken. Follow the bridge mark. Use the bank sign to check your work.";
+                    result.Message = "Follow the bridge mark.\nPut away your hammer and use the bank sign to test.";
                 }
                 else if (job != null && ledger.Assigned(player, id))
                 {
