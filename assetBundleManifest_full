@@ -1017,3 +1017,9 @@ asset locations:
 - asset ID: 5866e9b55866e9b55866e9b55866e9b5
   bundle: mwl_sailshelter1
   path in bundle: Assets/WarpProjects/More World Locations/DeepNorth/MWL_SailShelter1.prefab
+- asset ID: 6680b7ea6680b7ea6680b7ea6680b7ea
+  bundle: mwl_sunderedtalon1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_SunderedTalon1.prefab
+- asset ID: b2de809cb2de809cb2de809cb2de809c
+  bundle: mwl_widowtree1
+  path in bundle: Assets/WarpProjects/More World Locations/Ashlands/MWL_WidowTree1.prefab

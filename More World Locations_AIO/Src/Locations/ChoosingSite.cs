@@ -11,9 +11,12 @@ internal static class ChoosingSite
 {
     internal const string Name = "MWL_LastChoosing1";
     internal const string Standard = "MWL_LastStandard1";
+    internal const string Talon = "MWL_SunderedTalon1";
+    internal const string Widow = "MWL_WidowTree1";
+    internal const int IslandSpacing = 512;
     private static bool choosing;
 
-    private static bool UsesLavaGrid(string name) => name is Name or Standard;
+    private static bool UsesLavaGrid(string name) => name is Name or Standard or Talon or Widow;
 
     internal static void Register()
     {
@@ -90,13 +93,14 @@ internal static class ChoosingSite
         while (search.MoveNext()) yield return search.Current;
     }
 
-    private static float Clearance(ZoneSystem.LocationInstance site) =>
+    private static float Clearance(ZoneSystem.LocationInstance site, string name) =>
+        (name is Talon or Widow) && (site.m_location.m_prefabName is Talon or Widow) ? IslandSpacing :
         UsesLavaGrid(site.m_location.m_prefabName) ? 150 : 40 + Mathf.Max(20, site.m_location.m_exteriorRadius);
 
-    private static bool Clear(IEnumerable<ZoneSystem.LocationInstance> sites, Vector3 p)
+    private static bool Clear(IEnumerable<ZoneSystem.LocationInstance> sites, Vector3 p, string name)
     {
         foreach (ZoneSystem.LocationInstance site in sites)
-            if (global::Utils.DistanceXZ(site.m_position, p) < Clearance(site)) return false;
+            if (global::Utils.DistanceXZ(site.m_position, p) < Clearance(site, name)) return false;
         return true;
     }
 
@@ -104,6 +108,7 @@ internal static class ChoosingSite
     private static IEnumerator Fill(ZoneSystem.ZoneLocation location, HashSet<Vector2s>? allowed)
     {
         ZoneSystem zones = ZoneSystem.instance;
+        string name = location.m_prefabName;
         int count = zones.CountNrOfLocation(location);
         int target = Mathf.Min(3, location.m_quantity);
         if (count >= 2 || count >= target) yield break;
@@ -111,7 +116,7 @@ internal static class ChoosingSite
         WorldGenerator world = WorldGenerator.instance;
         float reach = 0;
         foreach (ZoneSystem.LocationInstance site in zones.GetLocationList())
-            reach = Mathf.Max(reach, Clearance(site));
+            reach = Mathf.Max(reach, Clearance(site, name));
         // Each point and its neighbour can be up to half a zone from their zone centers.
         int range = Mathf.CeilToInt(reach / 64);
         List<ZoneSystem.LocationInstance> nearby = new();
@@ -138,15 +143,15 @@ internal static class ChoosingSite
             for (int u = x - range; u <= x + range; u++)
             for (int v = z - range; v <= z + range; v++)
                 if (zones.m_locationInstances.TryGetValue(new Vector2s(u, v), out ZoneSystem.LocationInstance site) &&
-                    global::Utils.DistanceXZ(center, site.m_position) < 40 + Clearance(site))
+                    global::Utils.DistanceXZ(center, site.m_position) < 40 + Clearance(site, name))
                     nearby.Add(site);
 
             for (int i = -28; i <= 28; i += 4)
             for (int j = -28; j <= 28; j += 4)
             {
                 Vector3 p = center + new Vector3(i, 0, j);
-                if (p.magnitude > 10000 || !Clear(nearby, p) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
-                    !Suitable(p, location.m_prefabName, 25, out int dry)) continue;
+                if (p.magnitude > 10000 || !Clear(nearby, p, name) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
+                    !Suitable(p, name, 25, out int dry)) continue;
                 p.y = world.GetHeight(p.x, p.z, out _);
                 Random.State state = Random.state;
                 try
@@ -175,12 +180,12 @@ internal static class ChoosingSite
             {
                 Vector2s id = ZoneSystem.GetZone(p);
                 if (zones.m_locationInstances.ContainsKey(id) || zones.IsZoneGenerated(id) ||
-                    !Clear(zones.GetLocationList(), p)) continue;
+                    !Clear(zones.GetLocationList(), p, name)) continue;
                 zones.RegisterLocation(location, p, false);
                 if (++count >= target) yield break;
             }
         }
-        if (count < 2) Debug.LogWarning($"{location.m_prefabName} placed {count} of {target} sites after searching unused zones.");
+        if (count < Mathf.Min(2, target)) Debug.LogWarning($"{location.m_prefabName} placed {count} of {target} sites after searching unused zones.");
     }
 
     [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GetRandomPointInZone")]
@@ -195,7 +200,7 @@ internal static class ChoosingSite
     {
         if (__result || !UsesLavaGrid(group)) return;
         __result = p.x % 4 != 0 || p.z % 4 != 0 || !Suitable(p, group, 16, out _) ||
-            !Clear(__instance.GetLocationList(), p);
+            !Clear(__instance.GetLocationList(), p, group);
     }
 
     // Fit a plane to the same 81 samples as the lava survey. Limit both
@@ -205,6 +210,16 @@ internal static class ChoosingSite
         dry = 0;
         WorldGenerator world = WorldGenerator.instance;
         if (world.GetHeight(p.x, p.z, out Color center) <= 33 || center.a <= .8f) return false;
+        // Fixed orientation. Sample the open bowl and its southern outlet before either density pass.
+        if (name == Talon)
+        {
+            for (int z = -24; z <= 4; z += 4)
+            for (int x = -4; x <= 4; x += 4)
+            {
+                if (world.GetHeight(p.x+x, p.z+z, out Color lava) <= 30 || lava.a <= .5f) return false;
+            }
+        }
+
         double sum = 0, squares = 0, dx = 0, dz = 0, xx = 0;
         for (int x = -32; x <= 32; x += 8)
         for (int z = -32; z <= 32; z += 8)
@@ -222,6 +237,21 @@ internal static class ChoosingSite
             dx += x*h;
             dz += z*h;
             xx += x*x;
+        }
+        // Require at least seven wet samples on each of the four island edges.
+        if (name == Widow)
+        {
+            for (int edge = 0; edge < 4; edge++)
+            {
+                int wet = 0;
+                int offset = edge % 2 == 0 ? -32 : 32;
+                for (int i = -32; i <= 32; i += 8)
+                {
+                    world.GetHeight(p.x + (edge < 2 ? offset : i), p.z + (edge < 2 ? i : offset), out Color lava);
+                    if (lava.a > .5f) wet++;
+                }
+                if (wet < 7) return false;
+            }
         }
         double tilt = (dx*dx + dz*dz) / xx;
         return tilt <= .01 * xx && squares - sum*sum/81 - tilt <= 81*1.25*1.25;

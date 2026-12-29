@@ -736,6 +736,14 @@ public static class LocationDefinitions
         new() { Name = "MWL_AshlandsShrine1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsShrine1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
+        new() { Name = "MWL_SunderedTalon1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_SunderedTalon1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Talon,
+                ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = ChoosingSite.IslandSpacing } },
+
+        new() { Name = "MWL_WidowTree1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_WidowTree1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Widow,
+                ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = ChoosingSite.IslandSpacing } },
+
         new() { Name = "MWL_LastStandard1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_LastStandard1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Standard,
                 ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = 150 } },
