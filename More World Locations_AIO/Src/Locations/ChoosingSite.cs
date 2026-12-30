@@ -115,8 +115,10 @@ internal static class ChoosingSite
         SortedDictionary<int, List<Vector3>> candidates = new();
         System.Diagnostics.Stopwatch slice = System.Diagnostics.Stopwatch.StartNew();
         // The Ashlands are south of the origin. Visit the same 4 m grid in a fixed order.
-        for (int z = -157; z < 0; z++)
-        for (int x = -157; x <= 157; x++)
+        float radius = SitePlacement.WorldRadius;
+        int extent = Mathf.FloorToInt((radius + 40) / 64);
+        for (int z = -extent; z < 0; z++)
+        for (int x = -extent; x <= extent; x++)
         {
             if (slice.ElapsedMilliseconds >= 20)
             {
@@ -127,7 +129,7 @@ internal static class ChoosingSite
             if (allowed != null && !allowed.Contains(id)) continue;
             if (zones.m_locationInstances.ContainsKey(id) || zones.IsZoneGenerated(id)) continue;
             Vector3 center = ZoneSystem.GetZonePos(id);
-            if (center.magnitude > 10040 || world.GetBiome(center) != Heightmap.Biome.AshLands ||
+            if (center.magnitude > radius + 40 || world.GetBiome(center) != Heightmap.Biome.AshLands ||
                 (location.m_biomeArea & world.GetBiomeArea(center)) == 0) continue;
 
             // The farthest grid corner is less than 40 m from this center.
@@ -142,7 +144,7 @@ internal static class ChoosingSite
             for (int j = -28; j <= 28; j += 4)
             {
                 Vector3 p = center + new Vector3(i, 0, j);
-                if (p.magnitude > 10000 || !Clear(nearby, p) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
+                if (p.magnitude > radius || !Clear(nearby, p) || world.GetBiome(p) != Heightmap.Biome.AshLands ||
                     !Suitable(p, 25, out int dry)) continue;
                 p.y = world.GetHeight(p.x, p.z, out _);
                 Random.State state = Random.state;

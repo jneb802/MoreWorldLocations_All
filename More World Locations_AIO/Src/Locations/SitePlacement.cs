@@ -15,6 +15,42 @@ internal static class SitePlacement
 
     internal const string Wardens = "MWL_TwinWardens1";
 
+    // Expand World Size scales the polar biomes with radius, independently of terrain stretch.
+    internal static float WorldRadius =>
+        BepInEx.Bootstrap.Chainloader.PluginInfos.TryGetValue("expand_world_size", out BepInEx.PluginInfo plugin) &&
+        plugin.Instance?.GetType().Assembly.GetType("ExpandWorldSize.Configuration")?
+            .GetProperty("WorldRadius")?.GetValue(null) is float radius && radius > 0 ? radius : 10000f;
+
+    private static HashSet<Vector3>? rejectedTowers;
+
+    [HarmonyPostfix, HarmonyPatch(typeof(ZoneSystem), "GenerateLocationsTimeSliced",
+        new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
+    private static IEnumerator PlaceCoast(IEnumerator __result, ZoneSystem.ZoneLocation location)
+    {
+        string name = location.m_prefabName;
+        if (Profile(name) == null) return __result;
+        float limit = name == Wardens ? 9900f : 9600f;
+        // A loading screen can already have scaled the distance. Preserve custom settings.
+        float original = location.m_maxDistance;
+        float scaled = original == limit ? limit * WorldRadius / 10000f : original;
+        return Search();
+
+        IEnumerator Search()
+        {
+            location.m_maxDistance = scaled;
+            if (name == Wardens) rejectedTowers = new();
+            try
+            {
+                while (__result.MoveNext()) yield return __result.Current;
+            }
+            finally
+            {
+                location.m_maxDistance = original;
+                rejectedTowers = null;
+            }
+        }
+    }
+
     // Distances are in local metres. Straight piers face -Z. The two tower
     // exits follow opposite Z directions and turn towards +X after 32 m.
     private sealed class Coast
@@ -60,10 +96,17 @@ internal static class SitePlacement
             return;
         }
         if (!UsesRule(name)) return;
+        // At radius 32 every attempt in a zone uses the same point and terrain.
+        if (name == Wardens && rejectedTowers?.Contains(p) == true)
+        {
+            __result = true;
+            return;
+        }
         Coast? coast = Profile(name);
         __result = ((coast != null || IsPort(name)) && TooCloseToHarbour(__instance, p, coast == null)) ||
                    !FindHeading(name, p, out Quaternion heading) ||
                    (coast != null && !ChannelFree(__instance, p, heading, coast));
+        if (__result && name == Wardens) rejectedTowers?.Add(p);
     }
 
     // A shared group would also apply the larger same-type distances.
@@ -268,7 +311,7 @@ internal static class SitePlacement
         return clearance;
     }
 
-    private static float ScoreCoast(Coast coast, WorldGenerator world, Vector3 origin, Quaternion rotation)
+    private static float ScoreCoast(Coast coast, WorldGenerator world, Vector3 origin, Quaternion rotation, float seaLimit)
     {
         float Height(float x, float z)
         {
@@ -320,7 +363,7 @@ internal static class SitePlacement
                 if (coast == Towers)
                 {
                     Vector3 edge = origin + rotation * new Vector3(x, 0, side * d);
-                    if (edge.x * edge.x + edge.z * edge.z > 9600f * 9600f) return 0;
+                    if (edge.x * edge.x + edge.z * edge.z > seaLimit * seaLimit) return 0;
                 }
                 if (Height(x, side * d) > 30 - coast.SeaDepth) return 0;
             }
@@ -336,6 +379,7 @@ internal static class SitePlacement
         Coast? coast = Profile(name);
         int port = name.StartsWith("MWL_Port", System.StringComparison.Ordinal) ? name[8] - '1' : -1;
         float start = port < 0 ? world.GetHeight(origin.x, origin.z) : 0;
+        float seaLimit = coast == Towers ? WorldRadius * 0.96f : 0f;
         float best = 0f;
         heading = Quaternion.identity;
         for (int i = 0; i < 16; ++i)
@@ -363,7 +407,7 @@ internal static class SitePlacement
             }
             else if (coast != null)
             {
-                score = ScoreCoast(coast, world, origin, rotation);
+                score = ScoreCoast(coast, world, origin, rotation, seaLimit);
                 if (score <= best) continue;
             }
             else if (name == Ferry)
