@@ -1,6 +1,23 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Unreleased | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
+| 5.6.0     | - All players and the server must update to 5.6.0. |
+|           | - Added 9 locations. The total went from 238 to 247. Each defaults to 5 sites. |
+|           | - Added five ruins by Sykares: Stilt House Ruins and Beam House Ruin in the Black Forest, and Tall Tavern Ruin, Broken Keep and Castle Corner with Keep in the Mountains. |
+|           | - Added Chained Gate, Weigh House and the sunken Rib Hall in the Mistlands, and Window Ring in the Ashlands. |
+|           | - To add these nine locations to an existing world with Upgrade World, run `locations_add MWL_StiltHouseRuins1,MWL_BeamHouseRuin1,MWL_TallTavernRuin1,MWL_BrokenKeep1,MWL_CastleCornerKeep1,MWL_ChainedGate1,MWL_WeighHouse1,MWL_RibHall1,MWL_WindowRing1 start`. |
+|           | - To add all 22 locations from 5.5.0 to an existing world with Upgrade World, run `locations_add MWL_BonePit1,MWL_BurntHall1,MWL_CinderCut1,MWL_CopperCave1,MWL_CoreChamber1,MWL_FlintHollow1,MWL_HighWatch1,MWL_IronmouthCrypt1,MWL_LastChoosing1,MWL_PlainsGambler1,MWL_RustPit1,MWL_SapCleft1,MWL_ScrapRuin1,MWL_SilverFork1,MWL_SkullDig1,MWL_StagSpring1,MWL_StrandedShips1,MWL_TinGrotto1,MWL_TreeFort1,MWL_TwinWardens1,MWL_VinefallLanding1,MWL_WraithCrossing1 start`. The Swamp locations need free space, so an old world can get few or none of them. |
+|           | - Fixed large locations that could overlap other locations in new worlds. |
+|           | - Fixed port travel taking coins when the game refuses a second teleport during the cooldown. |
+|           | - Other mods can now offer travel to shipping ports and add destinations to the port map. |
+| 5.5.0     | - All players must update to 5.5.0 so empty shipping chests stay at the sending port and cost nothing to ship. |
+|           | - Added 22 locations. The total went from 216 to 238. |
+|           | - Added Flint Hollow in the Meadows, Copper Delve and Tide-Slit Grotto in the Black Forest, Scrap Ruin in the Swamp, Silver Fork in the Mountains and Skull Dig in the Mistlands. Each cave defaults to 5 sites. |
+|           | - Added Bone Pit (10), Burnt Hall (8), Stranded Ships (6) and Tree Fort (5) in the Swamp. |
+|           | - Added Sap Cleft in the Mistlands. It defaults to 5 sites. |
+|           | - Look for the die on the map in the Plains. You can play dice with Razk for coins. |
+|           | - Saved Deep North ports of type `MWL_Port8` keep their original ground. Rocks and flint at new ports of this type now rest on level ground. |
+|           | - Fixed a loose torch and walls at new ports and added support under the black marble at new Mistlands blacksmiths. These repairs apply only to new locations. |
+|           | - Added The Last Choosing (`MWL_LastChoosing1`) in the Ashlands. Up to 3 ridges can appear per world. Guide the Fallen Valkyrie's shots into three graves to break her shield. |
 |           | - Added Stag's Spring in the Meadows, Three Cores in the Black Forest, and Ironmouth and Wraith's Crossing in the Swamp. Each cave has a default quantity of 5. |
 |           | - Added the Rust Pit and High Watch in the Mistlands. Each has a default quantity of 5. |
 |           | - To add all six locations to an existing world with Upgrade World, run `locations_add MWL_StagSpring1,MWL_CoreChamber1,MWL_IronmouthCrypt1,MWL_WraithCrossing1,MWL_RustPit1,MWL_HighWatch1 start`. |
