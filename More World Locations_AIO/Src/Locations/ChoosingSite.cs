@@ -39,8 +39,9 @@ internal static class ChoosingSite
     {
         List<ZoneSystem.ZoneLocation> locations = __instance.m_locations;
         // Reserve scarce lava before searching for the dry ring.
+        // Full Swamps left no zone for the sanctuary, so search for it first.
         int slot = 0;
-        foreach (string name in new[] { Name, "MWL_WindowRing1" })
+        foreach (string name in new[] { "MWL_SwampSanctuary1", Name, "MWL_WindowRing1" })
         {
             int index = locations.FindIndex(l => l.m_prefabName == name);
             if (index < 0) continue;
@@ -68,7 +69,26 @@ internal static class ChoosingSite
         new[] { typeof(ZoneSystem.ZoneLocation), typeof(System.Diagnostics.Stopwatch), typeof(ZPackage) })]
     private static IEnumerator Generate(IEnumerator __result, ZoneSystem.ZoneLocation location) =>
         location.m_prefabName == "MWL_WindowRing1" ? Finish(__result) :
+        location.m_prefabName == "MWL_SwampSanctuary1" ? ReserveShrines(__result) :
         location.m_prefabName == Name ? Grid(__result, location, null) : __result;
+
+    // Full Swamps can leave no zone for a shrine. Place three now. The others wait for their normal turn,
+    // so that they do not take the zones of the towers.
+    private static IEnumerator ReserveShrines(IEnumerator original)
+    {
+        while (original.MoveNext()) yield return original.Current;
+        ZoneSystem zones = ZoneSystem.instance;
+        ZoneSystem.ZoneLocation shrine = zones.m_locations.Find(l => l.m_prefabName == "MWL_SwampShrine1");
+        if (shrine == null || !shrine.m_enable) yield break;
+        int quantity = shrine.m_quantity;
+        try
+        {
+            shrine.m_quantity = Mathf.Min(3, quantity);
+            IEnumerator search = zones.GenerateLocationsTimeSliced(shrine, System.Diagnostics.Stopwatch.StartNew(), new ZPackage());
+            while (search.MoveNext()) yield return search.Current;
+        }
+        finally { shrine.m_quantity = quantity; }
+    }
 
     // Retry shortfalls only after the final ordinary search.
     private static IEnumerator Finish(IEnumerator original)
