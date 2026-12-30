@@ -369,6 +369,8 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_ForestForge2       | Aldhari     |
 | MWL_ForestGreatHouse2  | Aldhari     |
 | MWL_CoreChamber1 | |
+| MWL_StiltHouseRuins1 | Sykares |
+| MWL_BeamHouseRuin1 | Sykares |
 | MWL_ForestHouse2       | Aldhari     |
 | MWL_ForestRuin1        | Aldhari     |
 | MWL_ForestTower2       | Aldhari     |
@@ -410,6 +412,9 @@ A special thank you to the mod developer Rusty. He built the majority of the shi
 | MWL_StoneTavern1 | H1lli                |
 | MWL_StoneTower1 | H1lli                |
 | MWL_StoneTower2 | H1lli                |
+| MWL_TallTavernRuin1 | Sykares |
+| MWL_BrokenKeep1 | Sykares |
+| MWL_CastleCornerKeep1 | Sykares |
 | MWL_MountainsPagota1 | |
 | MWL_MountainsHogan1 | |
 | MWL_MountainsTower1 | |

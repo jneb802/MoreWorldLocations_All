@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Jotunn.Entities;
 using Jotunn.Managers;
+using More_World_Locations_AIO.Dungeons.Packs;
 using UnityEngine;
 
 namespace More_World_Locations_AIO.Utils;
@@ -147,6 +148,22 @@ public partial class LocationCustomPrefabs
 
     public static void AddInteriorCopies()
     {
+        // The room proxy supplies the floor. Its furnishings must load with it.
+        foreach (string source in new[]
+        {
+            "piece_table_round", "piece_chair", "piece_throne01", "piece_bench01",
+            "goblin_bed", "goblin_woodwall_2m", "goblin_woodwall_2m_ribs", "rug_fur", "rug_straw"
+        })
+        {
+            DungeonPackRegistrar.RegisterKitClone(new KitClone
+            {
+                Name = "MWL_Razk_" + source,
+                VanillaSource = source,
+                Strip = StripFlags.PieceWNTZNV,
+                Configure = copy => Object.DestroyImmediate(copy.GetComponent<DropOnDestroyed>())
+            });
+        }
+
         // Use the standing brazier's warmth radius. Its PlayerBase area would block the cave spawners.
         GameObject brazier = PrefabManager.Instance.CreateClonedPrefab("MWL_MountainKit_brazier", "MountainKit_brazier");
         SphereCollider? warmth = brazier?.transform.Find("_enabled_high/FireWarmth")?.GetComponent<SphereCollider>();
