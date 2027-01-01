@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using HarmonyLib;
 using Jotunn.Configs;
+using Jotunn.Entities;
 using UnityEngine;
 
 namespace More_World_Locations_AIO;
@@ -65,6 +66,13 @@ internal static class ChoosingSite
             if (name == "MWL_WindowRing1") locations.Add(ridge);
             else locations.Insert(slot++, ridge);
         }
+        // Expand World Data can list our places before the game's. Search for the bosses and crypts first,
+        // because our first prioritized place also reserves zones for places without priority.
+        int last = locations.FindLastIndex(l => l.m_prioritized && !CustomLocation.IsCustomLocation(l.m_prefabName));
+        List<ZoneSystem.ZoneLocation> early = locations.FindAll(l => l.m_prioritized && l.m_prefabName != "MWL_SwampSanctuary1" &&
+            LocationDB.GetLocation(l.m_prefabName) != null && locations.IndexOf(l) < last);
+        locations.InsertRange(last + 1, early);
+        foreach (ZoneSystem.ZoneLocation site in early) locations.Remove(site);
         first = locations.Find(l => l.m_prioritized && l.m_enable && l.m_quantity > 0 &&
             l.m_prefabName != "MWL_SwampSanctuary1" && LocationDB.GetLocation(l.m_prefabName) != null)?.m_prefabName;
     }
