@@ -225,8 +225,14 @@ public class LocationManager
     {
         SoftReference<GameObject> softReferencePrefab = Jotunn.Managers.AssetManager.Instance.GetSoftReference<GameObject>(locationName);
 
-        AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softReferencePrefab, null,
-            locationConfig.Group == "MWL_Ports" ? PortPrefabs.AddBountyAnchor : null);
+        Action<GameObject>? configure = locationName switch
+        {
+            "MWL_BeamHouseRuin1" => ConfigureHive,
+            "MWL_TallTavernRuin1" => ConfigureTowerChest,
+            _ when locationConfig.Group == "MWL_Ports" => PortPrefabs.AddBountyAnchor,
+            _ => null
+        };
+        AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softReferencePrefab, null, configure);
 
         CustomLocation customLocation = new
             CustomLocation(
@@ -235,6 +241,34 @@ public class LocationManager
                 locationConfig);
 
         ZoneManager.Instance.AddCustomLocation(customLocation);
+    }
+
+    private static void ConfigureHive(GameObject house)
+    {
+        foreach (Transform child in house.transform.Find("Blueprint"))
+        {
+            if (child.name != "Beehive" && child.name != "Beehive(Clone)") continue;
+            if (!child.TryGetComponent(out RandomSpawn chance))
+                chance = child.gameObject.AddComponent<RandomSpawn>();
+            chance.m_chanceToSpawn = 50f;
+            return;
+        }
+        WarpLogger.Logger.LogError("Beam House is missing its beehive");
+    }
+
+    private static void ConfigureTowerChest(GameObject tavern)
+    {
+        foreach (Container chest in tavern.GetComponentsInChildren<Container>(true))
+        {
+            // The west tower is separate from the hall. Keep the hall's normal 3–6 rolls.
+            if (tavern.transform.InverseTransformPoint(chest.transform.position).x > -8f) continue;
+            DropTable loot = chest.m_defaultItems.Clone();
+            loot.m_dropMin = loot.m_dropMax = 7;
+            loot.m_oneOfEach = true;
+            chest.m_defaultItems = loot;
+            return;
+        }
+        WarpLogger.Logger.LogError("Tall Tavern is missing its tower chest");
     }
 
     // Soft Reference method for locations with an interior.
