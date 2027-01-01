@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using System.Reflection.Emit;
 using HarmonyLib;
@@ -10,15 +11,35 @@ namespace More_World_Locations_AIO;
 [HarmonyPatch]
 internal static class LocationClearance
 {
-    // The Last Choosing runs last. Finish it before using any remaining zones.
+    // Finish Window Ring before using the remaining zones.
     // Changing the first pass displaced other locations, including ports.
     internal static IEnumerator RetryShortfalls()
     {
         System.Diagnostics.Stopwatch timer = System.Diagnostics.Stopwatch.StartNew();
         ZoneSystem zones = ZoneSystem.instance;
-        foreach (ZoneSystem.ZoneLocation site in zones.m_locations)
+        // Reserve the narrow coastal band before inland ruins use the same group.
+        foreach (ZoneSystem.ZoneLocation site in zones.m_locations.OrderByDescending(s => s.m_prefabName == "MWL_RuinsTower8"))
         {
-            float limit = site.m_prefabName switch
+            // Retry crowded groups only in the zones left after the regular search.
+            // Keep the first search, biome, altitude and approach checks intact.
+            float spacing = site.m_minDistanceFromSimilar;
+            float retrySpacing = site.m_prefabName switch
+            {
+                "MWL_Ruins3" => 192f,
+                "MWL_RuinsCastle1" or "MWL_RuinsChurch2" => 320f,
+                "MWL_RuinsArena3" or "MWL_MeadowsTavern1" or "MWL_MeadowsWall1" => 256f,
+                "MWL_Port6" or "MWL_StoneShrine2" or "MWL_VikingSacrifice1" => 384f,
+                "MWL_MassGrave1" or "MWL_MeadowsHouse2" or
+                "MWL_ForestTower2" or "MWL_ForestTower4" or "MWL_ForestTower5" or
+                "MWL_SmallHouse1" or "MWL_MeadowsRuin1" or "MWL_RootRuins1" or
+                "MWL_ForestRuin3" or "MWL_MeadowsLighthouse1" or "MWL_MeadowsSawmill1" => 512f,
+                "MWL_AbandonedHouse1" or "MWL_SwampHouse1" => 160f,
+                "MWL_RuinsTower8" or "CD_Exterior1" => 256f,
+                "MWL_FulingTemple5" or "MWL_FulingStoneOpen2" => 768f,
+                "MWL_FulingStoneOpen1" or "MWL_FulingStoneHouse5" => 640f,
+                _ => spacing
+            };
+            float? limit = site.m_prefabName switch
             {
                 "MWL_MarbleCliffAltar1" or "MWL_MeadowsLighthouse1" => 3f,
                 "MWL_Port2" or "MWL_RootRuins1" or "MWL_ForestRuin3" or
@@ -26,32 +47,39 @@ internal static class LocationClearance
                 "MWL_FulingStoneOpen1" or "MWL_FulingStoneOpen2" or "MWL_FulingTemple5" => 6f,
                 "MWL_MeadowsSawmill1" or "MWL_MeadowsWall1" or
                 "MWL_MeadowsTavern1" or "MWL_StoreHouseStone1" => 5f,
-                _ => 0f
+                _ when retrySpacing < spacing => site.m_maxTerrainDelta,
+                _ => null
             };
-            if (limit == 0 || !site.m_enable || zones.CountNrOfLocation(site) >= site.m_quantity) continue;
+            if (!limit.HasValue || !site.m_enable || zones.CountNrOfLocation(site) >= site.m_quantity) continue;
 
-            float spacing = site.m_minDistanceFromSimilar;
             float terrain = site.m_maxTerrainDelta;
             bool priority = site.m_prioritized;
+            bool centerFirst = site.m_centerFirst;
             try
             {
-                // Other places in the same group leave too few gaps at 1024 m.
-                site.m_minDistanceFromSimilar = site.m_prefabName switch
-                {
-                    "MWL_RootRuins1" or "MWL_FulingTemple5" => 768f,
-                    "MWL_FulingStoneOpen1" or "MWL_FulingStoneOpen2" => 896f,
-                    _ => spacing
-                };
-                site.m_maxTerrainDelta = limit;
+                site.m_minDistanceFromSimilar = Mathf.Min(spacing, retrySpacing);
+                site.m_maxTerrainDelta = limit.Value;
                 site.m_prioritized = true; // Use the larger attempt budget without changing placement order.
                 IEnumerator retry = zones.GenerateLocationsTimeSliced(site, timer, new ZPackage());
                 while (retry.MoveNext()) yield return retry.Current;
+
+                // The game restarts the same random sequence for each location.
+                // Try its outward search for remaining mixed shore and inland zones.
+                if (!centerFirst && site.m_prefabName is ("MWL_Port6" or "MWL_AbandonedHouse1" or "MWL_StoneShrine2" or
+                    "MWL_MeadowsTavern1" or "MWL_MeadowsWall1" or "MWL_VikingSacrifice1" or "MWL_RuinsArena3")
+                    && zones.CountNrOfLocation(site) < site.m_quantity)
+                {
+                    site.m_centerFirst = true;
+                    retry = zones.GenerateLocationsTimeSliced(site, timer, new ZPackage());
+                    while (retry.MoveNext()) yield return retry.Current;
+                }
             }
             finally
             {
                 site.m_minDistanceFromSimilar = spacing;
                 site.m_maxTerrainDelta = terrain;
                 site.m_prioritized = priority;
+                site.m_centerFirst = centerFirst;
             }
         }
     }

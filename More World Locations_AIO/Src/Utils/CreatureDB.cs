@@ -225,7 +225,7 @@ namespace More_World_Locations_AIO.Utils
         {
             return new List<WeightedCreature>
             {
-                new WeightedCreature { creature = GetCreature("Skeleton"), weight = 9.0f },
+                new WeightedCreature { creature = GetCreature("Skeleton_Swamps"), weight = 9.0f },
                 new WeightedCreature { creature = GetCreature("Skeleton_Poison"), weight = 2.0f }
             };
         }
@@ -246,7 +246,7 @@ namespace More_World_Locations_AIO.Utils
         {
             return new List<WeightedCreature>
             {
-                new WeightedCreature { creature = GetCreature("Skeleton"), weight = 7.0f },
+                new WeightedCreature { creature = GetCreature("Skeleton_Mountains"), weight = 7.0f },
                 new WeightedCreature { creature = GetCreature("Skeleton_Poison"), weight = 1.0f }
             };
         }

@@ -106,6 +106,8 @@ Swamp:
   MWL_GuckPit1: 15
   MWL_Shipyard1: 20
   MWL_StoneCircle1: 3
+  MWL_TheBait1: 5
+  MWL_DrownedFishery1: 3
   MWL_SwampAltar1: 15
   MWL_SwampAltar2: 10
   MWL_SwampAltar3: 10
@@ -167,6 +169,7 @@ Mountains:
   MWL_WoodHouse1: 5
 
 Plains:
+  MWL_TakenBarn1: 5
   MWL_FulingWalkways1: 15
   MWL_FulingStoneHouse1: 15
   MWL_FulingStoneHouse2: 15
@@ -211,6 +214,7 @@ Mistlands:
   MWL_MarbleJail1: 10
   MWL_MistFort2: 20
   MWL_HighWatch1: 5
+  MWL_LampRoad1: 5
   MWL_ChainedGate1: 5
   MWL_WeighHouse1: 5
   MWL_RibHall1: 5
@@ -233,6 +237,9 @@ Ashlands:
   MWL_CinderCut1: 3
   MWL_TwinWardens1: 3
   MWL_AshlandsShrine1: 5
+  MWL_SunderedTalon1: 2
+  MWL_WidowTree1: 2
+  MWL_LastStandard1: 3
   MWL_WindowRing1: 5
   MWL_CharredCloister1: 5
   MWL_AshWallPost1: 5
@@ -241,6 +248,9 @@ Ashlands:
   MWL_AshlandsFort1: 5
   MWL_AshlandsFort2: 5
   MWL_AshlandsFort3: 5
+
+DeepNorth:
+  MWL_ShipThatStayed1: 5
 
 Ports:
   MWL_Port1: 8
