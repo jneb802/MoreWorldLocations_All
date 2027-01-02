@@ -1,7 +1,6 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | 5.7.0     | - All players and the server must update to 5.7.0. |
-|           | - In new worlds with Expand World Data, bosses, Sunken Crypts and the Bog Witch keep their places. |
 |           | - Added 8 locations. The total went from 247 to 255. |
 |           | - Look for Lamp Road in the Mistlands and Taken Barn in the Plains. |
 |           | - Added The Last Standard, Sundered Talon and Widow Tree in the Ashlands. Watch your footing near the lava. |
