@@ -321,13 +321,13 @@ public static class LocationDefinitions
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 3f, MinAltitude = 0.5f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
 
         new() { Name = "MWL_TrailShelter2", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter2.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 9, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_TrailShelter5", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TrailShelter5.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "TrailShelters", Priotized = true, RandomRotation = true, ExteriorRadius = 11, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 3f, MinAltitude = 1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_GuckPit1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_GuckPit1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_IronmouthCrypt1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_IronmouthCrypt1.prefab", InteriorPrefabName = "InteriorEnvironmentZoneForce",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 15, InteriorRadius = 26, ClearArea = true,
@@ -337,41 +337,51 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = true, SlopeRotation = false, ExteriorRadius = 15, InteriorRadius = 26, ClearArea = true,
                 MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Median } },
 
+        new() { Name = SitePlacement.Fishery, AssetPath = "Assets/MWL_DrownedFishery1/MWL_DrownedFishery1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, ExteriorRadius = 21, ClearArea = true,
+                RandomRotation = false, MinDistanceFromSimilar = 768, MaxDistance = 9600, MaxTerrainDelta = 18,
+                MinAltitude = -5, MaxAltitude = 1, SnapToWater = true, SlopeRotation = false, InForest = false } },
+
+        new() { Name = "MWL_TheBait1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_TheBait1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = false, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 16, ClearArea = true, BiomeArea = Heightmap.BiomeArea.Everything,
+                MinAltitude = -1, MaxAltitude = 2, MaxTerrainDelta = 6, SnapToWater = true, MinDistanceFromSimilar = 512 } },
+
         new() { Name = "MWL_SwampAltar1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 8, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampAltar2", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar2.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampAltar3", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar3.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampAltar4", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampAltar4.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_altar", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampCastle2", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampCastle2.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampStakeFort1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampStakeFort1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampGrave1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampGrave1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_medium", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampHouse1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampHouse1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
         new() { Name = "MWL_SwampRuin1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampRuin1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = -1f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampTower1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampTower2", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower2.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampTower3", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTower3.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_large", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_large", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampWell1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampWell1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_small", Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
@@ -421,10 +431,10 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 1024, MaxTerrainDelta = 8f, MinAltitude = 3f, InForest = false } },
 
         new() { Name = "MWL_StoneCircle1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_StoneCircle1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampTemple1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTemple1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 15, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampTempleSmall1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampTempleSmall1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 30, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
@@ -433,7 +443,7 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 30, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
         new() { Name = "MWL_SwampShrine1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampShrine1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Group = "Swamp_large", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false } },
 
         new() { Name = "MWL_SwampSanctuary1", AssetPath = "Assets/WarpProjects/More World Locations/Swamp/MWL_SwampSanctuary1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, RandomRotation = false, ExteriorRadius = 32, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring3.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
@@ -551,6 +561,9 @@ public static class LocationDefinitions
 
     public static readonly MWLLocation[] Plains =
     {
+        new() { Name = "MWL_TakenBarn1", AssetPath = "Assets/WarpProjects/More World Locations/Plains/MWL_TakenBarn1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Group = "PlainsCamp", Priotized = true, RandomRotation = false, ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
+
         new() { Name = "MWL_FulingWalkways1", AssetPath = "Assets/WarpProjects/More World Locations/Plains/MWL_FulingWalkways1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Group = "PlainsCamp", Priotized = true, RandomRotation = false, ExteriorRadius = 22, ClearArea = true, MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 4f, MinAltitude = 2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median } },
 
@@ -667,6 +680,10 @@ public static class LocationDefinitions
         new() { Name = "MWL_MistTower2", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_MistTower2.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, ExteriorRadius = 25, ClearArea = true, RandomRotation = false, Group = "Mist3", MinDistanceFromSimilar = 256, MinTerrainDelta = 0f, MaxTerrainDelta = 15f, MinAltitude = -2f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Everything } },
 
+        new() { Name = "MWL_LampRoad1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_LampRoad1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 20, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
+                MinDistance = LocationRings.Ring2.MinDistance, BiomeArea = Heightmap.BiomeArea.Everything } },
         new() { Name = "MWL_ChainedGate1", AssetPath = "Assets/WarpProjects/More World Locations/Mistlands/MWL_ChainedGate1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Mistlands, Priotized = true, RandomRotation = false, SlopeRotation = false,
                 ExteriorRadius = 23, ClearArea = true, MinDistanceFromSimilar = 512, MaxTerrainDelta = 6f, MinAltitude = 8f,
@@ -763,6 +780,17 @@ public static class LocationDefinitions
         new() { Name = "MWL_AshlandsShrine1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshlandsShrine1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
+        new() { Name = "MWL_SunderedTalon1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_SunderedTalon1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Talon,
+                ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = ChoosingSite.IslandSpacing } },
+
+        new() { Name = "MWL_WidowTree1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_WidowTree1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Widow,
+                ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = 3, MaxTerrainDelta = 20, MinDistanceFromSimilar = ChoosingSite.IslandSpacing } },
+
+        new() { Name = "MWL_LastStandard1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_LastStandard1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, Group = ChoosingSite.Standard,
+                ExteriorRadius = 40, ClearArea = true, RandomRotation = false, MinAltitude = ChoosingSite.StandardAltitude, MaxTerrainDelta = 20, MinDistanceFromSimilar = 150 } },
         new() { Name = "MWL_WindowRing1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_WindowRing1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.AshLands, Priotized = false, ExteriorRadius = 24, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 192, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
 
@@ -786,6 +814,14 @@ public static class LocationDefinitions
 
         new() { Name = "MWL_AshWallPost1", AssetPath = "Assets/WarpProjects/More World Locations/Ashlands/MWL_AshWallPost1.prefab",
             Config = new LocationConfig { ExteriorRadius = 20, Biome = Heightmap.Biome.AshLands, Priotized = true, ClearArea = true, RandomRotation = false, Group = "Ashlands_Fort", MinDistanceFromSimilar = 512, MaxTerrainDelta = 5f, MinAltitude = 1, InForest = false } },
+    };
+
+    public static readonly MWLLocation[] DeepNorth =
+    {
+        new() { Name = "MWL_ShipThatStayed1", AssetPath = "Assets/WarpProjects/More World Locations/DeepNorth/MWL_ShipThatStayed1.prefab",
+            Config = new LocationConfig { Biome = Heightmap.Biome.DeepNorth, Priotized = false, RandomRotation = false, SlopeRotation = false,
+                ExteriorRadius = 18, ClearArea = true, BiomeArea = Heightmap.BiomeArea.Median,
+                MinAltitude = 1, MaxAltitude = 15, MaxTerrainDelta = 9, MinDistanceFromSimilar = 512 } },
     };
 
     // ── Ports ────────────────────────────────────────────────────────────
@@ -855,7 +891,7 @@ public static class LocationDefinitions
             Config = new LocationConfig { Biome = Heightmap.Biome.Meadows, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "MWL_Trader", MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 1f, MinDistance = LocationRings.Ring3.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median, Unique = true, IconPlaced = true } },
 
         new() { Name = "MWL_SwampTrainer1", AssetPath = "Assets/WarpProjects/MoreWorldTraders/MWL_SwampTrainer1.prefab",
-            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "MWL_Trader", MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median, Unique = true, IconPlaced = true } },
+            Config = new LocationConfig { Biome = Heightmap.Biome.Swamp, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "MWL_Trader", MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 8f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, Unique = true, IconPlaced = true } },
 
         new() { Name = "MWL_PlainsTrainer1", AssetPath = "Assets/WarpProjects/MoreWorldTraders/MWL_PlainsTrainer1.prefab",
             Config = new LocationConfig { Biome = Heightmap.Biome.Plains, Priotized = true, ExteriorRadius = 20, ClearArea = true, RandomRotation = false, Group = "MWL_Trader", MinDistanceFromSimilar = 1024, MinTerrainDelta = 0f, MaxTerrainDelta = 5f, MinAltitude = 0f, MinDistance = LocationRings.Ring2.MinDistance, InForest = false, BiomeArea = Heightmap.BiomeArea.Median, Unique = true, IconPlaced = true } },

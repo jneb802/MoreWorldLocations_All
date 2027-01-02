@@ -73,29 +73,29 @@ SwampCreatures2:
   - Draugr
   - Draugr
 SwampCreatures3:
-  - Skeleton
-  - Skeleton
-  - Skeleton
+  - Skeleton_Swamps
+  - Skeleton_Swamps
+  - Skeleton_Swamps
   - Skeleton_Poison
-  - Skeleton
-  - Skeleton
-  - Skeleton
-  - Skeleton
+  - Skeleton_Swamps
+  - Skeleton_Swamps
+  - Skeleton_Swamps
+  - Skeleton_Swamps
   - Skeleton_Poison
-  - Skeleton
-  - Skeleton
+  - Skeleton_Swamps
+  - Skeleton_Swamps
 SwampCreatures4:
   - Wraith
   - Wraith
 MountainsCreatures1:
-  - Skeleton
-  - Skeleton
-  - Skeleton
-  - Skeleton
+  - Skeleton_Mountains
+  - Skeleton_Mountains
+  - Skeleton_Mountains
+  - Skeleton_Mountains
   - Skeleton_Poison
-  - Skeleton
-  - Skeleton
-  - Skeleton
+  - Skeleton_Mountains
+  - Skeleton_Mountains
+  - Skeleton_Mountains
 MountainsCreatures2:
   - Draugr
   - Draugr

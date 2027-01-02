@@ -20,6 +20,7 @@ public static class LocationDB
             .Concat(LocationDefinitions.Plains)
             .Concat(LocationDefinitions.Mistlands)
             .Concat(LocationDefinitions.Ashlands)
+            .Concat(LocationDefinitions.DeepNorth)
             .Concat(LocationDefinitions.Ports)
             .Concat(LocationDefinitions.Traders)
             .Concat(LocationDefinitions.Trainers)
@@ -39,6 +40,7 @@ public static class LocationDB
         Register(LocationDefinitions.Plains);
         Register(LocationDefinitions.Mistlands);
         Register(LocationDefinitions.Ashlands);
+        Register(LocationDefinitions.DeepNorth);
         // Later sites must see the boss location in the large-site clearance check.
         _byName[ChoosingSite.Name] = ChoosingSite.Register();
         Register(LocationDefinitions.Dungeons);

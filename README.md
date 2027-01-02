@@ -1,7 +1,7 @@
 ![More World Locations AIO](https://i.imgur.com/Xd52Zfj.png)
 
 # More World Locations
-More World Locations adds 247 locations across all biomes. These include 244 custom locations and 3 procedurally generated dungeons.
+More World Locations adds 255 locations across all biomes. These include 252 custom locations and 3 procedurally generated dungeons.
 
 ## Table of Contents
 - [Features](#features)
@@ -31,7 +31,7 @@ More World Locations adds 247 locations across all biomes. These include 244 cus
 - [Credit & Thanks](#credit--thanks)
 
 ## Features
-- Adds 244 custom locations across all biomes.
+- Adds 252 custom locations across all biomes.
 - Adds 3 procedurally generated dungeons, two in Black Forest and one in Swamp.
 - Adds Shipping Port locations to ship items and teleport between other discovered shipping port locations.
 - Adds Shrines that provide temporary buffs with randomized effects and durations.
@@ -46,7 +46,20 @@ More World Locations adds 247 locations across all biomes. These include 244 cus
 
 ## Location Previews
 
-The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports.
+### New in 5.7.0
+
+| Location | Biome | Location ID |
+|---|---|---|
+| Lamp Road | Mistlands | `MWL_LampRoad1` |
+| Taken Barn | Plains | `MWL_TakenBarn1` |
+| The Last Standard | Ashlands | `MWL_LastStandard1` |
+| Sundered Talon | Ashlands | `MWL_SunderedTalon1` |
+| Widow Tree | Ashlands | `MWL_WidowTree1` |
+| Drowned Fishery | Swamp | `MWL_DrownedFishery1` |
+| The Bait | Swamp | `MWL_TheBait1` |
+| The Ship That Stayed | Deep North | `MWL_ShipThatStayed1` |
+
+The counts include ports, traders, trainers and dungeon entrances. The Ocean has one tavern. The Deep North has two ports and The Ship That Stayed.
 
 <details>
   <summary>Meadows (35 locations)</summary>
@@ -61,7 +74,7 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Swamp (45 locations)</summary>
+  <summary>Swamp (47 locations)</summary>
 
   ![Swamp Pack 1](https://i.imgur.com/l62Do90.png)
 
@@ -73,19 +86,19 @@ The counts include ports, traders, trainers and dungeon entrances. The Ocean has
 
 </details>
 <details>
-  <summary>Plains (32 locations)</summary>
+  <summary>Plains (33 locations)</summary>
 
   ![Plains Pack 1](https://i.imgur.com/APTsEfG.png)
 
 </details>
 <details>
-  <summary>Mistlands (32 locations)</summary>
+  <summary>Mistlands (33 locations)</summary>
 
   ![Mistlands Pack 1](https://i.imgur.com/uy5nOkT.png)
 
 </details>
 <details>
-  <summary>Ashlands (16 locations)</summary>
+  <summary>Ashlands (19 locations)</summary>
 
   ![Ashlands Pack 1](https://i.imgur.com/hnmWJXh.png)
 

@@ -45,7 +45,7 @@ public class MWLRoom
         });
 
         CustomRoom customRoom = new CustomRoom(softRef, fixReference: true, Config);
-        DungeonManager.Instance.AddCustomRoom(customRoom);
+        InitialSnow.Register(customRoom);
     }
 
     private static FieldInfo _themeListField;

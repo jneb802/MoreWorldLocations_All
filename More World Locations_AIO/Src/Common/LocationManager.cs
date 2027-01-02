@@ -227,6 +227,19 @@ public class LocationManager
 
         Action<GameObject>? configure = locationName switch
         {
+            "MWL_TheBait1" or "MWL_ShipThatStayed1" => site =>
+            {
+                foreach (CreatureSpawner spawn in site.GetComponentsInChildren<CreatureSpawner>(true))
+                {
+                    spawn.m_minLevel = spawn.m_maxLevel = 1;
+                    spawn.m_respawnTimeMinuts = 0;
+                    spawn.m_spawnAtDay = spawn.m_spawnAtNight = true;
+                }
+                if (locationConfig.Biome == Heightmap.Biome.DeepNorth) return;
+                foreach (Container chest in site.GetComponentsInChildren<Container>(true))
+                    if (chest.name.Contains("TreasureChest_"))
+                        chest.m_defaultItems = LootDB.GetLootTable(locationConfig.Biome);
+            },
             "MWL_BeamHouseRuin1" => ConfigureHive,
             "MWL_TallTavernRuin1" => ConfigureTowerChest,
             _ when locationConfig.Group == "MWL_Ports" => PortPrefabs.AddBountyAnchor,
@@ -240,7 +253,7 @@ public class LocationManager
                 true,
                 locationConfig);
 
-        ZoneManager.Instance.AddCustomLocation(customLocation);
+        More_World_Locations_AIO.InitialSnow.Register(customLocation);
     }
 
     private static void ConfigureHive(GameObject house)
@@ -347,7 +360,7 @@ public class LocationManager
                 true,
                 locationConfig);
 
-        ZoneManager.Instance.AddCustomLocation(customLocation);
+        More_World_Locations_AIO.InitialSnow.Register(customLocation);
     }
 
     

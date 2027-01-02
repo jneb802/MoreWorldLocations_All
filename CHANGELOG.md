@@ -1,5 +1,21 @@
 | `Version` | `Update Notes`                                                                                                                                                                                                                                                                           |
 |-----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 5.7.0     | - All players and the server must update to 5.7.0. |
+|           | - Added 8 locations. The total went from 247 to 255. |
+|           | - Look for Lamp Road in the Mistlands and Taken Barn in the Plains. |
+|           | - Added The Last Standard, Sundered Talon and Widow Tree in the Ashlands. Watch your footing near the lava. |
+|           | - Find Drowned Fishery and The Bait in the Swamp and The Ship That Stayed in the Deep North. |
+|           | - Skeletons in 11 more places now match the Mountains or the Swamp, including the upper rooms of the Forbidden Catacombs. Servers can keep their custom creature lists. These skeletons use built-in spawners. |
+|           | - Fixed places where walls, stairs or chests could fall apart on their own. |
+|           | - Fixed walls that could fall when you loaded a world near a location. This fix applies only to newly generated locations. |
+|           | - Removed sources of materials from later biomes, including tar from darkwood roofs and gates. |
+|           | - In new worlds, the two Mountain Dvergr Shrines appear only on mountains surrounded by Mistlands. |
+|           | - Fixed log warnings near Crypts and Caverns. |
+|           | - New worlds keep more of the game's graves and burial chambers. Shipping ports now check the coast where the dock will stand. |
+|           | - Fixed Twin Wardens, Cinder Cut and Vinefall Landing not spawning in larger worlds (Expand World Size). |
+|           | - Creatures no longer target chests in newly generated locations. Existing chests keep their old settings. |
+|           | - Stored goods no longer disappear from the stone storehouse. |
+|           | - To add the eight locations to an existing world with Upgrade World, run `locations_add MWL_LampRoad1,MWL_TakenBarn1,MWL_LastStandard1,MWL_SunderedTalon1,MWL_WidowTree1,MWL_DrownedFishery1,MWL_TheBait1,MWL_ShipThatStayed1 start`. Old worlds need free space for new sites. |
 | 5.6.0     | - All players and the server must update to 5.6.0. |
 |           | - Added 9 locations. The total went from 238 to 247. Each defaults to 5 sites. |
 |           | - Added five ruins by Sykares: Stilt House Ruins and Beam House Ruin in the Black Forest, and Tall Tavern Ruin, Broken Keep and Castle Corner with Keep in the Mountains. |
