@@ -13,6 +13,11 @@ public class AttachPuzzle : MonoBehaviour
     private const string InitializedKey = "BFD_puzzleInitialized";
     private const string SolutionKey = "BFD_puzzleSolution";
     private const int DefaultPuzzleStandCount = 8;
+
+    // The space behind the door, measured from the door in BFD_Modular8_Puzzle.
+    private const float SecretRoomDepth = 8.5f;
+    private const float SecretRoomHalfWidth = 4f;
+    private const float SecretRoomHeight = 6f;
     private const string PuzzleDoorPrefabName = "BFD_PuzzleSecretDoor";
     private const string DungeonGeneratorPrefabName = "DG_BlackForestDungeon";
     private const string SolutionRoomName = "BFD_Modular12_Solution";
@@ -21,6 +26,8 @@ public class AttachPuzzle : MonoBehaviour
     private readonly List<PuzzleTarget> puzzleSolutionPickableList = new();
     private readonly List<int> puzzleSolution = new();
     private bool solutionRoomMissing;
+    private bool isReady;
+    private bool warnedIncomplete;
 
     public int countPuzzleStands = DefaultPuzzleStandCount;
     public Door? targetDoor;
@@ -31,48 +38,48 @@ public class AttachPuzzle : MonoBehaviour
     private void Awake()
     {
         zNetView = GetComponent<ZNetView>();
+        puzzleSwitch = GetComponentInChildren<Switch>();
+        if (puzzleSwitch != null)
+        {
+            puzzleSwitch.m_onUse = OnSwitchUse;
+        }
     }
 
     private void Start()
     {
-        StartCoroutine(DelayedPuzzleInit(transform.position));
+        StartCoroutine(RunPuzzle());
     }
 
-    public IEnumerator DelayedPuzzleInit(Vector3 position)
+    // For a player who joined, the stands, cores and door arrive after the lever. The solution
+    // arrives when the owner of the lever has made it. So look again until everything is there.
+    private IEnumerator RunPuzzle()
     {
-        while (ZNetScene.instance == null || !ZNetScene.instance.IsAreaReady(position))
+        while (ZNetScene.instance == null || !ZNetScene.instance.IsAreaReady(transform.position))
         {
             yield return null;
         }
 
-        while (zNetView == null || zNetView.GetZDO() == null)
+        WaitForSeconds wait = new(1f);
+        for (int tries = 0; ; tries++)
         {
-            zNetView ??= GetComponent<ZNetView>();
-            yield return null;
-        }
+            if (!isReady)
+            {
+                TryInitialize(logIncomplete: tries >= 10);
+            }
 
-        Initialize();
+            LetPlayerOut();
+            yield return wait;
+        }
     }
 
-    public void Initialize()
+    private bool TryInitialize(bool logIncomplete)
     {
-        if (zNetView == null || zNetView.GetZDO() == null)
+        if (zNetView == null || !zNetView.IsValid())
         {
-            More_World_Locations_AIOPlugin.More_World_Locations_AIOLogger.LogWarning(
-                $"AttachPuzzle: missing ZNetView/ZDO on {name}");
-            return;
+            return false;
         }
 
         RebuildSceneReferences();
-
-        bool hasNoPuzzleObjects = puzzleItemStandList.Count == 0
-                                  && puzzleSolutionPickableList.Count == 0
-                                  && targetDoor == null
-                                  && puzzleSwitch == null;
-        if (hasNoPuzzleObjects)
-        {
-            return;
-        }
 
         // A dungeon generated before RequiredRoomPlacement can have no solution room.
         // Its puzzle then uses the fixed solution from GenerateSolution.
@@ -80,29 +87,49 @@ public class AttachPuzzle : MonoBehaviour
         if (puzzleItemStandList.Count != countPuzzleStands
             || (!solutionRoomMissing && puzzleSolutionPickableList.Count != countPuzzleStands)
             || targetDoor == null
-            || puzzleSwitch == null)
+            || !EnsureSolutionLoaded())
         {
-            More_World_Locations_AIOPlugin.More_World_Locations_AIOLogger.LogWarning(
-                $"AttachPuzzle: incomplete puzzle setup in dungeon at {transform.position}. " +
-                $"stands={puzzleItemStandList.Count}/{countPuzzleStands}, " +
-                $"pickables={puzzleSolutionPickableList.Count}/{countPuzzleStands}, " +
-                $"door={(targetDoor != null)}, lever={(puzzleSwitch != null)}");
-            return;
-        }
+            if (logIncomplete && !warnedIncomplete)
+            {
+                warnedIncomplete = true;
+                More_World_Locations_AIOPlugin.More_World_Locations_AIOLogger.LogWarning(
+                    $"AttachPuzzle: incomplete puzzle setup in dungeon at {transform.position}. " +
+                    $"stands={puzzleItemStandList.Count}/{countPuzzleStands}, " +
+                    $"pickables={puzzleSolutionPickableList.Count}/{countPuzzleStands}, " +
+                    $"door={(targetDoor != null)}, solution={puzzleSolution.Count == countPuzzleStands}");
+            }
 
-        puzzleSwitch.m_onUse = OnSwitchUse;
-
-        if (!EnsureSolutionLoaded())
-        {
-            More_World_Locations_AIOPlugin.More_World_Locations_AIOLogger.LogWarning(
-                $"AttachPuzzle: no solution available yet for dungeon at {transform.position}");
-            return;
+            return false;
         }
 
         if (zNetView.IsOwner())
         {
             ApplyPickableStateToMatchSolution();
             zNetView.GetZDO().Set(InitializedKey, true);
+        }
+
+        isReady = true;
+        return true;
+    }
+
+    // The door had no collision in old versions, so a saved player can stand in the closed secret room.
+    private void LetPlayerOut()
+    {
+        Player player = Player.m_localPlayer;
+        if (player == null || targetDoor == null || !targetDoor.m_nview.IsValid()
+            || targetDoor.m_nview.GetZDO().GetInt(ZDOVars.s_state) != 0)
+        {
+            return;
+        }
+
+        Transform door = targetDoor.transform;
+        Vector3 offset = player.transform.position - door.position;
+        float behind = Vector3.Dot(offset, door.forward);
+        if (behind > 1f && behind < SecretRoomDepth
+            && Mathf.Abs(Vector3.Dot(offset, door.right)) < SecretRoomHalfWidth
+            && offset.y > -1f && offset.y < SecretRoomHeight)
+        {
+            targetDoor.Open(Vector3.forward);
         }
     }
 
@@ -120,7 +147,6 @@ public class AttachPuzzle : MonoBehaviour
         CollectPuzzleTargets("_PuzzlePickable", puzzleSolutionPickableList, solutionAnchor);
 
         targetDoor = FindNearestGameObjectInSector(PuzzleDoorPrefabName, transform.position)?.GetComponent<Door>();
-        puzzleSwitch = GetComponentInChildren<Switch>();
     }
 
     private void CollectPuzzleTargets(string suffix, List<PuzzleTarget> targets, Vector3 anchor)
@@ -150,59 +176,49 @@ public class AttachPuzzle : MonoBehaviour
             return false;
         }
 
-        if (TryLoadSolutionFromZdo())
+        // The pattern belongs to the solution room. An old dungeon can hold two puzzle rooms that
+        // share one solution room, and both levers must use the pattern that the players see.
+        ZNetView? hintView = puzzleSolutionPickableList.FirstOrDefault()?.GameObject.GetComponent<ZNetView>();
+        if (hintView != null && TryLoadSolution(hintView.GetZDO()))
         {
+            PersistSolution();
             return true;
         }
 
-        ZDO zdo = zNetView.GetZDO();
-        bool wasInitialized = zdo.GetBool(InitializedKey, false);
-        if (wasInitialized && TryBuildSolutionFromPickables())
+        if (!TryLoadSolution(zNetView.GetZDO()))
         {
-            if (zNetView.IsOwner())
+            bool wasInitialized = zNetView.GetZDO().GetBool(InitializedKey, false);
+            if (!wasInitialized || !TryBuildSolutionFromPickables())
             {
-                PersistSolution();
+                if (!zNetView.IsOwner())
+                {
+                    return false;
+                }
+
+                GenerateSolution();
             }
-
-            return true;
         }
 
-        if (!zNetView.IsOwner())
-        {
-            return false;
-        }
-
-        GenerateSolution();
         PersistSolution();
+        if (hintView != null && zNetView.IsOwner())
+        {
+            hintView.ClaimOwnership();
+            hintView.GetZDO().Set(SolutionKey, SerializeSolution());
+        }
+
         return true;
     }
 
-    private bool TryLoadSolutionFromZdo()
+    private bool TryLoadSolution(ZDO? zdo)
     {
-        if (zNetView == null || zNetView.GetZDO() == null)
-        {
-            return false;
-        }
-
-        string serialized = zNetView.GetZDO().GetString(SolutionKey, "");
-        if (string.IsNullOrEmpty(serialized) || serialized.Length != countPuzzleStands)
+        string serialized = zdo?.GetString(SolutionKey, "") ?? "";
+        if (serialized.Length != countPuzzleStands || serialized.Any(value => value != '0' && value != '1'))
         {
             return false;
         }
 
         puzzleSolution.Clear();
-
-        foreach (char value in serialized)
-        {
-            if (value != '0' && value != '1')
-            {
-                puzzleSolution.Clear();
-                return false;
-            }
-
-            puzzleSolution.Add(value - '0');
-        }
-
+        puzzleSolution.AddRange(serialized.Select(value => value - '0'));
         return true;
     }
 
@@ -269,40 +285,34 @@ public class AttachPuzzle : MonoBehaviour
         }
 
         zNetView.GetZDO().Set(SolutionKey, SerializeSolution());
-        zNetView.GetZDO().Set(InitializedKey, true);
     }
 
+    // Shows the pattern again, also when a player took the cores. Each core gives an item only once.
     private void ApplyPickableStateToMatchSolution()
     {
-        if (zNetView == null)
-        {
-            return;
-        }
-
-        if (!zNetView.IsOwner() || puzzleSolution.Count != countPuzzleStands)
-        {
-            return;
-        }
-
         foreach (PuzzleTarget puzzleTarget in puzzleSolutionPickableList)
         {
             Pickable pickable = puzzleTarget.GameObject.GetComponent<Pickable>();
-            if (pickable == null)
+            ZNetView? view = puzzleTarget.GameObject.GetComponent<ZNetView>();
+            bool shouldBePicked = puzzleSolution[puzzleTarget.Position] == 0;
+            if (pickable == null || view == null || !view.IsValid() || pickable.GetPicked() == shouldBePicked)
             {
                 continue;
             }
 
-            bool shouldBePicked = puzzleSolution[puzzleTarget.Position] == 0;
-            if (pickable.GetPicked() != shouldBePicked)
+            view.ClaimOwnership();
+            if (!shouldBePicked)
             {
-                pickable.SetPicked(shouldBePicked);
+                view.GetZDO().Set(PuzzleHintCore.TakenKey, true);
             }
+
+            view.InvokeRPC(ZNetView.Everybody, "RPC_SetPicked", shouldBePicked);
         }
     }
 
     public bool OnSwitchUse(Switch caller, Humanoid user, ItemDrop.ItemData item)
     {
-        if (!EnsureSolutionLoaded())
+        if (!isReady && !TryInitialize(logIncomplete: false))
         {
             return false;
         }
@@ -448,5 +458,48 @@ public class AttachPuzzle : MonoBehaviour
     {
         public GameObject GameObject = null!;
         public int Position;
+    }
+}
+
+// A core in the Underground Ruins solution room. The puzzle shows the pattern again each time the
+// dungeon loads. A core that a player already took is then only a picture of the pattern: its
+// colliders are off, so nobody can pick it up a second time.
+public class PuzzleHintCore : MonoBehaviour
+{
+    public const string TakenKey = "BFD_puzzleCoreTaken";
+
+    private ZNetView? view;
+    private Pickable? pickable;
+    private Collider[] colliders = System.Array.Empty<Collider>();
+
+    private void Awake()
+    {
+        view = GetComponent<ZNetView>();
+        pickable = GetComponent<Pickable>();
+        colliders = GetComponentsInChildren<Collider>(true);
+        InvokeRepeating(nameof(Refresh), 0f, 1f);
+    }
+
+    private void Refresh()
+    {
+        if (view == null || pickable == null || !view.IsValid())
+        {
+            return;
+        }
+
+        ZDO zdo = view.GetZDO();
+
+        // The call that changes the pattern can arrive before this core does.
+        bool picked = zdo.GetBool(ZDOVars.s_picked, pickable.m_defaultPicked);
+        if (!view.IsOwner() && pickable.GetPicked() != picked)
+        {
+            pickable.SetPicked(picked);
+        }
+
+        bool canTake = !zdo.GetBool(TakenKey, false);
+        foreach (Collider item in colliders.Where(item => item != null && item.enabled != canTake))
+        {
+            item.enabled = canTake;
+        }
     }
 }

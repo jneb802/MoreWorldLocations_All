@@ -54,7 +54,7 @@ public static class UndergroundRuinsPack
         {
             new CustomPrefabSpec { Name = PuzzleStandTemplateName, Source = CustomPrefabSource.Bundled },
             new CustomPrefabSpec { Name = PuzzleLeverName, Source = CustomPrefabSource.Bundled, Configure = ConfigurePuzzleLever },
-            new CustomPrefabSpec { Name = PuzzleDoorName, Source = CustomPrefabSource.Bundled },
+            new CustomPrefabSpec { Name = PuzzleDoorName, Source = CustomPrefabSource.Bundled, Configure = ConfigurePuzzleDoor },
             new CustomPrefabSpec { Name = "BFD_CryptKey", Source = CustomPrefabSource.Bundled },
             new CustomPrefabSpec { Name = "BFD_Modular6_Light", Source = CustomPrefabSource.Bundled },
             new CustomPrefabSpec { Name = "BFD_Modular8_Puzzle_Light", Source = CustomPrefabSource.Bundled },
@@ -77,6 +77,7 @@ public static class UndergroundRuinsPack
                 Name = $"{i}_PuzzlePickable",
                 Source = CustomPrefabSource.VanillaClone,
                 VanillaSource = "Pickable_SurtlingCoreStand",
+                Configure = ConfigurePuzzleHintCore,
             });
         }
 
@@ -163,5 +164,30 @@ public static class UndergroundRuinsPack
         {
             prefab.AddComponent<AttachPuzzle>();
         }
+    }
+
+    private static void ConfigurePuzzleHintCore(GameObject prefab)
+    {
+        if (prefab.GetComponent<PuzzleHintCore>() == null)
+        {
+            prefab.AddComponent<PuzzleHintCore>();
+        }
+    }
+
+    // The mesh collider of the moving slab has no mesh in the bundle, so players walked through the
+    // closed door. The box has the size of the slab and moves with it.
+    private static void ConfigurePuzzleDoor(GameObject prefab)
+    {
+        Transform? slab = prefab.transform.Find("secretdoor/hgih");
+        if (slab == null)
+        {
+            Debug.LogWarning($"UndergroundRuinsPack: '{prefab.name}' has no door slab");
+            return;
+        }
+
+        slab.gameObject.layer = LayerMask.NameToLayer("piece");
+        BoxCollider box = slab.gameObject.AddComponent<BoxCollider>();
+        box.center = Vector3.zero;
+        box.size = new Vector3(2f, 1f, 2f);
     }
 }
