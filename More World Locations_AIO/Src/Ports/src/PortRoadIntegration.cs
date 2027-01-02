@@ -18,14 +18,10 @@ internal static class PortRoadIntegration
     internal const string RoadsGuid = "warpalicious.ProceduralRoads";
     private const int ExpectedApiVersion = 1;
 
-    private static Func<string, bool>? _registerRequiredLocation;
-    private static Func<string, bool>? _unregisterRequiredLocation;
-    private static readonly HashSet<string> _registeredNames = new(StringComparer.Ordinal);
+    private static RequiredRoadRegistrations? _registrations;
     private static bool _initialized;
     private static string _unavailableReason = "";
     private static bool _unavailableLogged;
-
-    private static bool Available => _registerRequiredLocation != null && _unregisterRequiredLocation != null;
 
     internal static void Initialize()
     {
@@ -53,14 +49,15 @@ internal static class PortRoadIntegration
                 }
                 else
                 {
-                    _registerRequiredLocation = Bind<Func<string, bool>>(api, "RegisterRequiredLocation");
-                    _unregisterRequiredLocation = Bind<Func<string, bool>>(api, "UnregisterRequiredLocation");
+                    _registrations = new RequiredRoadRegistrations(
+                        Bind<Func<string, bool>>(api, "RegisterRequiredLocation"),
+                        Bind<Func<string, bool>>(api, "UnregisterRequiredLocation"),
+                        Bind<Func<string, bool>>(api, "IsRequiredLocation"));
                 }
             }
             catch (Exception ex)
             {
-                _registerRequiredLocation = null;
-                _unregisterRequiredLocation = null;
+                _registrations = null;
                 _unavailableReason = $"binding ProceduralRoads RoadLocationsApi failed: {ex.Message}";
             }
         }
@@ -69,8 +66,9 @@ internal static class PortRoadIntegration
     }
 
     /// <summary>
-    /// Registers every known port location name while both <see cref="PortInit.EnablePortLocations"/> and
-    /// <see cref="PortInit.PortsRequireRoads"/> are On, and unregisters the names it registered otherwise.
+    /// Registers every known port location name that is not already required while both <see cref="PortInit.EnablePortLocations"/>
+    /// and <see cref="PortInit.PortsRequireRoads"/> are On, and otherwise unregisters only the names MWL registered itself, so a
+    /// port another mod or Procedural Roads' config already made required stays required.
     /// </summary>
     internal static void SyncRequiredLocations()
     {
@@ -80,7 +78,7 @@ internal static class PortRoadIntegration
             PortInit.EnablePortLocations != null && PortInit.EnablePortLocations.Value == PortInit.Toggle.On &&
             PortInit.PortsRequireRoads != null && PortInit.PortsRequireRoads.Value == PortInit.Toggle.On;
 
-        if (!Available)
+        if (_registrations == null)
         {
             if (shouldRegister && !_unavailableLogged)
             {
@@ -93,28 +91,16 @@ internal static class PortRoadIntegration
 
         if (shouldRegister)
         {
-            int added = 0;
-            foreach (string name in PortLocationNames())
-            {
-                if (_registeredNames.Contains(name)) continue;
-                if (_registerRequiredLocation!(name))
-                {
-                    _registeredNames.Add(name);
-                    added++;
-                }
-            }
+            int added = _registrations.RegisterMissing(PortLocationNames());
             if (added > 0)
             {
                 More_World_Locations_AIOPlugin.More_World_Locations_AIOLogger.LogInfo(
                     $"Registered {added} MWL port location(s) as required ProceduralRoads destinations.");
             }
         }
-        else if (_registeredNames.Count > 0)
+        else if (_registrations.Owned.Count > 0)
         {
-            int removed = _registeredNames.Count;
-            foreach (string name in _registeredNames)
-                _unregisterRequiredLocation!(name);
-            _registeredNames.Clear();
+            int removed = _registrations.UnregisterOwned();
             More_World_Locations_AIOPlugin.More_World_Locations_AIOLogger.LogInfo(
                 $"Unregistered {removed} MWL port location(s) from required ProceduralRoads destinations.");
         }
