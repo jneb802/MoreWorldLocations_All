@@ -69,6 +69,7 @@ public static class RoomDefinitions
             Config = new RoomConfig { ThemeName = UndergroundRuinsTheme, Endcap = true, EndcapPrio = 0, Weight = 1.0f } },
 
         new() { Name = "BFD_ModularEnd7", AssetPath = UndergroundRuinsRoomPath + "BFD_ModularEnd7.prefab",
+            UnmarkedMock = "BFD_chest_loot",
             Config = new RoomConfig { ThemeName = UndergroundRuinsTheme, Endcap = true, EndcapPrio = 0, Weight = 1.0f } },
 
         new() { Name = "BFD_ModularEnd8", AssetPath = UndergroundRuinsRoomPath + "BFD_ModularEnd8.prefab",

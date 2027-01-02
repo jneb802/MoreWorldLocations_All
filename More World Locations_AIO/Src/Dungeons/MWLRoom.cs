@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.Reflection;
+using Jotunn;
 using Jotunn.Configs;
 using Jotunn.Entities;
 using Jotunn.Managers;
@@ -14,6 +15,9 @@ public class MWLRoom
     public string AssetPath { get; set; }
     public int PlacementLimit { get; set; } = 0;
     public RoomConfig Config { get; set; }
+
+    // A placeholder in the room bundle that has no JVLmock_ prefix, so Jotunn does not replace it.
+    public string UnmarkedMock { get; set; }
 
     public void Register()
     {
@@ -32,9 +36,12 @@ public class MWLRoom
         }
 
         int placementLimit = PlacementLimit;
+        string unmarkedMock = UnmarkedMock;
         AssetManager.Instance.ResolveMocksOnLoad<GameObject>(softRef, null, prefab =>
         {
             if (prefab == null) return;
+
+            ResolveUnmarkedMock(prefab, unmarkedMock);
 
             if (placementLimit > 0 && prefab.GetComponent<RoomExtras>() == null)
             {
@@ -46,6 +53,17 @@ public class MWLRoom
 
         CustomRoom customRoom = new CustomRoom(softRef, fixReference: true, Config);
         DungeonManager.Instance.AddCustomRoom(customRoom);
+    }
+
+    private static void ResolveUnmarkedMock(GameObject prefab, string mockName)
+    {
+        if (string.IsNullOrEmpty(mockName)) return;
+
+        Transform mock = prefab.transform.Find(mockName);
+        if (mock == null) return;
+
+        mock.name = "JVLmock_" + mockName;
+        prefab.FixReferences(recursive: true);
     }
 
     private static FieldInfo _themeListField;
